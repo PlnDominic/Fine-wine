@@ -91,7 +91,7 @@ export default function PaymentsPage() {
         .from('payments')
         .select(`
           *,
-          sale:sale_id (
+          sale:sale_id!inner (
             id,
             status
           )

@@ -73,6 +73,7 @@ create table if not exists public.payments (
   payment_date date not null default current_date,
   reference text,
   receipt_url text,
+  client_id uuid references public.clients on delete set null,
   created_by uuid not null references auth.users,
   created_at timestamptz not null default now()
 );
@@ -88,6 +89,8 @@ create table if not exists public.documents (
   sale_id uuid references public.sales on delete set null,
   related_id uuid,
   related_type text,
+  document_date date,
+  notes text,
   created_by uuid not null references auth.users,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -101,6 +104,9 @@ alter table public.sales add column if not exists payment_type text;
 alter table public.payments add column if not exists payment_date date not null default current_date;
 alter table public.payments add column if not exists reference text;
 alter table public.payments alter column sale_id drop not null;
+alter table public.payments add column if not exists client_id uuid references public.clients on delete set null;
+alter table public.documents add column if not exists document_date date;
+alter table public.documents add column if not exists notes text;
 alter table public.documents add column if not exists size bigint not null default 0;
 alter table public.documents add column if not exists status text not null default 'active';
 alter table public.documents add column if not exists file_path text;
@@ -126,6 +132,32 @@ alter table public.sale_items add constraint sale_items_sale_id_fkey
 alter table public.payments drop constraint if exists payments_sale_id_fkey;
 alter table public.payments add constraint payments_sale_id_fkey
   foreign key (sale_id) references public.sales on delete set null;
+
+-- A payment on a sale always belongs to that sale's client
+update public.payments p set client_id = s.client_id
+from public.sales s where s.id = p.sale_id and p.client_id is distinct from s.client_id;
+
+create or replace function public.set_payment_client()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  if new.sale_id is not null then
+    select s.client_id into new.client_id from public.sales s where s.id = new.sale_id;
+  end if;
+  return new;
+end $$;
+drop trigger if exists set_payment_client on public.payments;
+create trigger set_payment_client before insert or update on public.payments
+  for each row execute function public.set_payment_client();
+
+create or replace function public.move_sale_payments()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  update public.payments set client_id = new.client_id where sale_id = new.id;
+  return new;
+end $$;
+drop trigger if exists move_sale_payments on public.sales;
+create trigger move_sale_payments after update of client_id on public.sales
+  for each row execute function public.move_sale_payments();
 
 -- Row Level Security: each signed-in user sees and changes only their own records
 alter table public.clients enable row level security;
@@ -176,6 +208,8 @@ create policy "Own payments" on public.payments for all to authenticated
   using (created_by = auth.uid())
   with check (
     created_by = auth.uid()
+    and (client_id is null
+      or exists (select 1 from public.clients c where c.id = client_id and c.created_by = auth.uid()))
     and (sale_id is null
       or exists (select 1 from public.sales s where s.id = sale_id and s.created_by = auth.uid()))
   );

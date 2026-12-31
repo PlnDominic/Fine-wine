@@ -104,7 +104,8 @@ export default function NewPaymentPage() {
       }
 
       const payment = {
-        sale_id: selectedSale === "none" ? null : selectedSale,
+        sale_id: selectedSale === "none" ? null : selectedSale || null,
+        client_id: selectedClient,
         amount: parseFloat(amount),
         payment_method: paymentMethod,
         payment_date: paymentDate,

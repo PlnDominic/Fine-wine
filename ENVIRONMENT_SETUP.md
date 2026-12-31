@@ -41,6 +41,8 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
 
 1. Use a Supabase project that is only for this app.
 2. Open **SQL Editor**, paste all of `supabase/init.sql` and run it. It is safe to run again and deletes no data.
-3. Under **Authentication → URL Configuration**, set **Site URL** to your deployed address.
+3. Under **Authentication → URL Configuration**, set **Site URL** to your deployed address, and add `<your address>/reset-password/confirm` to **Redirect URLs** so password reset links work.
+
+Run `supabase/init.sql` again whenever an update changes it, before deploying that update.
 
 Sign-up is open to anyone who reaches the app. Each user sees only their own clients, sales, payments and files; the list of wine names is shared. To stop new sign-ups, turn off **Allow new users to sign up** under **Authentication → Sign In / Providers**.

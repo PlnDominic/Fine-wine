@@ -23,7 +23,7 @@ export default function ClientLayout({
   const pathname = usePathname()
 
   // Pages that should not show the sidebar
-  const noSidebarPages = ["/", "/login", "/signup"]
+  const noSidebarPages = ["/", "/login", "/signup", "/reset-password", "/reset-password/confirm"]
   const showSidebar = !noSidebarPages.includes(pathname)
 
   return (

@@ -2,22 +2,38 @@
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import Link from "next/link"
-import { Eye } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { Download } from "lucide-react"
+import { supabaseClient } from "@/lib/supabase"
 
 interface ClientDocumentsTableProps {
   documents: Array<{
     id: string
     name: string
     type: string
-    url: string
+    file_path: string
+    document_date?: string | null
     created_at: string
   }>
 }
 
 export function ClientDocumentsTable({ documents }: ClientDocumentsTableProps) {
   if (!documents) return null
+
+  // The bucket is private, so files are fetched with the signed-in user's session
+  const handleDownload = async (name: string, filePath: string) => {
+    const { data, error } = await supabaseClient.storage.from("documents").download(filePath)
+    if (error) {
+      console.error("Error downloading document:", error)
+      alert("Failed to download document")
+      return
+    }
+    const url = URL.createObjectURL(data)
+    const link = window.document.createElement("a")
+    link.href = url
+    link.download = name
+    link.click()
+    URL.revokeObjectURL(url)
+  }
 
   return (
     <div className="rounded-xl overflow-hidden border border-white/10">
@@ -26,56 +42,26 @@ export function ClientDocumentsTable({ documents }: ClientDocumentsTableProps) {
           <TableRow className="hover:bg-white/5 border-white/10">
             <TableHead className="text-white/70">Document Name</TableHead>
             <TableHead className="text-white/70">Type</TableHead>
-            <TableHead className="text-white/70">Created</TableHead>
+            <TableHead className="text-white/70">Date</TableHead>
             <TableHead className="text-right text-white/70">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {documents.map((doc) => (
             <TableRow key={doc.id} className="hover:bg-white/5 border-white/10">
-              <TableCell>{format(doc.date, "MMM dd, yyyy")}</TableCell>
               <TableCell className="font-medium">{doc.name}</TableCell>
-              <TableCell>
-                <Badge
-                  variant={doc.type === "invoice" ? "default" : doc.type === "receipt" ? "secondary" : "outline"}
-                  className={
-                    doc.type === "invoice"
-                      ? "bg-green-500/20 text-green-400 hover:bg-green-500/30"
-                      : doc.type === "receipt"
-                      ? "bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30"
-                      : "bg-blue-500/20 text-blue-400 hover:bg-blue-500/30"
-                  }
-                >
-                  {doc.type.charAt(0).toUpperCase() + doc.type.slice(1)}
-                </Badge>
-              </TableCell>
-              <TableCell>{doc.size}</TableCell>
-              <TableCell>
-                {doc.saleId ? (
-                  <a href={`/sales/${doc.saleId}`} className="text-green-400 hover:text-green-300 hover:underline">
-                    #{doc.saleId}
-                  </a>
-                ) : (
-                  <span className="text-muted-foreground">N/A</span>
-                )}
-              </TableCell>
+              <TableCell className="capitalize">{doc.type}</TableCell>
+              <TableCell>{new Date(doc.document_date || doc.created_at).toLocaleDateString()}</TableCell>
               <TableCell className="text-right">
-                <div className="flex justify-end gap-2">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="rounded-lg bg-white/5 border-white/10 hover:bg-white/10 hover:text-green-400"
-                  >
-                    <Eye className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="rounded-lg bg-white/5 border-white/10 hover:bg-white/10 hover:text-green-400"
-                  >
-                    <Download className="h-4 w-4" />
-                  </Button>
-                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  aria-label={`Download ${doc.name}`}
+                  onClick={() => handleDownload(doc.name, doc.file_path)}
+                  className="rounded-lg bg-white/5 border-white/10 hover:bg-white/10 hover:text-green-400"
+                >
+                  <Download className="h-4 w-4 mr-1" /> Download
+                </Button>
               </TableCell>
             </TableRow>
           ))}

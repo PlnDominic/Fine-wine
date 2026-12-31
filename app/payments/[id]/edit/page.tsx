@@ -110,7 +110,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
       setPaymentMethod(paymentData.payment_method)
       setPaymentDate(paymentData.payment_date || paymentData.created_at.split('T')[0])
       setReference(paymentData.reference || "")
-      setSelectedClient(paymentData.sale?.client?.id || "")
+      setSelectedClient(paymentData.client_id || paymentData.sale?.client?.id || "")
       setSelectedSale(paymentData.sale_id || "")
       
       setLoading(false)
@@ -167,7 +167,8 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
           payment_method: paymentMethod,
           payment_date: paymentDate,
           reference: reference || null,
-          sale_id: selectedSale === "none" ? null : selectedSale || null
+          sale_id: selectedSale === "none" ? null : selectedSale || null,
+          client_id: selectedClient && selectedClient !== "none" ? selectedClient : null
         })
         .eq('id', resolvedParams.id)
         .select()

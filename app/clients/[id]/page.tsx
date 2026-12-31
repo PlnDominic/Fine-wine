@@ -111,15 +111,8 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
         // Fetch payments with proper error handling
         const { data: paymentsData, error: paymentsError } = await supabaseClient
           .from('payments')
-          .select(`
-            *,
-            sale:sale_id (
-              id,
-              client_id,
-              total_amount
-            )
-          `)
-          .eq('sale.client_id', resolvedParams.id)
+          .select('*')
+          .eq('client_id', resolvedParams.id)
           .order('created_at', { ascending: false })
 
         if (paymentsError) {
@@ -127,9 +120,8 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
         } else {
           const formattedPayments = paymentsData?.map(payment => ({
             ...payment,
-            client_id: payment.sale?.client_id,
-            date: payment.created_at,
-            reference: payment.receipt_url
+            date: payment.payment_date || payment.created_at,
+            reference: payment.reference || payment.receipt_url
           })) || []
           setPayments(formattedPayments)
         }
@@ -138,8 +130,7 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
         const { data: documentsData, error: documentsError } = await supabaseClient
           .from('documents')
           .select('*')
-          .eq('related_id', resolvedParams.id)
-          .eq('related_type', 'client')
+          .eq('client_id', resolvedParams.id)
           .order('created_at', { ascending: false })
 
         if (documentsError) {
@@ -330,7 +321,7 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
             New Sale
           </Button>
         </Link>
-        <Link href={`/documents/new?client=${client.id}`}>
+        <Link href={`/documents/upload?client=${client.id}`}>
           <Button variant="outline" size="sm" className="rounded-lg bg-white/5 border-white/10 hover:bg-white/10 hover:text-purple-400">
             <Upload className="mr-2 h-4 w-4" />
             New Document

@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -10,42 +10,109 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ArrowLeft, Upload } from "lucide-react"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
+import { supabaseClient } from "@/lib/supabase"
 
-// Sample client data
-const clients = [
-  { id: "1", name: "ABC Restaurant" },
-  { id: "2", name: "XYZ Bar" },
-  { id: "3", name: "123 Lounge" },
-  { id: "4", name: "City Club" },
-  { id: "5", name: "Downtown Pub" },
-]
-
-// Sample sales data
-const sales = [
-  { id: "1", client: "1", amount: 1250.0, date: "2023-05-22" },
-  { id: "2", client: "1", amount: 980.0, date: "2023-05-15" },
-  { id: "3", client: "1", amount: 1500.0, date: "2023-05-08" },
-  { id: "4", client: "2", amount: 750.0, date: "2023-05-01" },
-  { id: "5", client: "3", amount: 2100.0, date: "2023-04-25" },
-]
+const MAX_SIZE = 10 * 1024 * 1024
+const ALLOWED_EXTENSIONS = ["pdf", "jpg", "jpeg", "png"]
 
 export default function UploadDocumentPage() {
+  const router = useRouter()
   const searchParams = useSearchParams()
-  const clientId = searchParams.get("client")
 
-  const [selectedClient, setSelectedClient] = useState(clientId || "default")
+  const [clients, setClients] = useState<{ id: string; name: string }[]>([])
+  const [sales, setSales] = useState<{ id: string; total_amount: number; created_at: string }[]>([])
+  const [selectedClient, setSelectedClient] = useState(searchParams.get("client") || "")
   const [selectedSale, setSelectedSale] = useState("")
   const [documentType, setDocumentType] = useState("invoice")
+  const [documentDate, setDocumentDate] = useState(new Date().toISOString().split("T")[0])
+  const [notes, setNotes] = useState("")
   const [file, setFile] = useState<File | null>(null)
+  const [uploading, setUploading] = useState(false)
+  const [error, setError] = useState("")
 
-  // Filter sales by selected client
-  const clientSales = sales.filter((sale) => sale.client === selectedClient)
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setFile(e.target.files[0])
+  useEffect(() => {
+    const fetchClients = async () => {
+      const { data, error } = await supabaseClient.from("clients").select("id, name").order("name")
+      if (error) {
+        setError("Could not load your clients. Please reload the page.")
+        return
+      }
+      setClients(data || [])
     }
+    fetchClients()
+  }, [])
+
+  useEffect(() => {
+    if (!selectedClient) return
+    const fetchSales = async () => {
+      const { data } = await supabaseClient
+        .from("sales")
+        .select("id, total_amount, created_at")
+        .eq("client_id", selectedClient)
+        .order("created_at", { ascending: false })
+      setSales(data || [])
+    }
+    fetchSales()
+  }, [selectedClient])
+
+  const chooseFile = (chosen?: File) => {
+    if (!chosen) return
+    const extension = chosen.name.split(".").pop()?.toLowerCase() || ""
+    if (!ALLOWED_EXTENSIONS.includes(extension)) {
+      setError("Only PDF, JPG and PNG files can be uploaded.")
+      return
+    }
+    if (chosen.size > MAX_SIZE) {
+      setError("That file is larger than 10MB.")
+      return
+    }
+    setError("")
+    setFile(chosen)
+  }
+
+  const handleUpload = async () => {
+    if (!file || !selectedClient || !documentDate) {
+      setError("Choose a client, a date and a file.")
+      return
+    }
+    setUploading(true)
+    setError("")
+
+    const { data: { session } } = await supabaseClient.auth.getSession()
+    if (!session) {
+      router.push("/login")
+      return
+    }
+
+    const filePath = `${crypto.randomUUID()}.${file.name.split(".").pop()?.toLowerCase()}`
+    const storage = supabaseClient.storage.from("documents")
+    const { error: uploadError } = await storage.upload(filePath, file)
+    if (uploadError) {
+      setError(`Upload failed: ${uploadError.message}`)
+      setUploading(false)
+      return
+    }
+
+    const { error: insertError } = await supabaseClient.from("documents").insert({
+      name: file.name,
+      type: documentType,
+      size: file.size,
+      file_path: filePath,
+      client_id: selectedClient,
+      sale_id: selectedSale && selectedSale !== "none" ? selectedSale : null,
+      document_date: documentDate,
+      notes: notes.trim() || null,
+      created_by: session.user.id,
+    })
+    if (insertError) {
+      await storage.remove([filePath]) // don't leave a file that no record points to
+      setError(`Upload failed: ${insertError.message}`)
+      setUploading(false)
+      return
+    }
+
+    router.push("/documents")
   }
 
   return (
@@ -118,9 +185,9 @@ export default function UploadDocumentPage() {
               </SelectTrigger>
               <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
                 <SelectItem value="none">No specific sale</SelectItem>
-                {clientSales.map((sale) => (
+                {sales.map((sale) => (
                   <SelectItem key={sale.id} value={sale.id}>
-                    #{sale.id} - ${sale.amount.toFixed(2)} ({sale.date})
+                    GH₵{sale.total_amount.toFixed(2)} ({new Date(sale.created_at).toLocaleDateString()})
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -132,14 +199,21 @@ export default function UploadDocumentPage() {
             <Input
               id="date"
               type="date"
-              defaultValue={new Date().toISOString().split("T")[0]}
+              value={documentDate}
+              onChange={(e) => setDocumentDate(e.target.value)}
               className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
             />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="file">Document File *</Label>
-            <div className="border-2 border-dashed border-white/10 rounded-xl p-8 flex flex-col items-center justify-center bg-gradient-to-br from-purple-500/5 to-pink-600/5">
+            <div
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault()
+                chooseFile(e.dataTransfer.files[0])
+              }}
+              className="border-2 border-dashed border-white/10 rounded-xl p-8 flex flex-col items-center justify-center bg-gradient-to-br from-purple-500/5 to-pink-600/5">
               <div className="h-16 w-16 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-600/20 flex items-center justify-center mb-4">
                 <Upload className="h-8 w-8 text-purple-400" />
               </div>
@@ -150,7 +224,7 @@ export default function UploadDocumentPage() {
                 type="file"
                 className="hidden"
                 accept=".pdf,.jpg,.jpeg,.png"
-                onChange={handleFileChange}
+                onChange={(e) => chooseFile(e.target.files?.[0])}
               />
               <Button
                 variant="outline"
@@ -166,10 +240,18 @@ export default function UploadDocumentPage() {
             <Label htmlFor="notes">Notes</Label>
             <Input
               id="notes"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
               placeholder="Any additional notes about this document"
               className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
             />
           </div>
+
+          {error && (
+            <p role="alert" className="text-sm text-red-400">
+              {error}
+            </p>
+          )}
         </CardContent>
         <CardFooter className="flex justify-between">
           <Link href="/documents">
@@ -178,10 +260,11 @@ export default function UploadDocumentPage() {
             </Button>
           </Link>
           <Button
-            disabled={!file}
+            onClick={handleUpload}
+            disabled={!file || !selectedClient || uploading}
             className="rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:opacity-50"
           >
-            Upload Document
+            {uploading ? "Uploading..." : "Upload Document"}
           </Button>
         </CardFooter>
       </Card>

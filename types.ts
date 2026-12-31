@@ -35,5 +35,6 @@ export interface Document {
   name: string
   type: string
   created_at: string
-  url: string
+  file_path: string
+  document_date?: string | null
 }

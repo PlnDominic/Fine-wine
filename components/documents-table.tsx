@@ -97,7 +97,7 @@ export function DocumentsTable() {
         name: `Invoice-${sale.id}`,
         type: 'invoice',
         created_at: sale.created_at,
-        client: sale.client[0], // Take the first client from the array
+        client: Array.isArray(sale.client) ? sale.client[0] : sale.client,
         size: 0,
         status: 'active',
         file_path: sale.invoice_url,
@@ -165,7 +165,7 @@ export function DocumentsTable() {
     if (document.sale_id) {
       router.push(`/sales/${document.sale_id}`)
     } else {
-      router.push(`/documents/${document.id}`)
+      handleDownload(document)
     }
   }
 
@@ -228,7 +228,7 @@ export function DocumentsTable() {
                       {doc.type.charAt(0).toUpperCase() + doc.type.slice(1)}
                     </Badge>
                   </TableCell>
-                  <TableCell className="whitespace-nowrap">{doc.client.name}</TableCell>
+                  <TableCell className="whitespace-nowrap">{doc.client?.name || "N/A"}</TableCell>
                   <TableCell className="whitespace-nowrap">{format(new Date(doc.created_at), "MMM dd, yyyy")}</TableCell>
                   <TableCell className="whitespace-nowrap text-muted-foreground">{formatFileSize(doc.size)}</TableCell>
                   <TableCell className="whitespace-nowrap">

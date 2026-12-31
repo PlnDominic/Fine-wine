@@ -17,6 +17,10 @@ interface Payment {
   amount: number
   payment_method: string
   reference: string
+  client: {
+    id: string
+    name: string
+  } | null
   sale: {
     id: string
     status: string
@@ -55,6 +59,10 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
       .from('payments')
       .select(`
         *,
+        client:client_id (
+          id,
+          name
+        ),
         sale:sale_id (
           id,
           status,
@@ -76,7 +84,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
     setPayments(data || [])
 
     // Get unique client IDs
-    const clientIds = [...new Set(data?.map(payment => payment.sale?.client?.id).filter(Boolean))]
+    const clientIds = [...new Set(data?.map(payment => payment.client?.id).filter(Boolean))]
 
     // Fetch sales and payments for each client
     const creditInfo: ClientCredit = {}
@@ -93,8 +101,8 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
       // Fetch total payments
       const { data: paymentsData } = await supabaseClient
         .from('payments')
-        .select('amount, sale:sale_id(client_id)')
-        .eq('sale.client_id', clientId)
+        .select('amount')
+        .eq('client_id', clientId)
 
       const totalPayments = paymentsData?.reduce((acc, payment) => acc + (payment.amount || 0), 0) || 0
 
@@ -159,6 +167,10 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
         .from('payments')
         .select(`
           *,
+          client:client_id (
+            id,
+            name
+          ),
           sale:sale_id (
             id,
             status,
@@ -216,7 +228,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
               </TableRow>
             ) : (
               payments.map((payment) => {
-                const clientId = payment.sale?.client?.id
+                const clientId = payment.client?.id
                 const creditInfo = clientId ? clientCredits[clientId] : null
                 return (
                 <TableRow key={payment.id} className="hover:bg-white/5 border-white/10">
@@ -227,7 +239,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                     }
                   </TableCell>
                   <TableCell className="whitespace-nowrap">#{payment.id}</TableCell>
-                  <TableCell className="font-medium whitespace-nowrap">{payment.sale?.client?.name || 'N/A'}</TableCell>
+                  <TableCell className="font-medium whitespace-nowrap">{payment.client?.name || 'N/A'}</TableCell>
                   <TableCell className="whitespace-nowrap">GH₵{payment.amount.toFixed(2)}</TableCell>
                   <TableCell className="whitespace-nowrap">
                     {payment.sale?.total_amount ? (
