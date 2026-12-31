@@ -164,11 +164,9 @@
   left: 0;
   right: 0;
   top: 100%;
-  height: 8px;
-  background: linear-gradient(-45deg, transparent 6px, var(--paper) 0), linear-gradient(45deg, transparent 6px, var(--paper) 0);
-  background-size: 12px 12px;
-  background-repeat: repeat-x;
-  background-position: left -4px;
+  height: 7px;
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 100.00% 0, 96.67% 100%, 93.33% 0, 90.00% 100%, 86.67% 0, 83.33% 100%, 80.00% 0, 76.67% 100%, 73.33% 0, 70.00% 100%, 66.67% 0, 63.33% 100%, 60.00% 0, 56.67% 100%, 53.33% 0, 50.00% 100%, 46.67% 0, 43.33% 100%, 40.00% 0, 36.67% 100%, 33.33% 0, 30.00% 100%, 26.67% 0, 23.33% 100%, 20.00% 0, 16.67% 100%, 13.33% 0, 10.00% 100%, 6.67% 0, 3.33% 100%, 0.00% 0);
 }
 
 .slipTitle {
