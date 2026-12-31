@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BarChart3, Home, Package, Receipt, Settings, Upload, Users, Building2, Menu, X } from "lucide-react"
+import { Home, Package, Receipt, Settings, Upload, Users, Building2, Menu, X } from "lucide-react"
 import { useState } from "react"
 
 import { cn } from "@/lib/utils"
@@ -33,11 +33,6 @@ export function Sidebar() {
       name: "Payments",
       path: "/payments",
       icon: Receipt,
-    },
-    {
-      name: "Reports",
-      path: "/reports",
-      icon: BarChart3,
     },
     {
       name: "Settings",

@@ -9,21 +9,13 @@ import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { User, Shield, Palette, Database, Mail } from "lucide-react"
+import { Shield, Palette, Database, Mail } from "lucide-react"
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
   // The saved theme is only known in the browser, so wait before showing it
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
-
-  const [profile, setProfile] = useState({
-    name: "John Doe",
-          email: "john@campsinputs.com",
-    phone: "+233 24 123 4567",
-    company: "Camp's Inputs Distribution",
-  })
 
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
@@ -36,60 +28,6 @@ export default function SettingsPage() {
         </div>
 
         <div className="grid gap-8">
-          {/* Profile Settings */}
-          <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
-                <User className="h-5 w-5 text-green-700 dark:text-green-400" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-ink">Profile Information</h3>
-                <p className="text-ink/60 text-sm">Update your personal information and contact details.</p>
-              </div>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div>
-                <label className="block text-sm font-medium text-ink/80 mb-2">Full Name</label>
-                <Input
-                  placeholder="Enter your full name"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-ink/80 mb-2">Email</label>
-                <Input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-ink/80 mb-2">Phone</label>
-                <Input
-                  placeholder="Enter your phone number"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-ink/80 mb-2">Company</label>
-                <Input
-                  placeholder="Enter your company name"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-ink/80 mb-2">Position</label>
-                <Input
-                  placeholder="Enter your position"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
-                />
-              </div>
-            </div>
-            <Button className="rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white">
-              Save Changes
-            </Button>
-          </div>
-
           {/* Security Settings */}
           <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
@@ -157,32 +95,6 @@ export default function SettingsPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-ink/80 mb-2">Language</label>
-                <Select>
-                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
-                    <SelectValue placeholder="Select language" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="en">English</SelectItem>
-                    <SelectItem value="es">Spanish</SelectItem>
-                    <SelectItem value="fr">French</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-ink/80 mb-2">Date Format</label>
-                <Select>
-                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
-                    <SelectValue placeholder="Select date format" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="mm/dd/yyyy">MM/DD/YYYY</SelectItem>
-                    <SelectItem value="dd/mm/yyyy">DD/MM/YYYY</SelectItem>
-                    <SelectItem value="yyyy-mm-dd">YYYY-MM-DD</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
             </div>
             <Button className="rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white">
               Save Preferences
@@ -191,14 +103,8 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="bg-paper/40 backdrop-blur-md border border-ink/10 rounded-xl p-1 w-full sm:w-auto grid grid-cols-2 sm:grid-cols-5 gap-1">
-          <TabsTrigger
-            value="profile"
-            className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
-          >
-            Profile
-          </TabsTrigger>
+      <Tabs defaultValue="security" className="space-y-6">
+        <TabsList className="bg-paper/40 backdrop-blur-md border border-ink/10 rounded-xl p-1 w-full sm:w-auto grid grid-cols-2 sm:grid-cols-4 gap-1">
           <TabsTrigger
             value="security"
             className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
@@ -224,76 +130,6 @@ export default function SettingsPage() {
             Integrations
           </TabsTrigger>
         </TabsList>
-
-        <TabsContent value="profile" className="space-y-6">
-          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
-                  <User className="h-5 w-5 text-green-700 dark:text-green-400" />
-                </div>
-                <div>
-                  <CardTitle className="text-lg font-semibold">Profile Information</CardTitle>
-                  <CardDescription>Update your personal and business information</CardDescription>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-5">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Full Name</Label>
-                  <Input
-                    id="name"
-                    value={profile.name}
-                    onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email Address</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={profile.email}
-                    onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number</Label>
-                  <Input
-                    id="phone"
-                    value={profile.phone}
-                    onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="company">Company Name</Label>
-                  <Input
-                    id="company"
-                    value={profile.company}
-                    onChange={(e) => setProfile({ ...profile, company: e.target.value })}
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="bio">Bio</Label>
-                <Textarea
-                  id="bio"
-                  placeholder="Tell us about yourself and your business..."
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
-                />
-              </div>
-              <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
-                Save Changes
-              </Button>
-            </CardContent>
-          </Card>
-        </TabsContent>
 
         <TabsContent value="security" className="space-y-6">
           <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
@@ -374,20 +210,6 @@ export default function SettingsPage() {
                     <SelectItem value="dark">Dark</SelectItem>
                     <SelectItem value="light">Light</SelectItem>
                     <SelectItem value="system">System</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="language">Language</Label>
-                <Select defaultValue="en">
-                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
-                    <SelectItem value="en">English</SelectItem>
-                    <SelectItem value="tw">Twi</SelectItem>
-                    <SelectItem value="ga">Ga</SelectItem>
-                    <SelectItem value="fr">French</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
