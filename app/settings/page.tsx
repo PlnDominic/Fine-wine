@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -24,7 +24,6 @@ export default function SettingsPage() {
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
             Settings
           </h2>
-          <p className="text-ink/60 mt-2">Manage your account settings and preferences.</p>
         </div>
 
         <div className="grid gap-8">
@@ -36,7 +35,6 @@ export default function SettingsPage() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-ink">Security</h3>
-                <p className="text-ink/60 text-sm">Manage your password and security preferences.</p>
               </div>
             </div>
             <div className="space-y-4">
@@ -78,7 +76,6 @@ export default function SettingsPage() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-ink">Appearance</h3>
-                <p className="text-ink/60 text-sm">Customize the look and feel of your dashboard.</p>
               </div>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
@@ -140,7 +137,6 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Security Settings</CardTitle>
-                  <CardDescription>Manage your account security and privacy</CardDescription>
                 </div>
               </div>
             </CardHeader>
@@ -175,7 +171,6 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                 <div className="space-y-1">
                   <h4 className="font-medium">Two-Factor Authentication</h4>
-                  <p className="text-sm text-muted-foreground">Add an extra layer of security to your account</p>
                 </div>
                 <Switch />
               </div>
@@ -195,7 +190,6 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Appearance Settings</CardTitle>
-                  <CardDescription>Customize the look and feel of your application</CardDescription>
                 </div>
               </div>
             </CardHeader>
@@ -242,7 +236,6 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Data Backup & Export</CardTitle>
-                  <CardDescription>Manage your data backups and export options</CardDescription>
                 </div>
               </div>
             </CardHeader>
@@ -250,7 +243,6 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                 <div className="space-y-1">
                   <h4 className="font-medium">Automatic Backups</h4>
-                  <p className="text-sm text-muted-foreground">Automatically backup your data daily</p>
                 </div>
                 <Switch defaultChecked />
               </div>
@@ -300,7 +292,6 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Third-Party Integrations</CardTitle>
-                  <CardDescription>Connect with external services and tools</CardDescription>
                 </div>
               </div>
             </CardHeader>
@@ -309,7 +300,6 @@ export default function SettingsPage() {
                 <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">Mobile Money API</h4>
-                    <p className="text-sm text-muted-foreground">Connect with MTN Mobile Money and Vodafone Cash</p>
                   </div>
                   <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Configure
@@ -318,7 +308,6 @@ export default function SettingsPage() {
                 <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">Email Service</h4>
-                    <p className="text-sm text-muted-foreground">Send automated emails and receipts</p>
                   </div>
                   <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Configure
@@ -327,7 +316,6 @@ export default function SettingsPage() {
                 <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">SMS Gateway</h4>
-                    <p className="text-sm text-muted-foreground">Send SMS notifications to clients</p>
                   </div>
                   <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Configure
@@ -336,7 +324,6 @@ export default function SettingsPage() {
                 <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">Cloud Storage</h4>
-                    <p className="text-sm text-muted-foreground">Sync documents with Google Drive or Dropbox</p>
                   </div>
                   <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Configure

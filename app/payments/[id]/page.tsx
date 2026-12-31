@@ -133,7 +133,6 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
           <h2 className="text-3xl font-bold tracking-tight text-foreground">
             Payment Details
           </h2>
-          <p className="text-ink/60 mt-2">View and manage payment information</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href="/payments">
@@ -234,9 +233,6 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
           <Card className="bg-card border-border rounded-xl">
             <CardHeader>
               <CardTitle className="text-xl font-semibold">Related Sale</CardTitle>
-              <CardDescription>
-                Sale information associated with this payment
-              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

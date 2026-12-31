@@ -2,7 +2,7 @@
 
 import { useEffect, useState, use } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -216,7 +216,6 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
           <h2 className="text-3xl font-bold tracking-tight text-foreground">
             Edit Payment
           </h2>
-          <p className="text-ink/60 mt-2">Update payment information</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href={`/payments/${resolvedParams.id}`}>
@@ -239,7 +238,6 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
       <Card className="bg-card border-border rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Payment Information</CardTitle>
-          <CardDescription>Update the payment details</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

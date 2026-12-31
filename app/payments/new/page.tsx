@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -152,7 +152,6 @@ export default function NewPaymentPage() {
         <form onSubmit={handleSubmit}>
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Payment Information</CardTitle>
-          <CardDescription>Record a payment from a client</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="space-y-2">

@@ -4,7 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Building2, Eye, EyeOff, ArrowLeft, Loader2 } from "lucide-react"
@@ -95,7 +95,6 @@ export default function SignupPage() {
             <CardTitle className="text-2xl font-bold text-tint">
               Create Account
             </CardTitle>
-            <CardDescription className="text-ink/60">Sign up for your Camp's Inputs account</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSignup} className="space-y-4">

@@ -224,7 +224,6 @@ export default function PaymentsPage() {
           </CardHeader>
           <CardContent className="relative">
             <div className="text-xl md:text-2xl font-bold text-orange-700 dark:text-orange-400">GH₵{summary.totalCredits.toFixed(2)}</div>
-            <p className="text-xs text-muted-foreground">Total amount owed by clients</p>
           </CardContent>
         </Card>
       </div>

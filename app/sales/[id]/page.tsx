@@ -135,7 +135,6 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
           <h2 className="text-3xl font-bold tracking-tight text-foreground">
             Sale Details
           </h2>
-          <p className="text-ink/60 mt-2">View and manage sale information</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href="/sales">

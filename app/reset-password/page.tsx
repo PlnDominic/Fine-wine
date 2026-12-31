@@ -94,7 +94,7 @@ export default function ResetPasswordPage() {
             </CardHeader>
             <CardContent className="text-center">
               <p className="text-ink/70 mb-6">
-                Click the link in the email to reset your password. If you don't see the email, check your spam folder.
+                Check your spam folder if you don't see it.
               </p>
               <Link href="/login">
                 <Button className="w-full rounded-xl bg-primary hover:bg-primary/90 text-white">
@@ -132,9 +132,6 @@ export default function ResetPasswordPage() {
             <CardTitle className="text-2xl font-bold text-tint">
               Reset Password
             </CardTitle>
-            <CardDescription className="text-ink/60">
-              Enter your email to receive reset instructions
-            </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleResetPassword} className="space-y-4">

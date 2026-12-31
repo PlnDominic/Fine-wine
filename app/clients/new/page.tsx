@@ -94,7 +94,7 @@ export default function NewClientPage() {
       <Card className="max-w-2xl mx-auto bg-card border-border rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Client Information</CardTitle>
-          <CardDescription>Add a new client to your system. All fields marked with * are required.</CardDescription>
+          <CardDescription>* Required</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit} className="space-y-5">
           <CardContent>

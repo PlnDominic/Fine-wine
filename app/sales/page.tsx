@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Plus, Download, Eye, Edit, Trash2, RefreshCw } from "lucide-react"
 import Link from "next/link"
@@ -241,7 +241,6 @@ export default function SalesPage() {
       <Card className="bg-card border-border rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">All Sales</CardTitle>
-          <CardDescription>View and manage all sales records</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="rounded-xl overflow-hidden border border-ink/10">

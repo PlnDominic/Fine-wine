@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Overview } from "@/components/overview"
 import { RecentSales } from "@/components/recent-sales"
 import { supabaseClient } from "@/lib/supabase"
@@ -154,9 +154,6 @@ export default function DashboardPage() {
               </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">GHS {stats.totalRevenue.toFixed(2)}</div>
-                <p className="text-xs text-muted-foreground">
-              Lifetime sales revenue
-                </p>
               </CardContent>
             </Card>
 
@@ -166,9 +163,6 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-orange-700 dark:text-orange-400">GHS {stats.totalCredits.toFixed(2)}</div>
-            <p className="text-xs text-muted-foreground">
-              Total amount owed by clients
-            </p>
           </CardContent>
         </Card>
       </div>
@@ -184,9 +178,6 @@ export default function DashboardPage() {
         <Card className="col-span-3 bg-card border-border">
               <CardHeader>
             <CardTitle>Recent Sales</CardTitle>
-            <CardDescription>
-              Latest transactions
-            </CardDescription>
               </CardHeader>
               <CardContent>
             <RecentSales sales={stats.recentSales} />
