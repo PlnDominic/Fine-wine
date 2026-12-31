@@ -35,7 +35,7 @@ export default function SettingsPage() {
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="space-y-8">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
             Settings
           </h2>
           <p className="text-ink/60 mt-2">Manage your account settings and preferences.</p>
@@ -45,7 +45,7 @@ export default function SettingsPage() {
           {/* Profile Settings */}
           <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
                 <User className="h-5 w-5 text-green-700 dark:text-green-400" />
               </div>
               <div>
@@ -91,7 +91,7 @@ export default function SettingsPage() {
                 />
               </div>
             </div>
-            <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl mt-6">
+            <Button className="rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white">
               Save Changes
             </Button>
           </div>
@@ -99,7 +99,7 @@ export default function SettingsPage() {
           {/* Security Settings */}
           <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
                 <Shield className="h-5 w-5 text-green-700 dark:text-green-400" />
               </div>
               <div>
@@ -133,7 +133,7 @@ export default function SettingsPage() {
                 />
               </div>
             </div>
-            <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl mt-6">
+            <Button className="rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white">
               Update Password
             </Button>
           </div>
@@ -141,7 +141,7 @@ export default function SettingsPage() {
           {/* Appearance Settings */}
           <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
                 <Palette className="h-5 w-5 text-green-700 dark:text-green-400" />
               </div>
               <div>
@@ -190,7 +190,7 @@ export default function SettingsPage() {
                 </Select>
               </div>
             </div>
-            <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl mt-6">
+            <Button className="rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white">
               Save Preferences
             </Button>
           </div>
@@ -198,7 +198,7 @@ export default function SettingsPage() {
           {/* Notification Settings */}
           <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
                 <Bell className="h-5 w-5 text-green-700 dark:text-green-400" />
               </div>
               <div>
@@ -249,7 +249,7 @@ export default function SettingsPage() {
                 </SelectContent>
               </Select>
             </div>
-            <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl mt-6">
+            <Button className="rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white">
               Save Notification Settings
             </Button>
           </div>
@@ -300,7 +300,7 @@ export default function SettingsPage() {
           <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center">
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
                   <User className="h-5 w-5 text-green-700 dark:text-green-400" />
                 </div>
                 <div>
@@ -359,7 +359,7 @@ export default function SettingsPage() {
                   className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
-              <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl">
+              <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
                 Save Changes
               </Button>
             </CardContent>
@@ -370,7 +370,7 @@ export default function SettingsPage() {
           <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-600/20 flex items-center justify-center">
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-blue-500/15">
                   <Bell className="h-5 w-5 text-blue-700 dark:text-blue-400" />
                 </div>
                 <div>
@@ -412,7 +412,7 @@ export default function SettingsPage() {
                   />
                 </div>
               </div>
-              <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl">
+              <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
                 Save Preferences
               </Button>
             </CardContent>
@@ -423,7 +423,7 @@ export default function SettingsPage() {
           <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-red-500/20 to-orange-600/20 flex items-center justify-center">
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-red-500/15">
                   <Shield className="h-5 w-5 text-red-700 dark:text-red-400" />
                 </div>
                 <div>
@@ -467,7 +467,7 @@ export default function SettingsPage() {
                 </div>
                 <Switch />
               </div>
-              <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl">
+              <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
                 Update Security
               </Button>
             </CardContent>
@@ -478,7 +478,7 @@ export default function SettingsPage() {
           <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-pink-500/20 to-purple-600/20 flex items-center justify-center">
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-pink-500/15">
                   <Palette className="h-5 w-5 text-pink-700 dark:text-pink-400" />
                 </div>
                 <div>
@@ -528,7 +528,7 @@ export default function SettingsPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl">
+              <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
                 Save Appearance
               </Button>
             </CardContent>
@@ -539,7 +539,7 @@ export default function SettingsPage() {
           <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-blue-600/20 flex items-center justify-center">
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
                   <Database className="h-5 w-5 text-green-700 dark:text-green-400" />
                 </div>
                 <div>
@@ -586,7 +586,7 @@ export default function SettingsPage() {
                   </Button>
                 </div>
               </div>
-              <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl">
+              <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
                 Create Backup Now
               </Button>
             </CardContent>
@@ -597,7 +597,7 @@ export default function SettingsPage() {
           <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 flex items-center justify-center">
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-cyan-500/15">
                   <Mail className="h-5 w-5 text-cyan-700 dark:text-cyan-400" />
                 </div>
                 <div>

@@ -80,10 +80,10 @@ export function Sidebar() {
       >
         <div className="p-6 border-b border-ink/10 flex-shrink-0">
           <div className="flex items-center gap-3 font-bold text-xl">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/20">
+            <div className="h-10 w-10 rounded-xl flex items-center justify-center shadow-lg shadow-green-500/20 bg-green-600">
               <Building2 className="h-5 w-5 text-white" />
             </div>
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+            <span className="text-green-700 dark:text-green-400">
               Camp's Inputs
             </span>
           </div>
@@ -96,7 +96,7 @@ export function Sidebar() {
                 className={cn(
                   "w-full justify-start gap-3 font-normal text-ink/70 hover:text-ink hover:bg-ink/10 rounded-xl h-11",
                   pathname === route.path &&
-                    "bg-gradient-to-r from-green-500/20 to-emerald-600/20 text-ink font-medium border-l-4 border-green-500",
+                    "bg-green-500/15 text-ink font-medium",
                 )}
               >
                 <route.icon className="h-5 w-5" />

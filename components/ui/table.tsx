@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -5,15 +7,39 @@ import { cn } from "@/lib/utils"
 const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement>
->(({ className, ...props }, ref) => (
-  <div className="relative w-full overflow-auto">
-    <table
-      ref={ref}
-      className={cn("w-full caption-bottom text-sm", className)}
-      {...props}
-    />
-  </div>
-))
+>(({ className, ...props }, ref) => {
+  const tableRef = React.useRef<HTMLTableElement>(null)
+  React.useImperativeHandle(ref, () => tableRef.current!)
+
+  // On narrow screens the header row is hidden (see globals.css), so copy each
+  // column heading onto its cells to use as a label
+  React.useEffect(() => {
+    const table = tableRef.current
+    if (!table) return
+    const label = () => {
+      const headings = Array.from(table.querySelectorAll("thead th"), (th) => th.textContent?.trim() ?? "")
+      table.querySelectorAll("tbody tr").forEach((row) => {
+        Array.from((row as HTMLTableRowElement).cells).forEach((cell, i) => {
+          cell.dataset.label = cell.colSpan > 1 ? "" : headings[i] ?? ""
+        })
+      })
+    }
+    label()
+    const observer = new MutationObserver(label)
+    observer.observe(table, { childList: true, subtree: true, characterData: true })
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div className="relative w-full overflow-auto">
+      <table
+        ref={tableRef}
+        className={cn("responsive-table w-full caption-bottom text-sm", className)}
+        {...props}
+      />
+    </div>
+  )
+})
 Table.displayName = "Table"
 
 const TableHeader = React.forwardRef<

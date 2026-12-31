@@ -33,7 +33,7 @@ export default function ClientLayout({
           <div className="min-h-screen flex flex-col">
             <div className="flex-1">
         {showSidebar ? (
-                <div className="flex h-dvh bg-gradient-to-br from-background to-background/80 overflow-hidden">
+                <div className="flex h-dvh overflow-hidden bg-background">
             <Sidebar />
             <main className="flex-1 overflow-auto pt-14 md:pt-0 md:ml-0">{children}</main>
           </div>

@@ -153,7 +153,7 @@ export default function DashboardPage() {
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">Dashboard</h2>
+        <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">Dashboard</h2>
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10">

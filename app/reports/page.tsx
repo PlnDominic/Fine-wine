@@ -7,8 +7,8 @@ import { BarChart3, TrendingUp, Download, DollarSign, Users, Package } from "luc
 export default function ReportsPage() {
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
           Reports & Analytics
         </h2>
         <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
@@ -23,7 +23,7 @@ export default function ReportsPage() {
               <SelectItem value="this-year">This Year</SelectItem>
             </SelectContent>
           </Select>
-          <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl w-full sm:w-auto">
+          <Button className="rounded-xl w-full sm:w-auto bg-purple-700 hover:bg-purple-800 text-white">
             <Download className="mr-2 h-4 w-4" />
             Export
           </Button>
@@ -33,7 +33,7 @@ export default function ReportsPage() {
       {/* Key Metrics */}
       <div className="grid gap-4 md:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-green-500/5"></div>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
             <div className="h-8 w-8 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -49,7 +49,7 @@ export default function ReportsPage() {
         </Card>
 
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-blue-500/5"></div>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative">
             <CardTitle className="text-sm font-medium">Total Sales</CardTitle>
             <div className="h-8 w-8 rounded-full bg-blue-500/20 flex items-center justify-center">
@@ -65,7 +65,7 @@ export default function ReportsPage() {
         </Card>
 
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-purple-500/5"></div>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative">
             <CardTitle className="text-sm font-medium">Active Clients</CardTitle>
             <div className="h-8 w-8 rounded-full bg-purple-500/20 flex items-center justify-center">
@@ -81,7 +81,7 @@ export default function ReportsPage() {
         </Card>
 
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-orange-500/5"></div>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative">
             <CardTitle className="text-sm font-medium">Avg. Order Value</CardTitle>
             <div className="h-8 w-8 rounded-full bg-orange-500/20 flex items-center justify-center">

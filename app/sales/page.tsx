@@ -214,12 +214,12 @@ export default function SalesPage() {
   }
 
   return (
-    <div className="flex-1 space-y-6 p-8 pt-6">
+    <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+        <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
           Sales
         </h2>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button 
             variant="outline" 
             onClick={fetchSales}
@@ -230,7 +230,7 @@ export default function SalesPage() {
             Refresh
           </Button>
           <Link href="/sales/new">
-            <Button className="rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700">
+            <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
               <Plus className="mr-2 h-4 w-4" />
               New Sale
             </Button>

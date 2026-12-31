@@ -227,7 +227,7 @@ export default function NewSalePage() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+        <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
           Record New Sale
         </h2>
       </div>
@@ -358,8 +358,8 @@ export default function NewSalePage() {
 
             <div className="space-y-2">
               <Label htmlFor="invoice">Invoice (Optional)</Label>
-              <div className="border-2 border-dashed border-ink/20 rounded-lg p-8 text-center hover:border-ink/30 transition-colors cursor-pointer bg-gradient-to-br from-green-500/5 to-emerald-600/5">
-                <div className="h-16 w-16 rounded-full bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center mb-4 mx-auto">
+              <div className="border-2 border-dashed border-ink/20 rounded-lg p-8 text-center hover:border-ink/30 transition-colors cursor-pointer bg-green-500/5">
+                <div className="h-16 w-16 rounded-full flex items-center justify-center mb-4 mx-auto bg-green-500/15">
                   <Upload className="h-8 w-8 text-green-700 dark:text-green-400" />
                 </div>
                 <p className="text-sm text-ink mb-2">{invoiceFile ? invoiceFile.name : "Drag and drop or click to upload invoice"}</p>
@@ -404,7 +404,7 @@ export default function NewSalePage() {
                 </Select>
               </div>
 
-              <div className="flex justify-between font-medium text-lg p-4 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-ink/10">
+              <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10 bg-green-500/15">
                 <span>Total Amount:</span>
                 <span>GH₵ {calculateSubtotal().toFixed(2)}</span>
               </div>
@@ -416,7 +416,7 @@ export default function NewSalePage() {
                 Cancel
               </Button>
             </Link>
-            <Button type="submit" className="rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700">
+            <Button type="submit" className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
               Submit Sale
             </Button>
           </CardFooter>

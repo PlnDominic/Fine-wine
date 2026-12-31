@@ -72,11 +72,9 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-paper via-green-600/10 dark:via-green-900/20 to-paper dark:to-paper flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-background">
       {/* Background Effects */}
       <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-72 h-72 bg-green-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
       </div>
 
       {/* Back Button */}
@@ -90,11 +88,11 @@ export default function SignupPage() {
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
           <CardHeader className="text-center pb-6">
             <div className="flex justify-center mb-4">
-              <div className="h-16 w-16 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/20">
+              <div className="h-16 w-16 rounded-xl flex items-center justify-center shadow-lg shadow-green-500/20 bg-green-600">
                 <Building2 className="h-8 w-8 text-white" />
               </div>
             </div>
-            <CardTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+            <CardTitle className="text-2xl font-bold text-green-700 dark:text-green-400">
               Create Account
             </CardTitle>
             <CardDescription className="text-ink/60">Sign up for your Camp's Inputs account</CardDescription>
@@ -160,7 +158,7 @@ export default function SignupPage() {
               </div>
               <Button
                 type="submit"
-                className="w-full rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 mt-6"
+                className="w-full rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white"
                 disabled={isLoading}
               >
                 {isLoading ? (

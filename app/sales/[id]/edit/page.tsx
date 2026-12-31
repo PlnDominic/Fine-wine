@@ -261,15 +261,15 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
   }
 
   return (
-    <div className="flex-1 space-y-6 p-8 pt-6">
-      <div className="flex items-center justify-between">
+    <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+          <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
             Edit Sale
           </h2>
           <p className="text-ink/60 mt-2">Update sale information and items</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Link href={`/sales/${resolvedParams.id}`}>
             <Button variant="outline" className="rounded-xl border-ink/10 hover:bg-ink/10">
               <ArrowLeft className="h-4 w-4 mr-2" />
@@ -279,7 +279,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
           <Button 
             onClick={handleSave}
             disabled={saving}
-            className="rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+            className="rounded-xl bg-green-700 hover:bg-green-800 text-white"
           >
             <Save className="h-4 w-4 mr-2" />
             {saving ? 'Saving...' : 'Save Changes'}
@@ -417,7 +417,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
               </Table>
             </div>
 
-            <div className="flex justify-between font-medium text-lg p-4 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-ink/10">
+            <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10 bg-green-500/15">
               <span>Total Amount</span>
               <span>GH₵ {calculateTotal().toFixed(2)}</span>
             </div>

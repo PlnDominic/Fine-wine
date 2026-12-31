@@ -53,7 +53,7 @@ export default function ConfirmResetPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-paper via-green-600/10 dark:via-green-900/20 to-paper dark:to-paper flex items-center justify-center p-4">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-background">
       <Card className="w-full max-w-md bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold text-green-700 dark:text-green-400">Choose a new password</CardTitle>
@@ -70,7 +70,7 @@ export default function ConfirmResetPage() {
           )}
 
           {status === "invalid" && (
-            <Button asChild className="w-full rounded-xl bg-gradient-to-r from-green-600 to-emerald-600">
+            <Button asChild className="w-full rounded-xl bg-green-600">
               <Link href="/reset-password">Send a new link</Link>
             </Button>
           )}
@@ -111,7 +111,7 @@ export default function ConfirmResetPage() {
               <Button
                 type="submit"
                 disabled={saving}
-                className="w-full rounded-xl bg-gradient-to-r from-green-600 to-emerald-600"
+                className="w-full rounded-xl bg-green-600"
               >
                 {saving ? "Saving..." : "Save new password"}
               </Button>

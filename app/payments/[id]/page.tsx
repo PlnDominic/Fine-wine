@@ -127,15 +127,15 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
   }
 
   return (
-    <div className="flex-1 space-y-6 p-8 pt-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+          <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
             Payment Details
           </h2>
           <p className="text-ink/60 mt-2">View and manage payment information</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Link href="/payments">
             <Button variant="outline" className="rounded-xl border-ink/10 hover:bg-ink/10">
               <ArrowLeft className="h-4 w-4 mr-2" />
@@ -276,7 +276,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
               </div>
 
               {/* Payment vs Sale Amount Comparison */}
-              <div className="p-4 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-ink/10">
+              <div className="p-4 rounded-lg border border-ink/10 bg-green-500/15">
                 <div className="flex justify-between items-center">
                   <div>
                     <p className="text-sm text-ink/70">Payment Coverage</p>

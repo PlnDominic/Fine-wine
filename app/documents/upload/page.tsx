@@ -123,7 +123,7 @@ export default function UploadDocumentPage() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-800 dark:from-purple-400 dark:to-pink-600">
+        <h2 className="text-3xl font-bold tracking-tight text-purple-700 dark:text-purple-400">
           Upload Document
         </h2>
       </div>
@@ -213,8 +213,8 @@ export default function UploadDocumentPage() {
                 e.preventDefault()
                 chooseFile(e.dataTransfer.files[0])
               }}
-              className="border-2 border-dashed border-ink/10 rounded-xl p-8 flex flex-col items-center justify-center bg-gradient-to-br from-purple-500/5 to-pink-600/5">
-              <div className="h-16 w-16 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-600/20 flex items-center justify-center mb-4">
+              className="border-2 border-dashed border-ink/10 rounded-xl p-8 flex flex-col items-center justify-center bg-purple-500/5">
+              <div className="h-16 w-16 rounded-full flex items-center justify-center mb-4 bg-purple-500/15">
                 <Upload className="h-8 w-8 text-purple-700 dark:text-purple-400" />
               </div>
               <p className="text-sm text-ink mb-2">{file ? file.name : "Drag and drop or click to upload"}</p>
@@ -262,7 +262,7 @@ export default function UploadDocumentPage() {
           <Button
             onClick={handleUpload}
             disabled={!file || !selectedClient || uploading}
-            className="rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:opacity-50"
+            className="rounded-xl disabled:opacity-50 bg-purple-700 hover:bg-purple-800 text-white"
           >
             {uploading ? "Uploading..." : "Upload Document"}
           </Button>

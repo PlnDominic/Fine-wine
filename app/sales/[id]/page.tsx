@@ -129,15 +129,15 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
   }
 
   return (
-    <div className="flex-1 space-y-6 p-8 pt-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+          <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
             Sale Details
           </h2>
           <p className="text-ink/60 mt-2">View and manage sale information</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Link href="/sales">
             <Button variant="outline" className="rounded-xl border-ink/10 hover:bg-ink/10">
               <ArrowLeft className="h-4 w-4 mr-2" />
@@ -155,7 +155,7 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
             </Button>
           )}
           <Button 
-            className="rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+            className="rounded-xl bg-green-700 hover:bg-green-800 text-white"
             onClick={handleEditSale}
           >
             <Edit className="h-4 w-4 mr-2" />
@@ -246,7 +246,7 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
             </Table>
           </div>
 
-          <div className="flex justify-between font-medium text-lg p-4 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-ink/10">
+          <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10 bg-green-500/15">
             <span>Total Amount</span>
             <span>GH₵ {sale.total_amount.toFixed(2)}</span>
           </div>

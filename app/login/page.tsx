@@ -3,10 +3,10 @@
 import type React from "react"
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Building2, Eye, EyeOff, ArrowLeft, Loader2 } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { signIn, getSession } from "@/lib/supabase"
@@ -97,58 +97,63 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-paper via-green-600/10 dark:via-green-900/20 to-paper dark:to-paper flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-72 h-72 bg-green-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+    <div className="min-h-dvh grid lg:grid-cols-2 bg-background">
+      <div className="relative hidden lg:block">
+        <Image src="/images/hero-image.jpeg" alt="" fill sizes="50vw" className="object-cover object-top" priority />
+        <div className="absolute bottom-8 left-8 right-8 rounded-xl bg-black/70 p-6">
+          <p className="text-xl font-semibold text-white">Camp's Inputs</p>
+          <p className="mt-1 text-sm text-white/80">Sales, clients, payments and documents in one place.</p>
+        </div>
       </div>
 
-      {/* Back Button */}
-      <Link href="/" className="absolute top-6 left-6 z-20">
-        <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+      <div className="flex flex-col p-6 sm:p-10">
+        <Link
+          href="/"
+          className="inline-flex w-fit items-center gap-2 rounded-md text-sm text-ink/60 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
+        >
           <ArrowLeft className="h-4 w-4" />
-        </Button>
-      </Link>
+          Back to home
+        </Link>
 
-      <div className="relative z-10 w-full max-w-md">
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
-          <CardHeader className="text-center pb-6">
-            <div className="flex justify-center mb-4">
-              <div className="h-16 w-16 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/20">
-                <Building2 className="h-8 w-8 text-white" />
-              </div>
+        <div className="flex flex-1 items-center justify-center py-10">
+          <div className="w-full max-w-sm">
+            <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-green-700">
+              <Building2 className="h-6 w-6 text-white" />
             </div>
-            <CardTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
-              Welcome Back
-            </CardTitle>
-            <CardDescription className="text-ink/60">Sign in to your Camp's Inputs account</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleLogin} className="space-y-4">
+            <h1 className="text-3xl font-bold tracking-tight text-ink">Welcome back</h1>
+            <p className="mt-2 text-sm text-ink/60">Sign in to your Camp's Inputs account</p>
+
+            <form onSubmit={handleLogin} className="mt-8 space-y-5">
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <Input
                   id="email"
                   type="email"
-                  placeholder="Enter your email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
+                  className="h-12 rounded-lg border-ink/15 bg-ink/5 text-base focus-visible:ring-green-600"
                   required
                   disabled={isLoading}
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="password">Password</Label>
+                  <Link href="/reset-password" className="text-sm text-green-700 hover:underline dark:text-green-400">
+                    Forgot password?
+                  </Link>
+                </div>
                 <div className="relative">
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
                     placeholder="Enter your password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500 pr-10"
+                    className="h-12 rounded-lg border-ink/15 bg-ink/5 pr-12 text-base focus-visible:ring-green-600"
                     required
                     disabled={isLoading}
                   />
@@ -156,21 +161,18 @@ export default function LoginPage() {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-0 top-0 h-full w-12 hover:bg-transparent"
                     onClick={() => setShowPassword(!showPassword)}
                     disabled={isLoading}
                   >
-                    {showPassword ? (
-                      <EyeOff className="h-4 w-4 text-ink/60" />
-                    ) : (
-                      <Eye className="h-4 w-4 text-ink/60" />
-                    )}
+                    {showPassword ? <EyeOff className="h-4 w-4 text-ink/60" /> : <Eye className="h-4 w-4 text-ink/60" />}
                   </Button>
                 </div>
               </div>
               <Button
                 type="submit"
-                className="w-full rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 mt-6"
+                className="h-12 w-full rounded-lg bg-green-700 text-base text-white hover:bg-green-800"
                 disabled={isLoading}
               >
                 {isLoading ? (
@@ -179,25 +181,19 @@ export default function LoginPage() {
                     Signing in...
                   </>
                 ) : (
-                  "Sign In"
+                  "Sign in"
                 )}
               </Button>
             </form>
-            <div className="mt-6 text-center">
-              <Link href="/reset-password" className="text-sm text-green-700 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300">
-                Forgot your password?
+
+            <p className="mt-6 text-center text-sm text-ink/60">
+              Don&apos;t have an account?{" "}
+              <Link href="/signup" className="text-green-700 hover:underline dark:text-green-400">
+                Sign up
               </Link>
-            </div>
-            <div className="mt-4 text-center">
-              <p className="text-sm text-ink/60">
-                Don&apos;t have an account?{" "}
-                <Link href="/signup" className="text-green-700 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300">
-                  Sign up
-                </Link>
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   )

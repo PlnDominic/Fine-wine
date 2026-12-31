@@ -88,7 +88,7 @@ export default function NewClientPage() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-800 dark:from-purple-400 dark:to-pink-600">
+        <h2 className="text-3xl font-bold tracking-tight text-purple-700 dark:text-purple-400">
           Add New Client
         </h2>
       </div>
@@ -162,7 +162,7 @@ export default function NewClientPage() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+              className="rounded-xl bg-purple-700 hover:bg-purple-800 text-white"
             >
               {isLoading ? 'Saving...' : 'Save Client'}
             </Button>

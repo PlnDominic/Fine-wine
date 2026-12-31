@@ -206,7 +206,7 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-purple-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Overview</CardTitle>
           </CardHeader>
@@ -251,7 +251,7 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
         </Card>
 
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-green-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Financials</CardTitle>
           </CardHeader>
@@ -272,7 +272,7 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
         </Card>
 
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-blue-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Contact Information</CardTitle>
           </CardHeader>
@@ -299,7 +299,7 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
         </Card>
 
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-red-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Balance</CardTitle>
           </CardHeader>

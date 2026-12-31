@@ -207,8 +207,8 @@ export default function PaymentsPage() {
 
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
           Payments
         </h2>
         <Button 
@@ -229,7 +229,7 @@ export default function PaymentsPage() {
           Hard Refresh
         </Button>
         <Link href="/payments/new">
-          <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl w-full sm:w-auto">
+          <Button className="rounded-xl w-full sm:w-auto bg-green-700 hover:bg-green-800 text-white">
             <Plus className="mr-2 h-4 w-4" />
             Record Payment
           </Button>
@@ -239,7 +239,7 @@ export default function PaymentsPage() {
       {/* Summary Cards */}
       <div className="grid gap-4 md:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-green-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Total Payments Today</CardTitle>
           </CardHeader>
@@ -250,7 +250,7 @@ export default function PaymentsPage() {
         </Card>
 
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-emerald-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">This Week</CardTitle>
           </CardHeader>
@@ -261,7 +261,7 @@ export default function PaymentsPage() {
         </Card>
 
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-green-600/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-green-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">This Month</CardTitle>
           </CardHeader>
@@ -272,7 +272,7 @@ export default function PaymentsPage() {
         </Card>
 
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent rounded-xl"></div>
+          <div className="absolute inset-0 rounded-xl bg-orange-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Outstanding Credits</CardTitle>
           </CardHeader>

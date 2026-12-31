@@ -25,12 +25,12 @@ export default function DocumentsPage() {
 
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
           Documents
         </h2>
         <Link href="/documents/upload">
-          <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl w-full sm:w-auto">
+          <Button className="rounded-xl w-full sm:w-auto bg-green-700 hover:bg-green-800 text-white">
             <Upload className="mr-2 h-4 w-4" />
             Upload Document
           </Button>

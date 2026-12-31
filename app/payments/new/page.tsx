@@ -143,7 +143,7 @@ export default function NewPaymentPage() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
+        <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
           Record Payment
         </h2>
       </div>
@@ -254,7 +254,7 @@ export default function NewPaymentPage() {
               Cancel
             </Button>
           </Link>
-            <Button type="submit" className="rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700">
+            <Button type="submit" className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
             Record Payment
           </Button>
         </CardFooter>
