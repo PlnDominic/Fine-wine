@@ -107,6 +107,7 @@ alter table public.payments alter column sale_id drop not null;
 alter table public.payments add column if not exists client_id uuid references public.clients on delete set null;
 alter table public.documents add column if not exists document_date date;
 alter table public.documents add column if not exists notes text;
+alter table public.documents add column if not exists folder text;
 alter table public.documents add column if not exists size bigint not null default 0;
 alter table public.documents add column if not exists status text not null default 'active';
 alter table public.documents add column if not exists file_path text;
