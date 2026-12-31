@@ -39,7 +39,6 @@ export async function middleware(req: NextRequest) {
     req.nextUrl.pathname.startsWith("/clients") ||
     req.nextUrl.pathname.startsWith("/sales") ||
     req.nextUrl.pathname.startsWith("/payments") ||
-    req.nextUrl.pathname.startsWith("/documents") ||
     req.nextUrl.pathname.startsWith("/reports") ||
     req.nextUrl.pathname.startsWith("/settings")
 

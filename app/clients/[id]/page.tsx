@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ArrowLeft, Edit, Phone, Mail, MapPin, Plus, Receipt, FileText, User, Calendar, Tag, Users, Upload } from "lucide-react"
+import { ArrowLeft, Edit, Phone, Mail, MapPin, Plus, Receipt, FileText, User, Calendar, Tag, Users } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ClientSalesTable } from "@/components/client-sales-table"
@@ -319,12 +319,6 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
           <Button variant="outline" size="sm" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-purple-700 dark:hover:text-purple-400">
             <Plus className="mr-2 h-4 w-4" />
             New Sale
-          </Button>
-        </Link>
-        <Link href={`/documents/upload?client=${client.id}`}>
-          <Button variant="outline" size="sm" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-purple-700 dark:hover:text-purple-400">
-            <Upload className="mr-2 h-4 w-4" />
-            New Document
           </Button>
         </Link>
       </div>
