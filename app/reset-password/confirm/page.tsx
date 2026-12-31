@@ -53,12 +53,12 @@ export default function ConfirmResetPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-green-900/20 to-black flex items-center justify-center p-4">
-      <Card className="w-full max-w-md bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+    <div className="min-h-screen bg-gradient-to-br from-paper via-green-600/10 dark:via-green-900/20 to-paper dark:to-paper flex items-center justify-center p-4">
+      <Card className="w-full max-w-md bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold text-green-400">Choose a new password</CardTitle>
+          <CardTitle className="text-2xl font-bold text-green-700 dark:text-green-400">Choose a new password</CardTitle>
           {status === "invalid" && (
-            <CardDescription className="text-white/60">
+            <CardDescription className="text-ink/60">
               This reset link has expired or has already been used. Open a new link in the same browser you request it
               from.
             </CardDescription>
@@ -66,7 +66,7 @@ export default function ConfirmResetPage() {
         </CardHeader>
         <CardContent>
           {status === "checking" && (
-            <Loader2 className="mx-auto h-6 w-6 animate-spin text-green-400" aria-label="Checking your link" />
+            <Loader2 className="mx-auto h-6 w-6 animate-spin text-green-700 dark:text-green-400" aria-label="Checking your link" />
           )}
 
           {status === "invalid" && (
@@ -87,7 +87,7 @@ export default function ConfirmResetPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   disabled={saving}
-                  className="bg-white/5 border-white/10 rounded-lg"
+                  className="bg-ink/5 border-ink/10 rounded-lg"
                 />
               </div>
               <div className="space-y-2">
@@ -100,11 +100,11 @@ export default function ConfirmResetPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
                   disabled={saving}
-                  className="bg-white/5 border-white/10 rounded-lg"
+                  className="bg-ink/5 border-ink/10 rounded-lg"
                 />
               </div>
               {error && (
-                <p role="alert" className="text-sm text-red-400">
+                <p role="alert" className="text-sm text-red-700 dark:text-red-400">
                   {error}
                 </p>
               )}

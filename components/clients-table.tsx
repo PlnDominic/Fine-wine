@@ -41,7 +41,7 @@ export function ClientsTable() {
   }
 
   return (
-    <div className="rounded-xl overflow-hidden border border-white/10 bg-black/40 backdrop-blur-md">
+    <div className="rounded-xl overflow-hidden border border-ink/10 bg-paper/40 backdrop-blur-md">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
@@ -61,13 +61,13 @@ export function ClientsTable() {
               </TableRow>
             ) : (
               clients.map((client) => (
-                <TableRow key={client.id} className="hover:bg-white/5 border-white/10">
+                <TableRow key={client.id} className="hover:bg-ink/5 border-ink/10">
                   <TableCell className="font-medium whitespace-nowrap">{client.name}</TableCell>
                   <TableCell className="whitespace-nowrap">{client.phone}</TableCell>
                   <TableCell
                     className={cn(
                       "whitespace-nowrap font-medium",
-                      typeof client.balance === 'number' && client.balance > 0 ? "text-red-400" : "text-green-400"
+                      typeof client.balance === 'number' && client.balance > 0 ? "text-red-700 dark:text-red-400" : "text-green-700 dark:text-green-400"
                     )}
                   >
                     GH₵{(typeof client.balance === 'number' ? client.balance : 0).toFixed(2)}
@@ -78,7 +78,7 @@ export function ClientsTable() {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="rounded-lg bg-white/5 border-white/10 hover:bg-white/10 hover:text-green-400"
+                          className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400"
                         >
                           <Eye className="h-4 w-4 mr-1" /> View Details
                         </Button>

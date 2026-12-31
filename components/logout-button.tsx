@@ -25,7 +25,7 @@ export function LogoutButton({ className, onClick }: { className?: string; onCli
     <Button
       variant="ghost"
       className={cn(
-        "w-full justify-start gap-3 font-normal text-white/70 hover:text-white hover:bg-white/10 rounded-xl h-11",
+        "w-full justify-start gap-3 font-normal text-ink/70 hover:text-ink hover:bg-ink/10 rounded-xl h-11",
         className
       )}
       onClick={handleLogout}

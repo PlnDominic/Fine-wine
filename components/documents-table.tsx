@@ -182,34 +182,34 @@ export function DocumentsTable() {
   }
 
   return (
-    <div className="rounded-xl overflow-hidden border border-white/10 bg-black/40 backdrop-blur-md">
+    <div className="rounded-xl overflow-hidden border border-ink/10 bg-paper/40 backdrop-blur-md">
       <div className="overflow-x-auto">
         <Table>
-          <TableHeader className="bg-white/5">
-            <TableRow className="hover:bg-white/5 border-white/10">
-              <TableHead className="text-white/70 whitespace-nowrap">Document</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Type</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Client</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Date</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Size</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Status</TableHead>
-              <TableHead className="text-right text-white/70 whitespace-nowrap">Actions</TableHead>
+          <TableHeader className="bg-ink/5">
+            <TableRow className="hover:bg-ink/5 border-ink/10">
+              <TableHead className="text-ink/70 whitespace-nowrap">Document</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Type</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Client</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Date</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Size</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Status</TableHead>
+              <TableHead className="text-right text-ink/70 whitespace-nowrap">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {documents.length === 0 ? (
-              <TableRow className="hover:bg-white/5 border-white/10">
+              <TableRow className="hover:bg-ink/5 border-ink/10">
                 <TableCell colSpan={7} className="text-center text-muted-foreground py-6">
                   No documents uploaded yet. Click "Upload Document" to add your first document.
                 </TableCell>
               </TableRow>
             ) : (
               documents.map((doc) => (
-                <TableRow key={doc.id} className="hover:bg-white/5 border-white/10">
+                <TableRow key={doc.id} className="hover:bg-ink/5 border-ink/10">
                   <TableCell className="whitespace-nowrap">
                     <div className="flex items-center gap-3">
                       <div className="h-8 w-8 rounded-lg bg-green-500/20 flex items-center justify-center">
-                        <FileText className="h-4 w-4 text-green-400" />
+                        <FileText className="h-4 w-4 text-green-700 dark:text-green-400" />
                       </div>
                       <span className="font-medium">{doc.name}</span>
                     </div>
@@ -219,10 +219,10 @@ export function DocumentsTable() {
                       variant={doc.type === "invoice" ? "default" : doc.type === "receipt" ? "secondary" : "outline"}
                       className={
                         doc.type === "invoice"
-                          ? "bg-green-500/20 text-green-400 hover:bg-green-500/30"
+                          ? "bg-green-500/20 text-green-700 dark:text-green-400 hover:bg-green-500/30"
                           : doc.type === "receipt"
-                            ? "bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30"
-                            : "bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 border-0"
+                            ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/30"
+                            : "bg-blue-500/20 text-blue-700 dark:text-blue-400 hover:bg-blue-500/30 border-0"
                       }
                     >
                       {doc.type.charAt(0).toUpperCase() + doc.type.slice(1)}
@@ -235,7 +235,7 @@ export function DocumentsTable() {
                     <Badge
                       variant={doc.status === "active" ? "outline" : "secondary"}
                       className={
-                        doc.status === "active" ? "border-green-500/50 text-green-400" : "bg-gray-500/20 text-gray-400"
+                        doc.status === "active" ? "border-green-500/50 text-green-700 dark:text-green-400" : "bg-gray-500/20 text-gray-600 dark:text-gray-400"
                       }
                     >
                       {doc.status.charAt(0).toUpperCase() + doc.status.slice(1)}
@@ -246,7 +246,7 @@ export function DocumentsTable() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 rounded-lg hover:bg-white/10 hover:text-green-400"
+                        className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400"
                         onClick={() => handleView(doc)}
                       >
                         <Eye className="h-4 w-4" />
@@ -254,22 +254,22 @@ export function DocumentsTable() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 rounded-lg hover:bg-white/10 hover:text-green-400"
+                        className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400"
                         onClick={() => handleDownload(doc)}
                       >
                         <Download className="h-4 w-4" />
                       </Button>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-white/10">
+                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-ink/10">
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="bg-black/90 backdrop-blur-md border-white/10">
+                        <DropdownMenuContent align="end" className="bg-paper/90 backdrop-blur-md border-ink/10">
                           <DropdownMenuItem>Rename</DropdownMenuItem>
                           <DropdownMenuItem>Move to Folder</DropdownMenuItem>
                           <DropdownMenuItem>Archive</DropdownMenuItem>
-                          <DropdownMenuItem className="text-red-400">Delete</DropdownMenuItem>
+                          <DropdownMenuItem className="text-red-700 dark:text-red-400">Delete</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>

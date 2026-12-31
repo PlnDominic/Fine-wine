@@ -139,16 +139,16 @@ export default function NewPaymentPage() {
     <div className="flex-1 space-y-6 p-8 pt-6">
       <div className="flex items-center gap-2">
         <Link href="/payments">
-          <Button variant="outline" size="icon" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+          <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
           Record Payment
         </h2>
       </div>
 
-      <Card className="max-w-2xl mx-auto bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+      <Card className="max-w-2xl mx-auto bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
         <form onSubmit={handleSubmit}>
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Payment Information</CardTitle>
@@ -167,11 +167,11 @@ export default function NewPaymentPage() {
             >
               <SelectTrigger
                 id="client"
-                className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
               >
                 <SelectValue placeholder="Select client" />
               </SelectTrigger>
-              <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
+              <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
                 {clients.map((client) => (
                   <SelectItem key={client.id} value={client.id}>
                     {client.name}
@@ -189,7 +189,7 @@ export default function NewPaymentPage() {
               placeholder="0.00"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+              className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
             />
           </div>
 
@@ -200,17 +200,17 @@ export default function NewPaymentPage() {
               type="date"
               value={paymentDate}
               onChange={(e) => setPaymentDate(e.target.value)}
-              className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+              className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
             />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="sale">Related Sale (Optional)</Label>
             <Select value={selectedSale} onValueChange={setSelectedSale} disabled={!selectedClient}>
-              <SelectTrigger id="sale" className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500">
+              <SelectTrigger id="sale" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
                 <SelectValue placeholder="Select related sale" />
               </SelectTrigger>
-              <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
+              <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
                 <SelectItem value="none">No specific sale</SelectItem>
                   {sales.map((sale) => (
                   <SelectItem key={sale.id} value={sale.id}>
@@ -226,11 +226,11 @@ export default function NewPaymentPage() {
             <Select value={paymentMethod} onValueChange={setPaymentMethod}>
               <SelectTrigger
                 id="payment-method"
-                className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
               >
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
+              <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
                 <SelectItem value="cash">Cash</SelectItem>
                 <SelectItem value="bank-transfer">Bank Transfer</SelectItem>
                 <SelectItem value="mobile-money">Mobile Money</SelectItem>
@@ -244,13 +244,13 @@ export default function NewPaymentPage() {
             <Input
               id="notes"
               placeholder="Any additional notes about this payment"
-              className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+              className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
             />
           </div>
         </CardContent>
         <CardFooter className="flex justify-between">
           <Link href="/payments">
-              <Button type="button" variant="outline" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+              <Button type="button" variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
               Cancel
             </Button>
           </Link>

@@ -37,7 +37,7 @@ export function ClientDocumentsTable({ documents }: ClientDocumentsTableProps) {
               </TableCell>
               <TableCell>{format(new Date(document.created_at), 'MMM d, yyyy')}</TableCell>
               <TableCell>
-                <a href={document.url} target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:text-purple-300">
+                <a href={document.url} target="_blank" rel="noopener noreferrer" className="text-purple-700 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300">
                   View
                 </a>
               </TableCell>

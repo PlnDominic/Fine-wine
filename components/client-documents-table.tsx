@@ -36,19 +36,19 @@ export function ClientDocumentsTable({ documents }: ClientDocumentsTableProps) {
   }
 
   return (
-    <div className="rounded-xl overflow-hidden border border-white/10">
+    <div className="rounded-xl overflow-hidden border border-ink/10">
       <Table>
-        <TableHeader className="bg-white/5">
-          <TableRow className="hover:bg-white/5 border-white/10">
-            <TableHead className="text-white/70">Document Name</TableHead>
-            <TableHead className="text-white/70">Type</TableHead>
-            <TableHead className="text-white/70">Date</TableHead>
-            <TableHead className="text-right text-white/70">Actions</TableHead>
+        <TableHeader className="bg-ink/5">
+          <TableRow className="hover:bg-ink/5 border-ink/10">
+            <TableHead className="text-ink/70">Document Name</TableHead>
+            <TableHead className="text-ink/70">Type</TableHead>
+            <TableHead className="text-ink/70">Date</TableHead>
+            <TableHead className="text-right text-ink/70">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {documents.map((doc) => (
-            <TableRow key={doc.id} className="hover:bg-white/5 border-white/10">
+            <TableRow key={doc.id} className="hover:bg-ink/5 border-ink/10">
               <TableCell className="font-medium">{doc.name}</TableCell>
               <TableCell className="capitalize">{doc.type}</TableCell>
               <TableCell>{new Date(doc.document_date || doc.created_at).toLocaleDateString()}</TableCell>
@@ -58,7 +58,7 @@ export function ClientDocumentsTable({ documents }: ClientDocumentsTableProps) {
                   size="sm"
                   aria-label={`Download ${doc.name}`}
                   onClick={() => handleDownload(doc.name, doc.file_path)}
-                  className="rounded-lg bg-white/5 border-white/10 hover:bg-white/10 hover:text-green-400"
+                  className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400"
                 >
                   <Download className="h-4 w-4 mr-1" /> Download
                 </Button>

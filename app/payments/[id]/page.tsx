@@ -130,21 +130,21 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
     <div className="flex-1 space-y-6 p-8 pt-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+          <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
             Payment Details
           </h2>
-          <p className="text-white/60 mt-2">View and manage payment information</p>
+          <p className="text-ink/60 mt-2">View and manage payment information</p>
         </div>
         <div className="flex gap-3">
           <Link href="/payments">
-            <Button variant="outline" className="rounded-xl border-white/10 hover:bg-white/10">
+            <Button variant="outline" className="rounded-xl border-ink/10 hover:bg-ink/10">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Payments
             </Button>
           </Link>
           <Button 
             variant="outline" 
-            className="rounded-xl border-white/10 hover:bg-white/10"
+            className="rounded-xl border-ink/10 hover:bg-ink/10"
             onClick={handleEditPayment}
           >
             <Edit className="h-4 w-4 mr-2" />
@@ -152,7 +152,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
           </Button>
           <Button 
             variant="outline" 
-            className="rounded-xl border-red-500/20 hover:bg-red-500/10 hover:text-red-400 text-red-400"
+            className="rounded-xl border-red-500/20 hover:bg-red-500/10 hover:text-red-700 dark:hover:text-red-400 text-red-700 dark:text-red-400"
             onClick={handleDeletePayment}
             disabled={deleting}
           >
@@ -164,7 +164,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
 
       <div className="grid gap-6">
         {/* Payment Information */}
-        <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
           <CardHeader>
             <CardTitle className="text-xl font-semibold">Payment Information</CardTitle>
             <CardDescription>
@@ -185,15 +185,15 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
           <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div className="space-y-1">
-                <p className="text-sm text-white/70">Payment Amount</p>
-                <p className="text-2xl font-bold text-green-400">GH₵ {payment.amount.toFixed(2)}</p>
+                <p className="text-sm text-ink/70">Payment Amount</p>
+                <p className="text-2xl font-bold text-green-700 dark:text-green-400">GH₵ {payment.amount.toFixed(2)}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-sm text-white/70">Payment Method</p>
+                <p className="text-sm text-ink/70">Payment Method</p>
                 <p className="font-medium capitalize">{payment.payment_method.replace('-', ' ')}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-sm text-white/70">Payment Date</p>
+                <p className="text-sm text-ink/70">Payment Date</p>
                 <p className="font-medium">
                   {payment.payment_date ? 
                     new Date(payment.payment_date).toLocaleDateString('en-US', {
@@ -210,7 +210,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
                 </p>
               </div>
               <div className="space-y-1">
-                <p className="text-sm text-white/70">Created Date</p>
+                <p className="text-sm text-ink/70">Created Date</p>
                 <p className="font-medium">
                   {new Date(payment.created_at).toLocaleDateString('en-US', {
                     year: 'numeric',
@@ -221,7 +221,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
               </div>
               {payment.reference && (
                 <div className="space-y-1">
-                  <p className="text-sm text-white/70">Reference</p>
+                  <p className="text-sm text-ink/70">Reference</p>
                   <p className="font-medium">{payment.reference}</p>
                 </div>
               )}
@@ -231,7 +231,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
 
         {/* Related Sale Information */}
         {payment.sale && (
-          <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <CardTitle className="text-xl font-semibold">Related Sale</CardTitle>
               <CardDescription>
@@ -241,33 +241,33 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="space-y-1">
-                  <p className="text-sm text-white/70">Sale ID</p>
+                  <p className="text-sm text-ink/70">Sale ID</p>
                   <Link href={`/sales/${payment.sale.id}`}>
-                    <p className="font-medium text-green-400 hover:text-green-300 cursor-pointer">
+                    <p className="font-medium text-green-700 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 cursor-pointer">
                       #{payment.sale.id}
                     </p>
                   </Link>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-white/70">Client</p>
+                  <p className="text-sm text-ink/70">Client</p>
                   <Link href={`/clients/${payment.sale.client.id}`}>
-                    <p className="font-medium text-green-400 hover:text-green-300 cursor-pointer">
+                    <p className="font-medium text-green-700 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 cursor-pointer">
                       {payment.sale.client.name}
                     </p>
                   </Link>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-white/70">Sale Amount</p>
+                  <p className="text-sm text-ink/70">Sale Amount</p>
                   <p className="font-medium">GH₵ {payment.sale.total_amount.toFixed(2)}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-white/70">Sale Status</p>
+                  <p className="text-sm text-ink/70">Sale Status</p>
                   <Badge
                     variant={payment.sale.status === "completed" ? "outline" : "destructive"}
                     className={
                       payment.sale.status === "completed"
-                        ? "border-green-500/50 text-green-400"
-                        : "bg-orange-500/20 text-orange-400 hover:bg-orange-500/30 border-0"
+                        ? "border-green-500/50 text-green-700 dark:text-green-400"
+                        : "bg-orange-500/20 text-orange-700 dark:text-orange-400 hover:bg-orange-500/30 border-0"
                     }
                   >
                     {payment.sale.status === "completed" ? "Completed" : "Pending"}
@@ -276,16 +276,16 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
               </div>
 
               {/* Payment vs Sale Amount Comparison */}
-              <div className="p-4 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-white/10">
+              <div className="p-4 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-ink/10">
                 <div className="flex justify-between items-center">
                   <div>
-                    <p className="text-sm text-white/70">Payment Coverage</p>
+                    <p className="text-sm text-ink/70">Payment Coverage</p>
                     <p className="text-lg font-semibold">
                       {((payment.amount / payment.sale.total_amount) * 100).toFixed(1)}% of sale amount
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm text-white/70">Remaining Balance</p>
+                    <p className="text-sm text-ink/70">Remaining Balance</p>
                     <p className="text-lg font-semibold">
                       GH₵ {(payment.sale.total_amount - payment.amount).toFixed(2)}
                     </p>

@@ -203,25 +203,25 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
   }
 
   return (
-    <div className="rounded-xl overflow-hidden border border-white/10 bg-black/40 backdrop-blur-md">
+    <div className="rounded-xl overflow-hidden border border-ink/10 bg-paper/40 backdrop-blur-md">
       <div className="overflow-x-auto">
         <Table>
-          <TableHeader className="bg-white/5">
-            <TableRow className="hover:bg-white/5 border-white/10">
-              <TableHead className="text-white/70 whitespace-nowrap">Date</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Payment ID</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Client</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Payment Amount</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Related Sale</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Method</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Status</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Credit Balance</TableHead>
-              <TableHead className="text-right text-white/70 whitespace-nowrap">Actions</TableHead>
+          <TableHeader className="bg-ink/5">
+            <TableRow className="hover:bg-ink/5 border-ink/10">
+              <TableHead className="text-ink/70 whitespace-nowrap">Date</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Payment ID</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Client</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Payment Amount</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Related Sale</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Method</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Status</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Credit Balance</TableHead>
+              <TableHead className="text-right text-ink/70 whitespace-nowrap">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {payments.length === 0 ? (
-              <TableRow className="hover:bg-white/5 border-white/10">
+              <TableRow className="hover:bg-ink/5 border-ink/10">
                 <TableCell colSpan={9} className="text-center text-muted-foreground py-6">
                   No payments recorded yet. Click "Record Payment" to add your first payment.
                 </TableCell>
@@ -231,7 +231,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                 const clientId = payment.client?.id
                 const creditInfo = clientId ? clientCredits[clientId] : null
                 return (
-                <TableRow key={payment.id} className="hover:bg-white/5 border-white/10">
+                <TableRow key={payment.id} className="hover:bg-ink/5 border-ink/10">
                   <TableCell className="whitespace-nowrap">
                     {payment.payment_date ? 
                       format(new Date(payment.payment_date), "MMM dd, yyyy") :
@@ -243,7 +243,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                   <TableCell className="whitespace-nowrap">GH₵{payment.amount.toFixed(2)}</TableCell>
                   <TableCell className="whitespace-nowrap">
                     {payment.sale?.total_amount ? (
-                      <span className="text-green-400">GH₵{payment.sale.total_amount.toFixed(2)}</span>
+                      <span className="text-green-700 dark:text-green-400">GH₵{payment.sale.total_amount.toFixed(2)}</span>
                     ) : (
                       <span className="text-muted-foreground">N/A</span>
                     )}
@@ -254,8 +254,8 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                       variant={payment.sale?.status === "completed" ? "outline" : "destructive"}
                       className={
                         payment.sale?.status === "completed"
-                          ? "border-green-500/50 text-green-400"
-                          : "bg-orange-500/20 text-orange-400 hover:bg-orange-500/30 border-0"
+                          ? "border-green-500/50 text-green-700 dark:text-green-400"
+                          : "bg-orange-500/20 text-orange-700 dark:text-orange-400 hover:bg-orange-500/30 border-0"
                       }
                     >
                       {payment.sale?.status === "completed" ? "Completed" : "Pending"}
@@ -264,7 +264,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                   <TableCell className="whitespace-nowrap">
                     {creditInfo ? (
                       <div className="text-sm">
-                        <span className={creditInfo.balance > 0 ? "text-orange-400" : "text-green-400"}>
+                        <span className={creditInfo.balance > 0 ? "text-orange-700 dark:text-orange-400" : "text-green-700 dark:text-green-400"}>
                           GH₵{creditInfo.balance.toFixed(2)}
                         </span>
                       </div>
@@ -273,11 +273,11 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                   <TableCell className="text-right whitespace-nowrap">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-white/10">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-ink/10">
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="bg-black/90 backdrop-blur-md border-white/10">
+                      <DropdownMenuContent align="end" className="bg-paper/90 backdrop-blur-md border-ink/10">
                         <DropdownMenuItem onClick={() => router.push(`/payments/${payment.id}`)}>
                           <Eye className="mr-2 h-4 w-4" />
                           View Details
@@ -287,7 +287,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                           Edit Payment
                         </DropdownMenuItem>
                         <DropdownMenuItem 
-                          className="text-red-400"
+                          className="text-red-700 dark:text-red-400"
                           onClick={() => handleDeletePayment(payment.id)}
                           disabled={deleting === payment.id}
                         >

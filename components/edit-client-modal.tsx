@@ -61,7 +61,7 @@ export function EditClientModal({ client, isOpen, onClose, onSuccess }: EditClie
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl"
+              className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl"
             />
           </div>
 
@@ -72,7 +72,7 @@ export function EditClientModal({ client, isOpen, onClose, onSuccess }: EditClie
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
-              className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl"
+              className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl"
             />
           </div>
 
@@ -84,7 +84,7 @@ export function EditClientModal({ client, isOpen, onClose, onSuccess }: EditClie
               value={balance}
               onChange={(e) => setBalance(e.target.value)}
               required
-              className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl"
+              className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl"
             />
           </div>
 

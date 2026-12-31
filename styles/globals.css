@@ -14,6 +14,8 @@ body {
 
 @layer base {
   :root {
+    --ink: 240 10% 4%;
+    --paper: 0 0% 100%;
     --background: 0 0% 100%;
     --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
@@ -49,6 +51,8 @@ body {
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
+    --ink: 0 0% 100%;
+    --paper: 0 0% 0%;
     --background: 240 10% 4%; /* Dark blue-black */
     --foreground: 210 40% 98%; /* Light cyan */
     --card: 240 8% 12%; /* Darker card background */

@@ -119,16 +119,16 @@ export default function UploadDocumentPage() {
     <div className="flex-1 space-y-6 p-8 pt-6">
       <div className="flex items-center gap-2">
         <Link href="/documents">
-          <Button variant="outline" size="icon" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+          <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
+        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-800 dark:from-purple-400 dark:to-pink-600">
           Upload Document
         </h2>
       </div>
 
-      <Card className="max-w-2xl mx-auto bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+      <Card className="max-w-2xl mx-auto bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Document Information</CardTitle>
           <CardDescription>Upload a receipt, invoice, or other document</CardDescription>
@@ -139,11 +139,11 @@ export default function UploadDocumentPage() {
             <Select value={documentType} onValueChange={setDocumentType}>
               <SelectTrigger
                 id="document-type"
-                className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
               >
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
+              <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
                 <SelectItem value="invoice">Invoice</SelectItem>
                 <SelectItem value="receipt">Receipt</SelectItem>
                 <SelectItem value="contract">Contract</SelectItem>
@@ -163,11 +163,11 @@ export default function UploadDocumentPage() {
             >
               <SelectTrigger
                 id="client"
-                className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
               >
                 <SelectValue placeholder="Select client" />
               </SelectTrigger>
-              <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
+              <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
                 {clients.map((client) => (
                   <SelectItem key={client.id} value={client.id}>
                     {client.name}
@@ -180,10 +180,10 @@ export default function UploadDocumentPage() {
           <div className="space-y-2">
             <Label htmlFor="sale">Related Sale (Optional)</Label>
             <Select value={selectedSale} onValueChange={setSelectedSale} disabled={!selectedClient}>
-              <SelectTrigger id="sale" className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500">
+              <SelectTrigger id="sale" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500">
                 <SelectValue placeholder="Select related sale" />
               </SelectTrigger>
-              <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
+              <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
                 <SelectItem value="none">No specific sale</SelectItem>
                 {sales.map((sale) => (
                   <SelectItem key={sale.id} value={sale.id}>
@@ -201,7 +201,7 @@ export default function UploadDocumentPage() {
               type="date"
               value={documentDate}
               onChange={(e) => setDocumentDate(e.target.value)}
-              className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
+              className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
             />
           </div>
 
@@ -213,11 +213,11 @@ export default function UploadDocumentPage() {
                 e.preventDefault()
                 chooseFile(e.dataTransfer.files[0])
               }}
-              className="border-2 border-dashed border-white/10 rounded-xl p-8 flex flex-col items-center justify-center bg-gradient-to-br from-purple-500/5 to-pink-600/5">
+              className="border-2 border-dashed border-ink/10 rounded-xl p-8 flex flex-col items-center justify-center bg-gradient-to-br from-purple-500/5 to-pink-600/5">
               <div className="h-16 w-16 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-600/20 flex items-center justify-center mb-4">
-                <Upload className="h-8 w-8 text-purple-400" />
+                <Upload className="h-8 w-8 text-purple-700 dark:text-purple-400" />
               </div>
-              <p className="text-sm text-white mb-2">{file ? file.name : "Drag and drop or click to upload"}</p>
+              <p className="text-sm text-ink mb-2">{file ? file.name : "Drag and drop or click to upload"}</p>
               <p className="text-xs text-muted-foreground mb-4">Supports PDF, JPG, PNG (Max 10MB)</p>
               <Input
                 id="file"
@@ -229,7 +229,7 @@ export default function UploadDocumentPage() {
               <Button
                 variant="outline"
                 onClick={() => document.getElementById("file")?.click()}
-                className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10 hover:text-purple-400"
+                className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-purple-700 dark:hover:text-purple-400"
               >
                 Select File
               </Button>
@@ -243,19 +243,19 @@ export default function UploadDocumentPage() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Any additional notes about this document"
-              className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
+              className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
             />
           </div>
 
           {error && (
-            <p role="alert" className="text-sm text-red-400">
+            <p role="alert" className="text-sm text-red-700 dark:text-red-400">
               {error}
             </p>
           )}
         </CardContent>
         <CardFooter className="flex justify-between">
           <Link href="/documents">
-            <Button variant="outline" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+            <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
               Cancel
             </Button>
           </Link>

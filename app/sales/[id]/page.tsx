@@ -132,14 +132,14 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
     <div className="flex-1 space-y-6 p-8 pt-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+          <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
             Sale Details
           </h2>
-          <p className="text-white/60 mt-2">View and manage sale information</p>
+          <p className="text-ink/60 mt-2">View and manage sale information</p>
         </div>
         <div className="flex gap-3">
           <Link href="/sales">
-            <Button variant="outline" className="rounded-xl border-white/10 hover:bg-white/10">
+            <Button variant="outline" className="rounded-xl border-ink/10 hover:bg-ink/10">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Sales
             </Button>
@@ -147,7 +147,7 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
           {sale.invoice_url && (
             <Button 
               variant="outline" 
-              className="rounded-xl border-white/10 hover:bg-white/10"
+              className="rounded-xl border-ink/10 hover:bg-ink/10"
               onClick={handleDownloadInvoice}
             >
               <Download className="h-4 w-4 mr-2" />
@@ -164,7 +164,7 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
         </div>
       </div>
 
-      <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+      <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Sale Information</CardTitle>
           <CardDescription>
@@ -185,15 +185,15 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
         <CardContent className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <p className="text-sm text-white/70">Client</p>
+              <p className="text-sm text-ink/70">Client</p>
               <p className="font-medium">{sale.client.name}</p>
             </div>
             <div className="space-y-1">
-              <p className="text-sm text-white/70">Payment Type</p>
+              <p className="text-sm text-ink/70">Payment Type</p>
               <p className="font-medium capitalize">{sale.payment_type}</p>
             </div>
             <div className="space-y-1">
-              <p className="text-sm text-white/70">Sale Date</p>
+              <p className="text-sm text-ink/70">Sale Date</p>
               <p className="font-medium">
                 {sale.sale_date ? 
                   new Date(sale.sale_date).toLocaleDateString('en-US', {
@@ -210,30 +210,30 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
               </p>
             </div>
             <div className="space-y-1">
-              <p className="text-sm text-white/70">Invoice Status</p>
+              <p className="text-sm text-ink/70">Invoice Status</p>
               <p className="font-medium">
                 {sale.invoice_url ? (
-                  <span className="text-green-400">Available</span>
+                  <span className="text-green-700 dark:text-green-400">Available</span>
                 ) : (
-                  <span className="text-yellow-400">Not Available</span>
+                  <span className="text-yellow-700 dark:text-yellow-400">Not Available</span>
                 )}
               </p>
             </div>
           </div>
 
-          <div className="rounded-xl overflow-hidden border border-white/10">
+          <div className="rounded-xl overflow-hidden border border-ink/10">
             <Table>
-              <TableHeader className="bg-white/5">
-                <TableRow className="hover:bg-white/5 border-white/10">
-                  <TableHead className="text-white/70">Product</TableHead>
-                  <TableHead className="text-white/70">Price (GHS)</TableHead>
-                  <TableHead className="text-white/70">Quantity</TableHead>
-                  <TableHead className="text-white/70 text-right">Total</TableHead>
+              <TableHeader className="bg-ink/5">
+                <TableRow className="hover:bg-ink/5 border-ink/10">
+                  <TableHead className="text-ink/70">Product</TableHead>
+                  <TableHead className="text-ink/70">Price (GHS)</TableHead>
+                  <TableHead className="text-ink/70">Quantity</TableHead>
+                  <TableHead className="text-ink/70 text-right">Total</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {sale.items.map((item) => (
-                  <TableRow key={item.id} className="hover:bg-white/5 border-white/10">
+                  <TableRow key={item.id} className="hover:bg-ink/5 border-ink/10">
                     <TableCell>{item.wine.name}</TableCell>
                     <TableCell>GHS {item.unit_price.toFixed(2)}</TableCell>
                     <TableCell>{item.quantity}</TableCell>
@@ -246,7 +246,7 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
             </Table>
           </div>
 
-          <div className="flex justify-between font-medium text-lg p-4 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-white/10">
+          <div className="flex justify-between font-medium text-lg p-4 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-ink/10">
             <span>Total Amount</span>
             <span>GH₵ {sale.total_amount.toFixed(2)}</span>
           </div>

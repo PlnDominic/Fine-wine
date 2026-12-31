@@ -13,27 +13,27 @@ interface ClientSalesTableProps {
 
 export function ClientSalesTable({ sales }: ClientSalesTableProps) {
   return (
-    <div className="rounded-md border border-white/10">
+    <div className="rounded-md border border-ink/10">
       <Table>
-        <TableHeader className="bg-white/5">
-          <TableRow className="hover:bg-white/5 border-white/10">
-            <TableHead className="text-white/70">Date</TableHead>
-            <TableHead className="text-white/70">Status</TableHead>
-            <TableHead className="text-white/70">Amount</TableHead>
-            <TableHead className="text-white/70 text-right">Actions</TableHead>
+        <TableHeader className="bg-ink/5">
+          <TableRow className="hover:bg-ink/5 border-ink/10">
+            <TableHead className="text-ink/70">Date</TableHead>
+            <TableHead className="text-ink/70">Status</TableHead>
+            <TableHead className="text-ink/70">Amount</TableHead>
+            <TableHead className="text-ink/70 text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {sales.map((sale) => (
-            <TableRow key={sale.id} className="hover:bg-white/5 border-white/10">
+            <TableRow key={sale.id} className="hover:bg-ink/5 border-ink/10">
               <TableCell>{new Date(sale.created_at).toLocaleDateString()}</TableCell>
               <TableCell>
                 <span className={cn(
                   "inline-flex items-center rounded-full px-2 py-1 text-xs font-medium",
                   {
-                    "bg-green-500/10 text-green-400": sale.status === "completed",
-                    "bg-yellow-500/10 text-yellow-400": sale.status === "pending",
-                    "bg-red-500/10 text-red-400": sale.status === "cancelled"
+                    "bg-green-500/10 text-green-700 dark:text-green-400": sale.status === "completed",
+                    "bg-yellow-500/10 text-yellow-700 dark:text-yellow-400": sale.status === "pending",
+                    "bg-red-500/10 text-red-700 dark:text-red-400": sale.status === "cancelled"
                   }
                 )}>
                   {sale.status}
@@ -42,7 +42,7 @@ export function ClientSalesTable({ sales }: ClientSalesTableProps) {
               <TableCell>GHS {sale.total_amount.toFixed(2)}</TableCell>
               <TableCell className="text-right">
                 <Link href={`/sales/${sale.id}`}>
-                  <Button variant="ghost" size="icon" className="rounded-full hover:bg-white/10">
+                  <Button variant="ghost" size="icon" className="rounded-full hover:bg-ink/10">
                     <Eye className="h-4 w-4" />
                   </Button>
                 </Link>

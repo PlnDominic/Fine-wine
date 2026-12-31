@@ -57,7 +57,7 @@ export function Sidebar() {
       <Button
         variant="ghost"
         size="icon"
-        className="md:hidden fixed top-4 left-4 z-50 bg-black/40 backdrop-blur-md border border-white/10 rounded-xl"
+        className="md:hidden fixed top-4 left-4 z-50 bg-paper/40 backdrop-blur-md border border-ink/10 rounded-xl"
         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
       >
         {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -74,16 +74,16 @@ export function Sidebar() {
       {/* Sidebar */}
       <div
         className={cn(
-          "w-64 bg-black/40 backdrop-blur-xl border-r border-white/10 h-full flex flex-col fixed md:relative z-40 transition-transform duration-300",
+          "w-64 bg-paper/40 backdrop-blur-xl border-r border-ink/10 h-full flex flex-col fixed md:relative z-40 transition-transform duration-300",
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0",
         )}
       >
-        <div className="p-6 border-b border-white/10 flex-shrink-0">
+        <div className="p-6 border-b border-ink/10 flex-shrink-0">
           <div className="flex items-center gap-3 font-bold text-xl">
             <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/20">
               <Building2 className="h-5 w-5 text-white" />
             </div>
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
               Camp's Inputs
             </span>
           </div>
@@ -94,9 +94,9 @@ export function Sidebar() {
               <Button
                 variant="ghost"
                 className={cn(
-                  "w-full justify-start gap-3 font-normal text-white/70 hover:text-white hover:bg-white/10 rounded-xl h-11",
+                  "w-full justify-start gap-3 font-normal text-ink/70 hover:text-ink hover:bg-ink/10 rounded-xl h-11",
                   pathname === route.path &&
-                    "bg-gradient-to-r from-green-500/20 to-emerald-600/20 text-white font-medium border-l-4 border-green-500",
+                    "bg-gradient-to-r from-green-500/20 to-emerald-600/20 text-ink font-medium border-l-4 border-green-500",
                 )}
               >
                 <route.icon className="h-5 w-5" />
@@ -105,7 +105,7 @@ export function Sidebar() {
             </Link>
           ))}
         </div>
-        <div className="p-3 border-t border-white/10 flex-shrink-0">
+        <div className="p-3 border-t border-ink/10 flex-shrink-0">
           <LogoutButton onClick={() => setIsMobileMenuOpen(false)} />
         </div>
       </div>

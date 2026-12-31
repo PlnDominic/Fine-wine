@@ -6,7 +6,7 @@ import Image from "next/image"
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-green-900/20 to-black overflow-hidden relative">
+    <div className="min-h-screen bg-gradient-to-br from-paper via-green-600/10 dark:via-green-900/20 to-paper dark:to-paper overflow-hidden relative">
       {/* Background Effects */}
       <div className="absolute inset-0">
                   <div className="absolute top-20 left-20 w-72 h-72 bg-green-500/10 rounded-full blur-3xl"></div>
@@ -22,12 +22,12 @@ export default function LandingPage() {
               <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/20">
                 <Building2 className="h-6 w-6 text-white" />
               </div>
-              <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+              <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
                 Camp's Inputs
               </span>
             </div>
             <Link href="/login">
-              <Button variant="outline" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10 text-white">
+              <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10 text-ink">
                 Sign In
               </Button>
             </Link>
@@ -40,15 +40,15 @@ export default function LandingPage() {
             {/* Left Content */}
             <div className="text-center lg:text-left">
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-white/80">
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-ink to-ink/80">
                   Manage Your
                 </span>
                 <br />
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
                   Input Solutions
                 </span>
               </h1>
-              <p className="text-xl md:text-2xl text-white/70 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              <p className="text-xl md:text-2xl text-ink/70 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                 Track sales, manage clients, handle payments, and store documentation for your input supply business
                 with our futuristic management platform.
               </p>
@@ -65,18 +65,18 @@ export default function LandingPage() {
               </Link>
 
               {/* Stats */}
-              <div className="grid grid-cols-2 gap-8 mt-12 pt-8 border-t border-white/10">
+              <div className="grid grid-cols-2 gap-8 mt-12 pt-8 border-t border-ink/10">
                 <div className="text-center">
-                  <div className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+                  <div className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
                     50+
                   </div>
-                  <div className="text-sm text-white/60 mt-1">Happy Clients</div>
+                  <div className="text-sm text-ink/60 mt-1">Happy Clients</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+                  <div className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
                     1K+
                   </div>
-                  <div className="text-sm text-white/60 mt-1">Sales Tracked</div>
+                  <div className="text-sm text-ink/60 mt-1">Sales Tracked</div>
                 </div>
               </div>
             </div>
@@ -84,7 +84,7 @@ export default function LandingPage() {
             {/* Right Content - Hero Image */}
             <div className="relative">
               <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-green-500/20 to-emerald-600/20 p-1">
-                <div className="rounded-xl overflow-hidden bg-black/20 backdrop-blur-sm">
+                <div className="rounded-xl overflow-hidden bg-paper/20 backdrop-blur-sm">
                   <Image
                     src="/images/hero-image.jpeg"
                     alt="Professional business owner managing wholesale operations"

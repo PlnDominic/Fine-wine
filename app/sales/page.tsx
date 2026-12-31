@@ -216,14 +216,14 @@ export default function SalesPage() {
   return (
     <div className="flex-1 space-y-6 p-8 pt-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
           Sales
         </h2>
         <div className="flex gap-3">
           <Button 
             variant="outline" 
             onClick={fetchSales}
-            className="rounded-xl border-white/10 hover:bg-white/10"
+            className="rounded-xl border-ink/10 hover:bg-ink/10"
             disabled={loading}
           >
             <RefreshCw className={`mr-2 h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
@@ -238,27 +238,27 @@ export default function SalesPage() {
         </div>
       </div>
 
-      <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+      <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">All Sales</CardTitle>
           <CardDescription>View and manage all sales records</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="rounded-xl overflow-hidden border border-white/10">
+          <div className="rounded-xl overflow-hidden border border-ink/10">
             <Table>
-              <TableHeader className="bg-white/5">
-                <TableRow className="hover:bg-white/5 border-white/10">
-                  <TableHead className="text-white/70">Date</TableHead>
-                  <TableHead className="text-white/70">Client</TableHead>
-                  <TableHead className="text-white/70">Payment Type</TableHead>
-                  <TableHead className="text-white/70">Invoice</TableHead>
-                  <TableHead className="text-white/70 text-right">Total</TableHead>
-                  <TableHead className="text-white/70 text-right">Actions</TableHead>
+              <TableHeader className="bg-ink/5">
+                <TableRow className="hover:bg-ink/5 border-ink/10">
+                  <TableHead className="text-ink/70">Date</TableHead>
+                  <TableHead className="text-ink/70">Client</TableHead>
+                  <TableHead className="text-ink/70">Payment Type</TableHead>
+                  <TableHead className="text-ink/70">Invoice</TableHead>
+                  <TableHead className="text-ink/70 text-right">Total</TableHead>
+                  <TableHead className="text-ink/70 text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {sales.length === 0 ? (
-                  <TableRow className="hover:bg-white/5 border-white/10">
+                  <TableRow className="hover:bg-ink/5 border-ink/10">
                     <TableCell colSpan={6} className="text-center text-muted-foreground py-6">
                       No sales recorded yet. Click "New Sale" to create your first sale.
                     </TableCell>
@@ -267,7 +267,7 @@ export default function SalesPage() {
                   sales.map((sale) => (
                     <TableRow
                       key={sale.id}
-                      className="hover:bg-white/5 border-white/10"
+                      className="hover:bg-ink/5 border-ink/10"
                     >
                       <TableCell>
                         {sale.sale_date ? 
@@ -290,7 +290,7 @@ export default function SalesPage() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="rounded-lg hover:bg-white/10 hover:text-green-400"
+                            className="rounded-lg hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400"
                             onClick={() => handleDownloadInvoice(sale)}
                           >
                             <Download className="h-4 w-4 mr-2" />
@@ -308,7 +308,7 @@ export default function SalesPage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 rounded-lg hover:bg-white/10 hover:text-green-400"
+                            className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400"
                             onClick={() => router.push(`/sales/${sale.id}`)}
                             title="View Details"
                           >
@@ -317,7 +317,7 @@ export default function SalesPage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 rounded-lg hover:bg-white/10 hover:text-blue-400"
+                            className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-blue-700 dark:hover:text-blue-400"
                             onClick={() => router.push(`/sales/${sale.id}/edit`)}
                             title="Edit Sale"
                           >
@@ -327,7 +327,7 @@ export default function SalesPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 rounded-lg hover:bg-white/10 hover:text-green-400"
+                              className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400"
                               onClick={() => handleDownloadInvoice(sale)}
                               title="Download Invoice"
                             >
@@ -337,7 +337,7 @@ export default function SalesPage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 rounded-lg hover:bg-white/10 hover:text-red-400"
+                            className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-red-700 dark:hover:text-red-400"
                             onClick={() => handleDeleteSale(sale.id)}
                             disabled={deleting === sale.id}
                             title="Delete Sale"

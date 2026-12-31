@@ -29,8 +29,8 @@ export function Overview({ data }: OverviewProps) {
         />
         <Tooltip
           contentStyle={{
-            backgroundColor: 'rgba(0, 0, 0, 0.8)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            backgroundColor: 'hsl(var(--paper) / 0.8)',
+            border: '1px solid hsl(var(--ink) / 0.1)',
             borderRadius: '8px',
             color: 'white'
           }}

@@ -49,28 +49,28 @@ const recentActivity = [
 
 export function RecentActivityTable() {
   return (
-    <div className="rounded-xl overflow-hidden border border-white/10">
+    <div className="rounded-xl overflow-hidden border border-ink/10">
       <div className="overflow-x-auto">
         <Table>
-          <TableHeader className="bg-white/5">
-            <TableRow className="hover:bg-white/5 border-white/10">
-              <TableHead className="text-white/70 whitespace-nowrap">Type</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Client</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Amount</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Status</TableHead>
-              <TableHead className="text-white/70 whitespace-nowrap">Date</TableHead>
+          <TableHeader className="bg-ink/5">
+            <TableRow className="hover:bg-ink/5 border-ink/10">
+              <TableHead className="text-ink/70 whitespace-nowrap">Type</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Client</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Amount</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Status</TableHead>
+              <TableHead className="text-ink/70 whitespace-nowrap">Date</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {recentActivity.map((activity) => (
-              <TableRow key={activity.id} className="hover:bg-white/5 border-white/10">
+              <TableRow key={activity.id} className="hover:bg-ink/5 border-ink/10">
                 <TableCell className="whitespace-nowrap">
                   <Badge
                     variant="secondary"
                     className={
                       activity.type === "sale"
-                        ? "bg-green-500/20 text-green-400 hover:bg-green-500/30"
-                        : "bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30"
+                        ? "bg-green-500/20 text-green-700 dark:text-green-400 hover:bg-green-500/30"
+                        : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/30"
                     }
                   >
                     {activity.type === "sale" ? "Sale" : "Payment"}
@@ -83,8 +83,8 @@ export function RecentActivityTable() {
                     variant={activity.status === "completed" ? "outline" : "destructive"}
                     className={
                       activity.status === "completed"
-                        ? "border-green-500/50 text-green-400"
-                        : "bg-red-500/20 text-red-400 hover:bg-red-500/30 border-0"
+                        ? "border-green-500/50 text-green-700 dark:text-green-400"
+                        : "bg-red-500/20 text-red-700 dark:text-red-400 hover:bg-red-500/30 border-0"
                     }
                   >
                     {activity.status === "completed" ? "Paid" : "Credit"}

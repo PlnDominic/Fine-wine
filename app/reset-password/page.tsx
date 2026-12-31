@@ -65,7 +65,7 @@ export default function ResetPasswordPage() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-black via-green-900/20 to-black flex items-center justify-center p-4 relative overflow-hidden">
+      <div className="min-h-screen bg-gradient-to-br from-paper via-green-600/10 dark:via-green-900/20 to-paper dark:to-paper flex items-center justify-center p-4 relative overflow-hidden">
         {/* Background Effects */}
         <div className="absolute inset-0">
           <div className="absolute top-20 left-20 w-72 h-72 bg-green-500/10 rounded-full blur-3xl"></div>
@@ -74,28 +74,28 @@ export default function ResetPasswordPage() {
 
         {/* Back Button */}
         <Link href="/login" className="absolute top-6 left-6 z-20">
-          <Button variant="outline" size="icon" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+          <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
 
         <div className="relative z-10 w-full max-w-md">
-          <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader className="text-center pb-6">
               <div className="flex justify-center mb-4">
                 <div className="h-16 w-16 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/20">
                   <Building2 className="h-8 w-8 text-white" />
                 </div>
               </div>
-              <CardTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+              <CardTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
                 Check Your Email
               </CardTitle>
-              <CardDescription className="text-white/60">
+              <CardDescription className="text-ink/60">
                 We've sent password reset instructions to {email}
               </CardDescription>
             </CardHeader>
             <CardContent className="text-center">
-              <p className="text-white/70 mb-6">
+              <p className="text-ink/70 mb-6">
                 Click the link in the email to reset your password. If you don't see the email, check your spam folder.
               </p>
               <Link href="/login">
@@ -111,7 +111,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-green-900/20 to-black flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-paper via-green-600/10 dark:via-green-900/20 to-paper dark:to-paper flex items-center justify-center p-4 relative overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-20 w-72 h-72 bg-green-500/10 rounded-full blur-3xl"></div>
@@ -120,23 +120,23 @@ export default function ResetPasswordPage() {
 
       {/* Back Button */}
       <Link href="/login" className="absolute top-6 left-6 z-20">
-        <Button variant="outline" size="icon" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+        <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
           <ArrowLeft className="h-4 w-4" />
         </Button>
       </Link>
 
       <div className="relative z-10 w-full max-w-md">
-        <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
           <CardHeader className="text-center pb-6">
             <div className="flex justify-center mb-4">
               <div className="h-16 w-16 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/20">
                 <Building2 className="h-8 w-8 text-white" />
               </div>
             </div>
-            <CardTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+            <CardTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
               Reset Password
             </CardTitle>
-            <CardDescription className="text-white/60">
+            <CardDescription className="text-ink/60">
               Enter your email to receive reset instructions
             </CardDescription>
           </CardHeader>
@@ -150,7 +150,7 @@ export default function ResetPasswordPage() {
                   placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                   required
                   disabled={isLoading}
                 />
@@ -171,9 +171,9 @@ export default function ResetPasswordPage() {
               </Button>
             </form>
             <div className="mt-6 text-center">
-              <p className="text-sm text-white/60">
+              <p className="text-sm text-ink/60">
                 Remember your password?{" "}
-                <Link href="/login" className="text-green-400 hover:text-green-300">
+                <Link href="/login" className="text-green-700 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300">
                   Back to login
                 </Link>
               </p>

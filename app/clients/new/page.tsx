@@ -84,16 +84,16 @@ export default function NewClientPage() {
     <div className="flex-1 space-y-6 p-8 pt-6">
       <div className="flex items-center gap-2">
         <Link href="/clients">
-          <Button variant="outline" size="icon" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+          <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
+        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-800 dark:from-purple-400 dark:to-pink-600">
           Add New Client
         </h2>
       </div>
 
-      <Card className="max-w-2xl mx-auto bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+      <Card className="max-w-2xl mx-auto bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Client Information</CardTitle>
           <CardDescription>Add a new client to your system. All fields marked with * are required.</CardDescription>
@@ -106,7 +106,7 @@ export default function NewClientPage() {
                 id="name"
                 name="name"
                 placeholder="Enter client name"
-                className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
                 required
               />
             </div>
@@ -117,7 +117,7 @@ export default function NewClientPage() {
                 id="phone"
                 name="phone"
                 placeholder="Enter phone number"
-                className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
                 required
               />
             </div>
@@ -129,7 +129,7 @@ export default function NewClientPage() {
                 name="email"
                 type="email"
                 placeholder="Enter email address"
-                className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
               />
             </div>
 
@@ -139,7 +139,7 @@ export default function NewClientPage() {
                 id="address"
                 name="address"
                 placeholder="Enter client address"
-                className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
               />
             </div>
 
@@ -149,13 +149,13 @@ export default function NewClientPage() {
                 id="notes"
                 name="notes"
                 placeholder="Any additional notes about this client"
-                className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-purple-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
               />
             </div>
           </CardContent>
           <CardFooter className="flex justify-between">
             <Link href="/clients">
-              <Button variant="outline" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+              <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
                 Cancel
               </Button>
             </Link>
@@ -171,7 +171,7 @@ export default function NewClientPage() {
       </Card>
 
       {error && (
-        <div className="text-red-400 text-center p-4 rounded-lg bg-red-900/20">
+        <div className="text-red-700 dark:text-red-400 text-center p-4 rounded-lg bg-red-500/10 dark:bg-red-900/20">
           {error}
         </div>
       )}

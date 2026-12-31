@@ -213,14 +213,14 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
     <div className="flex-1 space-y-6 p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+          <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
             Edit Payment
           </h2>
-          <p className="text-white/60 mt-2">Update payment information</p>
+          <p className="text-ink/60 mt-2">Update payment information</p>
         </div>
         <div className="flex gap-3">
           <Link href={`/payments/${resolvedParams.id}`}>
-            <Button variant="outline" className="rounded-xl border-white/10 hover:bg-white/10">
+            <Button variant="outline" className="rounded-xl border-ink/10 hover:bg-ink/10">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back
             </Button>
@@ -236,7 +236,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
         </div>
       </div>
 
-      <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+      <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Payment Information</CardTitle>
           <CardDescription>Update the payment details</CardDescription>
@@ -251,14 +251,14 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                 step="0.01"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="rounded-xl bg-white/5 border-white/10 focus-visible:ring-green-500"
+                className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500"
                 placeholder="0.00"
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="payment_method">Payment Method *</Label>
               <Select value={paymentMethod} onValueChange={setPaymentMethod}>
-                <SelectTrigger className="rounded-xl bg-white/5 border-white/10 focus-visible:ring-green-500">
+                <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500">
                   <SelectValue placeholder="Select payment method" />
                 </SelectTrigger>
                 <SelectContent>
@@ -279,7 +279,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                 type="date"
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
-                className="rounded-xl bg-white/5 border-white/10 focus-visible:ring-green-500"
+                className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500"
               />
             </div>
             <div className="space-y-2">
@@ -289,7 +289,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                 type="text"
                 value={reference}
                 onChange={(e) => setReference(e.target.value)}
-                className="rounded-xl bg-white/5 border-white/10 focus-visible:ring-green-500"
+                className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500"
                 placeholder="Payment reference or note"
               />
             </div>
@@ -307,7 +307,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                     setSelectedSale("")
                   }}
                 >
-                  <SelectTrigger className="rounded-xl bg-white/5 border-white/10 focus-visible:ring-green-500">
+                  <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500">
                     <SelectValue placeholder="Select client" />
                   </SelectTrigger>
                   <SelectContent>
@@ -327,7 +327,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                   onValueChange={setSelectedSale} 
                   disabled={!selectedClient}
                 >
-                  <SelectTrigger className="rounded-xl bg-white/5 border-white/10 focus-visible:ring-green-500">
+                  <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500">
                     <SelectValue placeholder="Select related sale" />
                   </SelectTrigger>
                   <SelectContent>
@@ -344,19 +344,19 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
           </div>
 
           {/* Current Payment Info */}
-          <div className="p-4 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-white/10">
+          <div className="p-4 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-ink/10">
             <h4 className="font-semibold mb-2">Current Payment Information</h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div>
-                <p className="text-white/70">Original Amount</p>
+                <p className="text-ink/70">Original Amount</p>
                 <p className="font-medium">GH₵ {payment.amount.toFixed(2)}</p>
               </div>
               <div>
-                <p className="text-white/70">Original Method</p>
+                <p className="text-ink/70">Original Method</p>
                 <p className="font-medium capitalize">{payment.payment_method.replace('-', ' ')}</p>
               </div>
               <div>
-                <p className="text-white/70">Created Date</p>
+                <p className="text-ink/70">Created Date</p>
                 <p className="font-medium">
                   {new Date(payment.created_at).toLocaleDateString('en-US', {
                     year: 'numeric',

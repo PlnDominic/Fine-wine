@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useTheme } from "next-themes"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -12,6 +13,11 @@ import { Textarea } from "@/components/ui/textarea"
 import { User, Bell, Shield, Palette, Database, Mail } from "lucide-react"
 
 export default function SettingsPage() {
+  const { theme, setTheme } = useTheme()
+  // The saved theme is only known in the browser, so wait before showing it
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+
   const [notifications, setNotifications] = useState({
     email: true,
     push: false,
@@ -29,59 +35,59 @@ export default function SettingsPage() {
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="space-y-8">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">
             Settings
           </h2>
-          <p className="text-white/60 mt-2">Manage your account settings and preferences.</p>
+          <p className="text-ink/60 mt-2">Manage your account settings and preferences.</p>
         </div>
 
         <div className="grid gap-8">
           {/* Profile Settings */}
-          <div className="rounded-xl bg-white/5 border border-white/10 p-6">
+          <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
               <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center">
-                <User className="h-5 w-5 text-green-400" />
+                <User className="h-5 w-5 text-green-700 dark:text-green-400" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Profile Information</h3>
-                <p className="text-white/60 text-sm">Update your personal information and contact details.</p>
+                <h3 className="text-lg font-semibold text-ink">Profile Information</h3>
+                <p className="text-ink/60 text-sm">Update your personal information and contact details.</p>
               </div>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">Full Name</label>
+                <label className="block text-sm font-medium text-ink/80 mb-2">Full Name</label>
                 <Input
                   placeholder="Enter your full name"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">Email</label>
+                <label className="block text-sm font-medium text-ink/80 mb-2">Email</label>
                 <Input
                   type="email"
                   placeholder="Enter your email"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">Phone</label>
+                <label className="block text-sm font-medium text-ink/80 mb-2">Phone</label>
                 <Input
                   placeholder="Enter your phone number"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">Company</label>
+                <label className="block text-sm font-medium text-ink/80 mb-2">Company</label>
                 <Input
                   placeholder="Enter your company name"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">Position</label>
+                <label className="block text-sm font-medium text-ink/80 mb-2">Position</label>
                 <Input
                   placeholder="Enter your position"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
             </div>
@@ -91,39 +97,39 @@ export default function SettingsPage() {
           </div>
 
           {/* Security Settings */}
-          <div className="rounded-xl bg-white/5 border border-white/10 p-6">
+          <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
               <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center">
-                <Shield className="h-5 w-5 text-green-400" />
+                <Shield className="h-5 w-5 text-green-700 dark:text-green-400" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Security</h3>
-                <p className="text-white/60 text-sm">Manage your password and security preferences.</p>
+                <h3 className="text-lg font-semibold text-ink">Security</h3>
+                <p className="text-ink/60 text-sm">Manage your password and security preferences.</p>
               </div>
             </div>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">Current Password</label>
+                <label className="block text-sm font-medium text-ink/80 mb-2">Current Password</label>
                 <Input
                   type="password"
                   placeholder="Enter current password"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">New Password</label>
+                <label className="block text-sm font-medium text-ink/80 mb-2">New Password</label>
                 <Input
                   type="password"
                   placeholder="Enter new password"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">Confirm New Password</label>
+                <label className="block text-sm font-medium text-ink/80 mb-2">Confirm New Password</label>
                 <Input
                   type="password"
                   placeholder="Confirm new password"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
             </div>
@@ -133,21 +139,21 @@ export default function SettingsPage() {
           </div>
 
           {/* Appearance Settings */}
-          <div className="rounded-xl bg-white/5 border border-white/10 p-6">
+          <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
               <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center">
-                <Palette className="h-5 w-5 text-green-400" />
+                <Palette className="h-5 w-5 text-green-700 dark:text-green-400" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Appearance</h3>
-                <p className="text-white/60 text-sm">Customize the look and feel of your dashboard.</p>
+                <h3 className="text-lg font-semibold text-ink">Appearance</h3>
+                <p className="text-ink/60 text-sm">Customize the look and feel of your dashboard.</p>
               </div>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">Theme</label>
-                <Select>
-                  <SelectTrigger className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500">
+                <label className="block text-sm font-medium text-ink/80 mb-2" htmlFor="theme">Theme</label>
+                <Select value={mounted ? theme : undefined} onValueChange={setTheme}>
+                  <SelectTrigger id="theme" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
                     <SelectValue placeholder="Select theme" />
                   </SelectTrigger>
                   <SelectContent>
@@ -158,9 +164,9 @@ export default function SettingsPage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">Language</label>
+                <label className="block text-sm font-medium text-ink/80 mb-2">Language</label>
                 <Select>
-                  <SelectTrigger className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500">
+                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
                     <SelectValue placeholder="Select language" />
                   </SelectTrigger>
                   <SelectContent>
@@ -171,9 +177,9 @@ export default function SettingsPage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-2">Date Format</label>
+                <label className="block text-sm font-medium text-ink/80 mb-2">Date Format</label>
                 <Select>
-                  <SelectTrigger className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500">
+                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
                     <SelectValue placeholder="Select date format" />
                   </SelectTrigger>
                   <SelectContent>
@@ -190,50 +196,50 @@ export default function SettingsPage() {
           </div>
 
           {/* Notification Settings */}
-          <div className="rounded-xl bg-white/5 border border-white/10 p-6">
+          <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
               <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center">
-                <Bell className="h-5 w-5 text-green-400" />
+                <Bell className="h-5 w-5 text-green-700 dark:text-green-400" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Notifications</h3>
-                <p className="text-white/60 text-sm">Configure how you receive notifications.</p>
+                <h3 className="text-lg font-semibold text-ink">Notifications</h3>
+                <p className="text-ink/60 text-sm">Configure how you receive notifications.</p>
               </div>
             </div>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-white font-medium">Email Notifications</h4>
-                  <p className="text-white/60 text-sm">Receive notifications via email</p>
+                  <h4 className="text-ink font-medium">Email Notifications</h4>
+                  <p className="text-ink/60 text-sm">Receive notifications via email</p>
                 </div>
                 <Switch />
               </div>
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-white font-medium">Push Notifications</h4>
-                  <p className="text-white/60 text-sm">Receive push notifications in your browser</p>
+                  <h4 className="text-ink font-medium">Push Notifications</h4>
+                  <p className="text-ink/60 text-sm">Receive push notifications in your browser</p>
                 </div>
                 <Switch />
               </div>
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-white font-medium">Sales Alerts</h4>
-                  <p className="text-white/60 text-sm">Get notified when new sales are made</p>
+                  <h4 className="text-ink font-medium">Sales Alerts</h4>
+                  <p className="text-ink/60 text-sm">Get notified when new sales are made</p>
                 </div>
                 <Switch />
               </div>
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-white font-medium">Payment Reminders</h4>
-                  <p className="text-white/60 text-sm">Receive reminders for pending payments</p>
+                  <h4 className="text-ink font-medium">Payment Reminders</h4>
+                  <p className="text-ink/60 text-sm">Receive reminders for pending payments</p>
                 </div>
                 <Switch />
               </div>
             </div>
             <div className="mt-6">
-              <label className="block text-sm font-medium text-white/80 mb-2">Notification Frequency</label>
+              <label className="block text-sm font-medium text-ink/80 mb-2">Notification Frequency</label>
               <Select>
-                <SelectTrigger className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500">
+                <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
                   <SelectValue placeholder="Select frequency" />
                 </SelectTrigger>
                 <SelectContent>
@@ -251,51 +257,51 @@ export default function SettingsPage() {
       </div>
 
       <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="bg-black/40 backdrop-blur-md border border-white/10 rounded-xl p-1 w-full sm:w-auto grid grid-cols-2 sm:grid-cols-6 gap-1">
+        <TabsList className="bg-paper/40 backdrop-blur-md border border-ink/10 rounded-xl p-1 w-full sm:w-auto grid grid-cols-2 sm:grid-cols-6 gap-1">
           <TabsTrigger
             value="profile"
-            className="rounded-lg data-[state=active]:bg-white/10 data-[state=active]:text-white"
+            className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
           >
             Profile
           </TabsTrigger>
           <TabsTrigger
             value="notifications"
-            className="rounded-lg data-[state=active]:bg-white/10 data-[state=active]:text-white"
+            className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
           >
             Notifications
           </TabsTrigger>
           <TabsTrigger
             value="security"
-            className="rounded-lg data-[state=active]:bg-white/10 data-[state=active]:text-white"
+            className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
           >
             Security
           </TabsTrigger>
           <TabsTrigger
             value="appearance"
-            className="rounded-lg data-[state=active]:bg-white/10 data-[state=active]:text-white"
+            className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
           >
             Appearance
           </TabsTrigger>
           <TabsTrigger
             value="backup"
-            className="rounded-lg data-[state=active]:bg-white/10 data-[state=active]:text-white"
+            className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
           >
             Backup
           </TabsTrigger>
           <TabsTrigger
             value="integrations"
-            className="rounded-lg data-[state=active]:bg-white/10 data-[state=active]:text-white"
+            className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
           >
             Integrations
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile" className="space-y-6">
-          <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center">
-                  <User className="h-5 w-5 text-green-400" />
+                  <User className="h-5 w-5 text-green-700 dark:text-green-400" />
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Profile Information</CardTitle>
@@ -311,7 +317,7 @@ export default function SettingsPage() {
                     id="name"
                     value={profile.name}
                     onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                    className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                   />
                 </div>
                 <div className="space-y-2">
@@ -321,7 +327,7 @@ export default function SettingsPage() {
                     type="email"
                     value={profile.email}
                     onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                    className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                   />
                 </div>
               </div>
@@ -332,7 +338,7 @@ export default function SettingsPage() {
                     id="phone"
                     value={profile.phone}
                     onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-                    className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                   />
                 </div>
                 <div className="space-y-2">
@@ -341,7 +347,7 @@ export default function SettingsPage() {
                     id="company"
                     value={profile.company}
                     onChange={(e) => setProfile({ ...profile, company: e.target.value })}
-                    className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                   />
                 </div>
               </div>
@@ -350,7 +356,7 @@ export default function SettingsPage() {
                 <Textarea
                   id="bio"
                   placeholder="Tell us about yourself and your business..."
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
               <Button className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-xl">
@@ -361,11 +367,11 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="notifications" className="space-y-6">
-          <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-600/20 flex items-center justify-center">
-                  <Bell className="h-5 w-5 text-blue-400" />
+                  <Bell className="h-5 w-5 text-blue-700 dark:text-blue-400" />
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Notification Preferences</CardTitle>
@@ -375,7 +381,7 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">Email Notifications</h4>
                     <p className="text-sm text-muted-foreground">Receive notifications via email</p>
@@ -385,7 +391,7 @@ export default function SettingsPage() {
                     onCheckedChange={(checked) => setNotifications({ ...notifications, email: checked })}
                   />
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">Push Notifications</h4>
                     <p className="text-sm text-muted-foreground">Receive push notifications in your browser</p>
@@ -395,7 +401,7 @@ export default function SettingsPage() {
                     onCheckedChange={(checked) => setNotifications({ ...notifications, push: checked })}
                   />
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">SMS Notifications</h4>
                     <p className="text-sm text-muted-foreground">Receive important alerts via SMS</p>
@@ -414,11 +420,11 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="security" className="space-y-6">
-          <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-red-500/20 to-orange-600/20 flex items-center justify-center">
-                  <Shield className="h-5 w-5 text-red-400" />
+                  <Shield className="h-5 w-5 text-red-700 dark:text-red-400" />
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Security Settings</CardTitle>
@@ -433,7 +439,7 @@ export default function SettingsPage() {
                   id="current-password"
                   type="password"
                   placeholder="Enter current password"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
               <div className="space-y-2">
@@ -442,7 +448,7 @@ export default function SettingsPage() {
                   id="new-password"
                   type="password"
                   placeholder="Enter new password"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
               <div className="space-y-2">
@@ -451,10 +457,10 @@ export default function SettingsPage() {
                   id="confirm-password"
                   type="password"
                   placeholder="Confirm new password"
-                  className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
                 />
               </div>
-              <div className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+              <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                 <div className="space-y-1">
                   <h4 className="font-medium">Two-Factor Authentication</h4>
                   <p className="text-sm text-muted-foreground">Add an extra layer of security to your account</p>
@@ -469,11 +475,11 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="appearance" className="space-y-6">
-          <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-pink-500/20 to-purple-600/20 flex items-center justify-center">
-                  <Palette className="h-5 w-5 text-pink-400" />
+                  <Palette className="h-5 w-5 text-pink-700 dark:text-pink-400" />
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Appearance Settings</CardTitle>
@@ -483,12 +489,12 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="space-y-2">
-                <Label htmlFor="theme">Theme</Label>
-                <Select defaultValue="dark">
-                  <SelectTrigger className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500">
+                <Label htmlFor="appearance-theme">Theme</Label>
+                <Select value={mounted ? theme : undefined} onValueChange={setTheme}>
+                  <SelectTrigger id="appearance-theme" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
+                  <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
                     <SelectItem value="dark">Dark</SelectItem>
                     <SelectItem value="light">Light</SelectItem>
                     <SelectItem value="system">System</SelectItem>
@@ -498,10 +504,10 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="language">Language</Label>
                 <Select defaultValue="en">
-                  <SelectTrigger className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500">
+                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
+                  <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
                     <SelectItem value="en">English</SelectItem>
                     <SelectItem value="tw">Twi</SelectItem>
                     <SelectItem value="ga">Ga</SelectItem>
@@ -512,10 +518,10 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="currency">Default Currency</Label>
                 <Select defaultValue="ghs">
-                  <SelectTrigger className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500">
+                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
+                  <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
                     <SelectItem value="ghs">Ghanaian Cedi (GH₵)</SelectItem>
                     <SelectItem value="usd">US Dollar ($)</SelectItem>
                     <SelectItem value="eur">Euro (€)</SelectItem>
@@ -530,11 +536,11 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="backup" className="space-y-6">
-          <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-green-500/20 to-blue-600/20 flex items-center justify-center">
-                  <Database className="h-5 w-5 text-green-400" />
+                  <Database className="h-5 w-5 text-green-700 dark:text-green-400" />
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Data Backup & Export</CardTitle>
@@ -543,7 +549,7 @@ export default function SettingsPage() {
               </div>
             </CardHeader>
             <CardContent className="space-y-5">
-              <div className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+              <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                 <div className="space-y-1">
                   <h4 className="font-medium">Automatic Backups</h4>
                   <p className="text-sm text-muted-foreground">Automatically backup your data daily</p>
@@ -553,10 +559,10 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="backup-frequency">Backup Frequency</Label>
                 <Select defaultValue="daily">
-                  <SelectTrigger className="bg-white/5 border-white/10 rounded-lg focus-visible:ring-green-500">
+                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-black/90 backdrop-blur-md border-white/10">
+                  <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
                     <SelectItem value="daily">Daily</SelectItem>
                     <SelectItem value="weekly">Weekly</SelectItem>
                     <SelectItem value="monthly">Monthly</SelectItem>
@@ -566,16 +572,16 @@ export default function SettingsPage() {
               <div className="space-y-3">
                 <h4 className="font-medium">Export Data</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <Button variant="outline" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+                  <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Export Clients
                   </Button>
-                  <Button variant="outline" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+                  <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Export Sales
                   </Button>
-                  <Button variant="outline" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+                  <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Export Payments
                   </Button>
-                  <Button variant="outline" className="rounded-xl bg-white/5 border-white/10 hover:bg-white/10">
+                  <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Export All Data
                   </Button>
                 </div>
@@ -588,11 +594,11 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="integrations" className="space-y-6">
-          <Card className="bg-black/40 backdrop-blur-md border-white/10 rounded-xl">
+          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 flex items-center justify-center">
-                  <Mail className="h-5 w-5 text-cyan-400" />
+                  <Mail className="h-5 w-5 text-cyan-700 dark:text-cyan-400" />
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Third-Party Integrations</CardTitle>
@@ -602,39 +608,39 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">Mobile Money API</h4>
                     <p className="text-sm text-muted-foreground">Connect with MTN Mobile Money and Vodafone Cash</p>
                   </div>
-                  <Button variant="outline" className="rounded-lg bg-white/5 border-white/10 hover:bg-white/10">
+                  <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Configure
                   </Button>
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">Email Service</h4>
                     <p className="text-sm text-muted-foreground">Send automated emails and receipts</p>
                   </div>
-                  <Button variant="outline" className="rounded-lg bg-white/5 border-white/10 hover:bg-white/10">
+                  <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Configure
                   </Button>
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">SMS Gateway</h4>
                     <p className="text-sm text-muted-foreground">Send SMS notifications to clients</p>
                   </div>
-                  <Button variant="outline" className="rounded-lg bg-white/5 border-white/10 hover:bg-white/10">
+                  <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Configure
                   </Button>
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
                   <div className="space-y-1">
                     <h4 className="font-medium">Cloud Storage</h4>
                     <p className="text-sm text-muted-foreground">Sync documents with Google Drive or Dropbox</p>
                   </div>
-                  <Button variant="outline" className="rounded-lg bg-white/5 border-white/10 hover:bg-white/10">
+                  <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
                     Configure
                   </Button>
                 </div>

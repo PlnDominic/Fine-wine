@@ -23,6 +23,9 @@ const config = {
         sans: ["var(--font-inter)"],
       },
       colors: {
+        // ink is white in dark mode and near-black in light mode; paper is the opposite
+        ink: "hsl(var(--ink) / <alpha-value>)",
+        paper: "hsl(var(--paper) / <alpha-value>)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

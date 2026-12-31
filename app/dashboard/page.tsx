@@ -153,10 +153,10 @@ export default function DashboardPage() {
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
-        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600">Dashboard</h2>
+        <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-800 dark:from-green-400 dark:to-emerald-600">Dashboard</h2>
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <Card className="bg-black/40 backdrop-blur-md border-white/10">
+        <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
               </CardHeader>
@@ -168,19 +168,19 @@ export default function DashboardPage() {
               </CardContent>
             </Card>
 
-        <Card className="bg-black/40 backdrop-blur-md border-white/10">
+        <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Credits</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-orange-400">GHS {stats.totalCredits.toFixed(2)}</div>
+            <div className="text-2xl font-bold text-orange-700 dark:text-orange-400">GHS {stats.totalCredits.toFixed(2)}</div>
             <p className="text-xs text-muted-foreground">
               Total amount owed by clients
             </p>
           </CardContent>
         </Card>
 
-        <Card className="bg-black/40 backdrop-blur-md border-white/10">
+        <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Sales</CardTitle>
               </CardHeader>
@@ -192,7 +192,7 @@ export default function DashboardPage() {
               </CardContent>
             </Card>
 
-        <Card className="bg-black/40 backdrop-blur-md border-white/10">
+        <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Active Clients</CardTitle>
               </CardHeader>
@@ -204,7 +204,7 @@ export default function DashboardPage() {
               </CardContent>
             </Card>
 
-        <Card className="bg-black/40 backdrop-blur-md border-white/10">
+        <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Average Sale</CardTitle>
           </CardHeader>
@@ -219,7 +219,7 @@ export default function DashboardPage() {
             </Card>
           </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4 bg-black/40 backdrop-blur-md border-white/10">
+        <Card className="col-span-4 bg-paper/40 backdrop-blur-md border-ink/10">
               <CardHeader>
             <CardTitle>Overview</CardTitle>
               </CardHeader>
@@ -227,7 +227,7 @@ export default function DashboardPage() {
             <Overview data={stats.monthlySales} />
               </CardContent>
             </Card>
-        <Card className="col-span-3 bg-black/40 backdrop-blur-md border-white/10">
+        <Card className="col-span-3 bg-paper/40 backdrop-blur-md border-ink/10">
               <CardHeader>
             <CardTitle>Recent Sales</CardTitle>
             <CardDescription>
