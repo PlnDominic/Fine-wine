@@ -21,7 +21,7 @@ export default function SettingsPage() {
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="space-y-8">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
             Settings
           </h2>
           <p className="text-ink/60 mt-2">Manage your account settings and preferences.</p>
@@ -31,8 +31,8 @@ export default function SettingsPage() {
           {/* Security Settings */}
           <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
-              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
-                <Shield className="h-5 w-5 text-green-700 dark:text-green-400" />
+              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-primary/10">
+                <Shield className="h-5 w-5 text-tint" />
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-ink">Security</h3>
@@ -45,7 +45,7 @@ export default function SettingsPage() {
                 <Input
                   type="password"
                   placeholder="Enter current password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
                 />
               </div>
               <div>
@@ -53,7 +53,7 @@ export default function SettingsPage() {
                 <Input
                   type="password"
                   placeholder="Enter new password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
                 />
               </div>
               <div>
@@ -61,11 +61,11 @@ export default function SettingsPage() {
                 <Input
                   type="password"
                   placeholder="Confirm new password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
                 />
               </div>
             </div>
-            <Button className="rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white">
+            <Button className="rounded-xl mt-6 bg-primary hover:bg-primary/90 text-white">
               Update Password
             </Button>
           </div>
@@ -73,8 +73,8 @@ export default function SettingsPage() {
           {/* Appearance Settings */}
           <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
             <div className="flex items-center gap-4 mb-6">
-              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
-                <Palette className="h-5 w-5 text-green-700 dark:text-green-400" />
+              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-primary/10">
+                <Palette className="h-5 w-5 text-tint" />
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-ink">Appearance</h3>
@@ -85,7 +85,7 @@ export default function SettingsPage() {
               <div>
                 <label className="block text-sm font-medium text-ink/80 mb-2" htmlFor="theme">Theme</label>
                 <Select value={mounted ? theme : undefined} onValueChange={setTheme}>
-                  <SelectTrigger id="theme" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
+                  <SelectTrigger id="theme" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring">
                     <SelectValue placeholder="Select theme" />
                   </SelectTrigger>
                   <SelectContent>
@@ -96,7 +96,7 @@ export default function SettingsPage() {
                 </Select>
               </div>
             </div>
-            <Button className="rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white">
+            <Button className="rounded-xl mt-6 bg-primary hover:bg-primary/90 text-white">
               Save Preferences
             </Button>
           </div>
@@ -132,7 +132,7 @@ export default function SettingsPage() {
         </TabsList>
 
         <TabsContent value="security" className="space-y-6">
-          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+          <Card className="bg-card border-border rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-red-500/15">
@@ -151,7 +151,7 @@ export default function SettingsPage() {
                   id="current-password"
                   type="password"
                   placeholder="Enter current password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
                 />
               </div>
               <div className="space-y-2">
@@ -160,7 +160,7 @@ export default function SettingsPage() {
                   id="new-password"
                   type="password"
                   placeholder="Enter new password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
                 />
               </div>
               <div className="space-y-2">
@@ -169,7 +169,7 @@ export default function SettingsPage() {
                   id="confirm-password"
                   type="password"
                   placeholder="Confirm new password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
                 />
               </div>
               <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
@@ -179,7 +179,7 @@ export default function SettingsPage() {
                 </div>
                 <Switch />
               </div>
-              <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
+              <Button className="rounded-xl bg-primary hover:bg-primary/90 text-white">
                 Update Security
               </Button>
             </CardContent>
@@ -187,11 +187,11 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="appearance" className="space-y-6">
-          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+          <Card className="bg-card border-border rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-pink-500/15">
-                  <Palette className="h-5 w-5 text-pink-700 dark:text-pink-400" />
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-primary/10">
+                  <Palette className="h-5 w-5 text-tint" />
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Appearance Settings</CardTitle>
@@ -203,10 +203,10 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="appearance-theme">Theme</Label>
                 <Select value={mounted ? theme : undefined} onValueChange={setTheme}>
-                  <SelectTrigger id="appearance-theme" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
+                  <SelectTrigger id="appearance-theme" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
+                  <SelectContent className="bg-popover border-border">
                     <SelectItem value="dark">Dark</SelectItem>
                     <SelectItem value="light">Light</SelectItem>
                     <SelectItem value="system">System</SelectItem>
@@ -216,17 +216,17 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="currency">Default Currency</Label>
                 <Select defaultValue="ghs">
-                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
+                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
+                  <SelectContent className="bg-popover border-border">
                     <SelectItem value="ghs">Ghanaian Cedi (GH₵)</SelectItem>
                     <SelectItem value="usd">US Dollar ($)</SelectItem>
                     <SelectItem value="eur">Euro (€)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
-              <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
+              <Button className="rounded-xl bg-primary hover:bg-primary/90 text-white">
                 Save Appearance
               </Button>
             </CardContent>
@@ -234,11 +234,11 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="backup" className="space-y-6">
-          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+          <Card className="bg-card border-border rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
-                  <Database className="h-5 w-5 text-green-700 dark:text-green-400" />
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-primary/10">
+                  <Database className="h-5 w-5 text-tint" />
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Data Backup & Export</CardTitle>
@@ -257,10 +257,10 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="backup-frequency">Backup Frequency</Label>
                 <Select defaultValue="daily">
-                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
+                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-paper/90 backdrop-blur-md border-ink/10">
+                  <SelectContent className="bg-popover border-border">
                     <SelectItem value="daily">Daily</SelectItem>
                     <SelectItem value="weekly">Weekly</SelectItem>
                     <SelectItem value="monthly">Monthly</SelectItem>
@@ -284,7 +284,7 @@ export default function SettingsPage() {
                   </Button>
                 </div>
               </div>
-              <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
+              <Button className="rounded-xl bg-primary hover:bg-primary/90 text-white">
                 Create Backup Now
               </Button>
             </CardContent>
@@ -292,11 +292,11 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="integrations" className="space-y-6">
-          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+          <Card className="bg-card border-border rounded-xl">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-cyan-500/15">
-                  <Mail className="h-5 w-5 text-cyan-700 dark:text-cyan-400" />
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-primary/10">
+                  <Mail className="h-5 w-5 text-tint" />
                 </div>
                 <div>
                   <CardTitle className="text-lg font-semibold">Third-Party Integrations</CardTitle>

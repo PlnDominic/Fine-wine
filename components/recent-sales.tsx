@@ -21,8 +21,8 @@ export function RecentSales({ sales }: RecentSalesProps) {
     <div className="space-y-8">
       {sales.map((sale) => (
         <div key={sale.id} className="flex items-center">
-          <Avatar className="h-9 w-9 border border-ink/10 bg-green-500/15">
-            <AvatarFallback className="text-green-700 dark:text-green-400">
+          <Avatar className="h-9 w-9 border border-ink/10 bg-primary/10">
+            <AvatarFallback className="text-tint">
               {sale.client.name.charAt(0).toUpperCase()}
             </AvatarFallback>
           </Avatar>

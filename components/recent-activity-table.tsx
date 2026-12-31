@@ -70,7 +70,7 @@ export function RecentActivityTable() {
                     className={
                       activity.type === "sale"
                         ? "bg-green-500/20 text-green-700 dark:text-green-400 hover:bg-green-500/30"
-                        : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/30"
+                        : "bg-primary/10 text-tint hover:bg-primary/20"
                     }
                   >
                     {activity.type === "sale" ? "Sale" : "Payment"}

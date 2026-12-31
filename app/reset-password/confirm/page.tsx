@@ -54,9 +54,9 @@ export default function ConfirmResetPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-background">
-      <Card className="w-full max-w-md bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+      <Card className="w-full max-w-md bg-card border-border rounded-xl">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold text-green-700 dark:text-green-400">Choose a new password</CardTitle>
+          <CardTitle className="text-2xl font-bold text-tint">Choose a new password</CardTitle>
           {status === "invalid" && (
             <CardDescription className="text-ink/60">
               This reset link has expired or has already been used. Open a new link in the same browser you request it
@@ -66,11 +66,11 @@ export default function ConfirmResetPage() {
         </CardHeader>
         <CardContent>
           {status === "checking" && (
-            <Loader2 className="mx-auto h-6 w-6 animate-spin text-green-700 dark:text-green-400" aria-label="Checking your link" />
+            <Loader2 className="mx-auto h-6 w-6 animate-spin text-tint" aria-label="Checking your link" />
           )}
 
           {status === "invalid" && (
-            <Button asChild className="w-full rounded-xl bg-green-600">
+            <Button asChild className="w-full rounded-xl bg-primary">
               <Link href="/reset-password">Send a new link</Link>
             </Button>
           )}
@@ -111,7 +111,7 @@ export default function ConfirmResetPage() {
               <Button
                 type="submit"
                 disabled={saving}
-                className="w-full rounded-xl bg-green-600"
+                className="w-full rounded-xl bg-primary"
               >
                 {saving ? "Saving..." : "Save new password"}
               </Button>

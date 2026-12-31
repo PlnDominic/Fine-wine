@@ -213,7 +213,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground">
             Edit Payment
           </h2>
           <p className="text-ink/60 mt-2">Update payment information</p>
@@ -228,7 +228,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
           <Button 
             onClick={handleSave}
             disabled={saving}
-            className="rounded-xl bg-green-700 hover:bg-green-800 text-white"
+            className="rounded-xl bg-primary hover:bg-primary/90 text-white"
           >
             <Save className="h-4 w-4 mr-2" />
             {saving ? 'Saving...' : 'Save Changes'}
@@ -236,7 +236,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
         </div>
       </div>
 
-      <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+      <Card className="bg-card border-border rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Payment Information</CardTitle>
           <CardDescription>Update the payment details</CardDescription>
@@ -251,14 +251,14 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                 step="0.01"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500"
+                className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-ring"
                 placeholder="0.00"
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="payment_method">Payment Method *</Label>
               <Select value={paymentMethod} onValueChange={setPaymentMethod}>
-                <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500">
+                <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-ring">
                   <SelectValue placeholder="Select payment method" />
                 </SelectTrigger>
                 <SelectContent>
@@ -279,7 +279,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                 type="date"
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
-                className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500"
+                className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-ring"
               />
             </div>
             <div className="space-y-2">
@@ -289,7 +289,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                 type="text"
                 value={reference}
                 onChange={(e) => setReference(e.target.value)}
-                className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500"
+                className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-ring"
                 placeholder="Payment reference or note"
               />
             </div>
@@ -307,7 +307,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                     setSelectedSale("")
                   }}
                 >
-                  <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500">
+                  <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-ring">
                     <SelectValue placeholder="Select client" />
                   </SelectTrigger>
                   <SelectContent>
@@ -327,7 +327,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                   onValueChange={setSelectedSale} 
                   disabled={!selectedClient}
                 >
-                  <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-green-500">
+                  <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10 focus-visible:ring-ring">
                     <SelectValue placeholder="Select related sale" />
                   </SelectTrigger>
                   <SelectContent>
@@ -344,7 +344,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
           </div>
 
           {/* Current Payment Info */}
-          <div className="p-4 rounded-lg border border-ink/10 bg-green-500/15">
+          <div className="p-4 rounded-lg border border-ink/10 bg-primary/10">
             <h4 className="font-semibold mb-2">Current Payment Information</h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div>

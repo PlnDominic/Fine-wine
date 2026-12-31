@@ -8,11 +8,11 @@ export default function ClientsPage() {
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
+        <h2 className="text-3xl font-bold tracking-tight text-foreground">
           Clients
         </h2>
         <Link href="/clients/new">
-          <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
+          <Button className="rounded-xl bg-primary hover:bg-primary/90 text-white">
             <Plus className="mr-2 h-4 w-4" />
             Add New Client
           </Button>
@@ -23,7 +23,7 @@ export default function ClientsPage() {
         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           placeholder="Search clients..."
-          className="pl-10 bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl focus-visible:ring-green-500"
+          className="pl-10 bg-card border-border rounded-xl focus-visible:ring-ring"
         />
       </div>
 

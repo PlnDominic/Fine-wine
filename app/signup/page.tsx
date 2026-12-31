@@ -85,14 +85,14 @@ export default function SignupPage() {
       </Link>
 
       <div className="relative z-10 w-full max-w-md">
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+        <Card className="bg-card border-border rounded-xl">
           <CardHeader className="text-center pb-6">
             <div className="flex justify-center mb-4">
-              <div className="h-16 w-16 rounded-xl flex items-center justify-center shadow-lg shadow-green-500/20 bg-green-600">
+              <div className="h-16 w-16 rounded-xl flex items-center justify-center bg-primary">
                 <Building2 className="h-8 w-8 text-white" />
               </div>
             </div>
-            <CardTitle className="text-2xl font-bold text-green-700 dark:text-green-400">
+            <CardTitle className="text-2xl font-bold text-tint">
               Create Account
             </CardTitle>
             <CardDescription className="text-ink/60">Sign up for your Camp's Inputs account</CardDescription>
@@ -107,7 +107,7 @@ export default function SignupPage() {
                   placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500"
+                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
                   required
                   disabled={isLoading}
                 />
@@ -121,7 +121,7 @@ export default function SignupPage() {
                     placeholder="Create a password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500 pr-10"
+                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring pr-10"
                     required
                     disabled={isLoading}
                   />
@@ -150,7 +150,7 @@ export default function SignupPage() {
                     placeholder="Confirm your password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500 pr-10"
+                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring pr-10"
                     required
                     disabled={isLoading}
                   />
@@ -158,7 +158,7 @@ export default function SignupPage() {
               </div>
               <Button
                 type="submit"
-                className="w-full rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white"
+                className="w-full rounded-xl mt-6 bg-primary hover:bg-primary/90 text-white"
                 disabled={isLoading}
               >
                 {isLoading ? (
@@ -174,7 +174,7 @@ export default function SignupPage() {
             <div className="mt-6 text-center">
               <p className="text-sm text-ink/60">
                 Already have an account?{" "}
-                <Link href="/login" className="text-green-700 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300">
+                <Link href="/login" className="text-tint hover:text-tint ">
                   Sign in
                 </Link>
               </p>

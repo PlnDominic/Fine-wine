@@ -15,13 +15,13 @@ export function Overview({ data }: OverviewProps) {
       <LineChart data={data}>
         <XAxis
           dataKey="month"
-          stroke="#888888"
+          stroke="#8e8e93"
           fontSize={12}
           tickLine={false}
           axisLine={false}
         />
         <YAxis
-          stroke="#888888"
+          stroke="#8e8e93"
           fontSize={12}
           tickLine={false}
           axisLine={false}
@@ -39,10 +39,10 @@ export function Overview({ data }: OverviewProps) {
         <Line
           type="monotone"
           dataKey="total"
-          stroke="#10b981"
+          stroke="hsl(var(--primary))"
           strokeWidth={3}
-          dot={{ fill: '#10b981', strokeWidth: 2, r: 4 }}
-          activeDot={{ r: 6, fill: '#10b981' }}
+          dot={{ fill: 'hsl(var(--primary))', strokeWidth: 2, r: 4 }}
+          activeDot={{ r: 6, fill: 'hsl(var(--primary))' }}
         />
       </LineChart>
     </ResponsiveContainer>

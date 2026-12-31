@@ -58,7 +58,7 @@ export function ClientDocumentsTable({ documents }: ClientDocumentsTableProps) {
                   size="sm"
                   aria-label={`Download ${doc.name}`}
                   onClick={() => handleDownload(doc.name, doc.file_path)}
-                  className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400"
+                  className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint "
                 >
                   <Download className="h-4 w-4 mr-1" /> Download
                 </Button>

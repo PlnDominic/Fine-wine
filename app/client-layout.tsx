@@ -1,15 +1,12 @@
 "use client"
 
 import type React from "react"
-import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Sidebar } from "@/components/sidebar"
 import { usePathname } from "next/navigation"
 import { AuthProvider } from "@/components/auth-provider"
 import { Toaster } from "@/components/ui/toaster"
 import { ErrorBoundary } from "react-error-boundary"
-
-const inter = Inter({ subsets: ["latin"] })
 
 function FallbackComponent() {
   return null // Silent fallback for auth errors

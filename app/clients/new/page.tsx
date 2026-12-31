@@ -86,12 +86,12 @@ export default function NewClientPage() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight text-purple-700 dark:text-purple-400">
+        <h2 className="text-3xl font-bold tracking-tight text-foreground">
           Add New Client
         </h2>
       </div>
 
-      <Card className="max-w-2xl mx-auto bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+      <Card className="max-w-2xl mx-auto bg-card border-border rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Client Information</CardTitle>
           <CardDescription>Add a new client to your system. All fields marked with * are required.</CardDescription>
@@ -104,7 +104,7 @@ export default function NewClientPage() {
                 id="name"
                 name="name"
                 placeholder="Enter client name"
-                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
                 required
               />
             </div>
@@ -115,7 +115,7 @@ export default function NewClientPage() {
                 id="phone"
                 name="phone"
                 placeholder="Enter phone number"
-                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
                 required
               />
             </div>
@@ -126,7 +126,7 @@ export default function NewClientPage() {
                 id="address"
                 name="address"
                 placeholder="Enter client address"
-                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
+                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
               />
             </div>
           </CardContent>
@@ -139,7 +139,7 @@ export default function NewClientPage() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="rounded-xl bg-purple-700 hover:bg-purple-800 text-white"
+              className="rounded-xl bg-primary hover:bg-primary/90 text-white"
             >
               {isLoading ? 'Saving...' : 'Save Client'}
             </Button>

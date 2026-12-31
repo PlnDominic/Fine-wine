@@ -205,15 +205,15 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-purple-500/5"></div>
+        <Card className="bg-card border-border rounded-xl overflow-hidden">
+          <div className="absolute inset-0 rounded-xl bg-primary/10"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Overview</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 relative">
             <div className="flex items-center text-sm">
-              <div className="h-8 w-8 rounded-lg bg-purple-500/20 flex items-center justify-center mr-3">
-                <User className="h-4 w-4 text-purple-700 dark:text-purple-400" />
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mr-3">
+                <User className="h-4 w-4 text-tint" />
               </div>
               <div>
                 <span className="font-medium">{client.name}</span>
@@ -221,8 +221,8 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
               </div>
             </div>
             <div className="flex items-center text-sm">
-              <div className="h-8 w-8 rounded-lg bg-purple-500/20 flex items-center justify-center mr-3">
-                <Calendar className="h-4 w-4 text-purple-700 dark:text-purple-400" />
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mr-3">
+                <Calendar className="h-4 w-4 text-tint" />
               </div>
               <div>
                 <span className="font-medium">{new Date(client.created_at).toLocaleDateString()}</span>
@@ -230,8 +230,8 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
               </div>
             </div>
             <div className="flex items-center text-sm">
-              <div className="h-8 w-8 rounded-lg bg-purple-500/20 flex items-center justify-center mr-3">
-                <Tag className="h-4 w-4 text-purple-700 dark:text-purple-400" />
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mr-3">
+                <Tag className="h-4 w-4 text-tint" />
               </div>
               <div>
                 <span className="font-medium">{client.company || 'N/A'}</span>
@@ -239,8 +239,8 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
               </div>
             </div>
             <div className="flex items-center text-sm">
-              <div className="h-8 w-8 rounded-lg bg-purple-500/20 flex items-center justify-center mr-3">
-                <Users className="h-4 w-4 text-purple-700 dark:text-purple-400" />
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mr-3">
+                <Users className="h-4 w-4 text-tint" />
               </div>
               <div>
                 <span className="font-medium">{sales.length}</span>
@@ -250,20 +250,20 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
           </CardContent>
         </Card>
 
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-green-500/5"></div>
+        <Card className="bg-card border-border rounded-xl overflow-hidden">
+          <div className="absolute inset-0 rounded-xl bg-primary/10"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Financials</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 relative">
             <div className="flex items-center text-sm">
-              <div className="h-8 w-8 rounded-lg bg-green-500/20 flex items-center justify-center mr-3">
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mr-3">
                 <Receipt className="h-4 w-4" />
               </div>
               <span className="font-medium">Total Sales: GHS {(sales.reduce((acc, sale) => acc + (sale.amount || 0), 0)).toFixed(2)}</span>
             </div>
             <div className="flex items-center text-sm">
-              <div className="h-8 w-8 rounded-lg bg-green-500/20 flex items-center justify-center mr-3">
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mr-3">
                 <Receipt className="h-4 w-4" />
               </div>
               <span className="font-medium">Total Payments: GHS {(payments.reduce((acc, payment) => acc + (payment.amount || 0), 0)).toFixed(2)}</span>
@@ -271,34 +271,34 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
           </CardContent>
         </Card>
 
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-blue-500/5"></div>
+        <Card className="bg-card border-border rounded-xl overflow-hidden">
+          <div className="absolute inset-0 rounded-xl bg-primary/10"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Contact Information</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 relative">
             <div className="flex items-center text-sm">
-              <div className="h-8 w-8 rounded-lg bg-blue-500/20 flex items-center justify-center mr-3">
-                <Phone className="h-4 w-4 text-blue-700 dark:text-blue-400" />
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mr-3">
+                <Phone className="h-4 w-4 text-tint" />
               </div>
               {client.phone || 'N/A'}
             </div>
             <div className="flex items-center text-sm">
-              <div className="h-8 w-8 rounded-lg bg-blue-500/20 flex items-center justify-center mr-3">
-                <Mail className="h-4 w-4 text-blue-700 dark:text-blue-400" />
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mr-3">
+                <Mail className="h-4 w-4 text-tint" />
               </div>
               {client.email || 'N/A'}
             </div>
             <div className="flex items-center text-sm">
-              <div className="h-8 w-8 rounded-lg bg-blue-500/20 flex items-center justify-center mr-3">
-                <MapPin className="h-4 w-4 text-blue-700 dark:text-blue-400" />
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mr-3">
+                <MapPin className="h-4 w-4 text-tint" />
               </div>
               {client.address || 'N/A'}
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
+        <Card className="bg-card border-border rounded-xl overflow-hidden">
           <div className="absolute inset-0 rounded-xl bg-red-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Balance</CardTitle>
@@ -316,7 +316,7 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
 
       <div className="flex justify-end space-x-2">
         <Link href={`/sales/new?client=${client.id}`}>
-          <Button variant="outline" size="sm" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-purple-700 dark:hover:text-purple-400">
+          <Button variant="outline" size="sm" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint ">
             <Plus className="mr-2 h-4 w-4" />
             New Sale
           </Button>

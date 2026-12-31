@@ -243,7 +243,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                   <TableCell className="whitespace-nowrap">GH₵{payment.amount.toFixed(2)}</TableCell>
                   <TableCell className="whitespace-nowrap">
                     {payment.sale?.total_amount ? (
-                      <span className="text-green-700 dark:text-green-400">GH₵{payment.sale.total_amount.toFixed(2)}</span>
+                      <span className="text-tint">GH₵{payment.sale.total_amount.toFixed(2)}</span>
                     ) : (
                       <span className="text-muted-foreground">N/A</span>
                     )}
@@ -264,7 +264,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                   <TableCell className="whitespace-nowrap">
                     {creditInfo ? (
                       <div className="text-sm">
-                        <span className={creditInfo.balance > 0 ? "text-orange-700 dark:text-orange-400" : "text-green-700 dark:text-green-400"}>
+                        <span className={creditInfo.balance > 0 ? "text-orange-700 dark:text-orange-400" : "text-tint"}>
                           GH₵{creditInfo.balance.toFixed(2)}
                         </span>
                       </div>
@@ -277,7 +277,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="bg-paper/90 backdrop-blur-md border-ink/10">
+                      <DropdownMenuContent align="end" className="bg-popover border-border">
                         <DropdownMenuItem onClick={() => router.push(`/payments/${payment.id}`)}>
                           <Eye className="mr-2 h-4 w-4" />
                           View Details

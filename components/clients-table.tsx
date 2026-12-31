@@ -67,7 +67,7 @@ export function ClientsTable() {
                   <TableCell
                     className={cn(
                       "whitespace-nowrap font-medium",
-                      typeof client.balance === 'number' && client.balance > 0 ? "text-red-700 dark:text-red-400" : "text-green-700 dark:text-green-400"
+                      typeof client.balance === 'number' && client.balance > 0 ? "text-red-700 dark:text-red-400" : "text-tint"
                     )}
                   >
                     GH₵{(typeof client.balance === 'number' ? client.balance : 0).toFixed(2)}
@@ -78,7 +78,7 @@ export function ClientsTable() {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400"
+                          className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint "
                         >
                           <Eye className="h-4 w-4 mr-1" /> View Details
                         </Button>

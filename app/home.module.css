@@ -1,31 +1,30 @@
 /* Homepage only: one heading, one button, one photo. White in light theme, black in dark. */
 .page {
-  --blue: #1c2870;
+  --tint: #0066cc;
+  --fill: #0071e3;
   --paper: #ffffff;
-  --ink: #12152e;
-  --muted: #4a5078;
-  --hover: #12152e;
+  --ink: #1d1d1f;
+  --muted: #636366;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-text), system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   padding: 0 clamp(1.25rem, 5vw, 4.5rem);
 }
 
 /* The theme chosen in Settings puts a "dark" class on <html> */
 :global(.dark) .page {
-  --blue: #ffffff;
+  --tint: #409cff;
   --paper: #000000;
   --ink: #ffffff;
-  --muted: #b9bccd;
-  --hover: #d8daea;
+  --muted: #aeaeb2;
 }
 
 .page a:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--tint);
   outline-offset: 3px;
 }
 
@@ -42,10 +41,9 @@
 }
 
 .brand {
-  font-family: var(--font-display), system-ui, sans-serif;
   font-size: 1.375rem;
   font-weight: 700;
-  color: var(--blue);
+  color: var(--ink);
 }
 
 .main {
@@ -58,13 +56,12 @@
 }
 
 .title {
-  font-family: var(--font-display), system-ui, sans-serif;
   font-size: clamp(2.75rem, 7vw, 5.5rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-wrap: balance;
-  color: var(--blue);
+  color: var(--ink);
 }
 
 .signIn {
@@ -72,16 +69,16 @@
   align-items: center;
   justify-content: center;
   margin-top: 2rem;
-  min-height: 3.5rem;
-  padding: 0 2.5rem;
-  border-radius: 0.375rem;
-  background: var(--blue);
-  color: var(--paper);
+  min-height: 3.125rem;
+  padding: 0 2.25rem;
+  border-radius: 999px;
+  background: var(--fill);
+  color: #ffffff;
   font-size: 1.125rem;
   font-weight: 700;
 }
 .signIn:hover {
-  background: var(--hover);
+  background: #0062c4;
 }
 
 .photo {
@@ -92,7 +89,7 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 20%;
-  border-radius: 0.375rem;
+  border-radius: 1.25rem;
   justify-self: center;
 }
 
@@ -102,7 +99,7 @@
   color: var(--muted);
 }
 .footer a {
-  color: var(--blue);
+  color: var(--tint);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

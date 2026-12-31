@@ -176,7 +176,7 @@ export default function PaymentsPage() {
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
           Payments
         </h2>
         <Button 
@@ -197,7 +197,7 @@ export default function PaymentsPage() {
           Hard Refresh
         </Button>
         <Link href="/payments/new">
-          <Button className="rounded-xl w-full sm:w-auto bg-green-700 hover:bg-green-800 text-white">
+          <Button className="rounded-xl w-full sm:w-auto bg-primary hover:bg-primary/90 text-white">
             <Plus className="mr-2 h-4 w-4" />
             Record Payment
           </Button>
@@ -206,18 +206,18 @@ export default function PaymentsPage() {
 
       {/* Summary Cards */}
       <div className="grid gap-4 md:gap-6 grid-cols-1 sm:grid-cols-2">
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-green-500/5"></div>
+        <Card className="bg-card border-border rounded-xl overflow-hidden">
+          <div className="absolute inset-0 rounded-xl bg-primary/10"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Total Payments Today</CardTitle>
           </CardHeader>
           <CardContent className="relative">
-            <div className="text-xl md:text-2xl font-bold text-green-700 dark:text-green-400">GH₵{summary.todayAmount.toFixed(2)}</div>
+            <div className="text-xl md:text-2xl font-bold text-tint">GH₵{summary.todayAmount.toFixed(2)}</div>
             <p className="text-xs text-muted-foreground">{summary.todayCount} transactions</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
+        <Card className="bg-card border-border rounded-xl overflow-hidden">
           <div className="absolute inset-0 rounded-xl bg-orange-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Outstanding Credits</CardTitle>
@@ -235,12 +235,12 @@ export default function PaymentsPage() {
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Search payments..."
-            className="pl-10 bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl focus-visible:ring-green-500"
+            className="pl-10 bg-card border-border rounded-xl focus-visible:ring-ring"
           />
         </div>
         <Button
           variant="outline"
-          className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400 w-full sm:w-auto"
+          className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint  w-full sm:w-auto"
         >
           <Filter className="mr-2 h-4 w-4" />
           Filter

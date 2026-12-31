@@ -1,14 +1,10 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google"
 import styles from "./home.module.css"
-
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" })
-const text = Instrument_Sans({ subsets: ["latin"], variable: "--font-text" })
 
 export default function LandingPage() {
   return (
-    <div className={`${display.variable} ${text.variable} ${styles.page}`}>
+    <div className={styles.page}>
       <header className={styles.header}>
         <p className={styles.brand}>Camp&apos;s Inputs</p>
       </header>

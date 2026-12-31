@@ -264,7 +264,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground">
             Edit Sale
           </h2>
           <p className="text-ink/60 mt-2">Update sale information and items</p>
@@ -279,7 +279,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
           <Button 
             onClick={handleSave}
             disabled={saving}
-            className="rounded-xl bg-green-700 hover:bg-green-800 text-white"
+            className="rounded-xl bg-primary hover:bg-primary/90 text-white"
           >
             <Save className="h-4 w-4 mr-2" />
             {saving ? 'Saving...' : 'Save Changes'}
@@ -287,7 +287,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
         </div>
       </div>
 
-      <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+      <Card className="bg-card border-border rounded-xl">
         <CardHeader>
           <CardTitle className="text-xl font-semibold">Sale Information</CardTitle>
           <CardDescription>Update the sale details</CardDescription>
@@ -417,7 +417,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
               </Table>
             </div>
 
-            <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10 bg-green-500/15">
+            <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10 bg-primary/10">
               <span>Total Amount</span>
               <span>GH₵ {calculateTotal().toFixed(2)}</span>
             </div>

@@ -20,19 +20,21 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)"],
+        // The device's own system font (San Francisco on Apple devices)
+        sans: ["-apple-system", "BlinkMacSystemFont", "system-ui", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"],
       },
       colors: {
         // ink is white in dark mode and near-black in light mode; paper is the opposite
+        tint: "hsl(var(--tint) / <alpha-value>)",
         ink: "hsl(var(--ink) / <alpha-value>)",
         paper: "hsl(var(--paper) / <alpha-value>)",
-        border: "hsl(var(--border))",
+        border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
+          DEFAULT: "hsl(var(--primary) / <alpha-value>)",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {

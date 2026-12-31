@@ -36,7 +36,7 @@ export function ClientSalesTable({ sales }: ClientSalesTableProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-green-700 dark:hover:text-green-400"
+                    className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint "
                   >
                     <Eye className="h-4 w-4 mr-1" /> View
                   </Button>

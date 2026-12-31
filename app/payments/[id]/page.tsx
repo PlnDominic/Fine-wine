@@ -130,7 +130,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground">
             Payment Details
           </h2>
           <p className="text-ink/60 mt-2">View and manage payment information</p>
@@ -164,7 +164,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
 
       <div className="grid gap-6">
         {/* Payment Information */}
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+        <Card className="bg-card border-border rounded-xl">
           <CardHeader>
             <CardTitle className="text-xl font-semibold">Payment Information</CardTitle>
             <CardDescription>
@@ -186,7 +186,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div className="space-y-1">
                 <p className="text-sm text-ink/70">Payment Amount</p>
-                <p className="text-2xl font-bold text-green-700 dark:text-green-400">GH₵ {payment.amount.toFixed(2)}</p>
+                <p className="text-2xl font-bold text-tint">GH₵ {payment.amount.toFixed(2)}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-sm text-ink/70">Payment Method</p>
@@ -231,7 +231,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
 
         {/* Related Sale Information */}
         {payment.sale && (
-          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
+          <Card className="bg-card border-border rounded-xl">
             <CardHeader>
               <CardTitle className="text-xl font-semibold">Related Sale</CardTitle>
               <CardDescription>
@@ -243,7 +243,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
                 <div className="space-y-1">
                   <p className="text-sm text-ink/70">Sale ID</p>
                   <Link href={`/sales/${payment.sale.id}`}>
-                    <p className="font-medium text-green-700 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 cursor-pointer">
+                    <p className="font-medium text-tint hover:text-tint  cursor-pointer">
                       #{payment.sale.id}
                     </p>
                   </Link>
@@ -251,7 +251,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
                 <div className="space-y-1">
                   <p className="text-sm text-ink/70">Client</p>
                   <Link href={`/clients/${payment.sale.client.id}`}>
-                    <p className="font-medium text-green-700 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 cursor-pointer">
+                    <p className="font-medium text-tint hover:text-tint  cursor-pointer">
                       {payment.sale.client.name}
                     </p>
                   </Link>
@@ -276,7 +276,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
               </div>
 
               {/* Payment vs Sale Amount Comparison */}
-              <div className="p-4 rounded-lg border border-ink/10 bg-green-500/15">
+              <div className="p-4 rounded-lg border border-ink/10 bg-primary/10">
                 <div className="flex justify-between items-center">
                   <div>
                     <p className="text-sm text-ink/70">Payment Coverage</p>

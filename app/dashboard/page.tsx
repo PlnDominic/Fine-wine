@@ -145,10 +145,10 @@ export default function DashboardPage() {
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
-        <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">Dashboard</h2>
+        <h2 className="text-3xl font-bold tracking-tight text-foreground">Dashboard</h2>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
+        <Card className="bg-card border-border">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
               </CardHeader>
@@ -160,7 +160,7 @@ export default function DashboardPage() {
               </CardContent>
             </Card>
 
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
+        <Card className="bg-card border-border">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Credits</CardTitle>
           </CardHeader>
@@ -173,7 +173,7 @@ export default function DashboardPage() {
         </Card>
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4 bg-paper/40 backdrop-blur-md border-ink/10">
+        <Card className="col-span-4 bg-card border-border">
               <CardHeader>
             <CardTitle>Overview</CardTitle>
               </CardHeader>
@@ -181,7 +181,7 @@ export default function DashboardPage() {
             <Overview data={stats.monthlySales} />
               </CardContent>
             </Card>
-        <Card className="col-span-3 bg-paper/40 backdrop-blur-md border-ink/10">
+        <Card className="col-span-3 bg-card border-border">
               <CardHeader>
             <CardTitle>Recent Sales</CardTitle>
             <CardDescription>
