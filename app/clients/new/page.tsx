@@ -52,9 +52,7 @@ export default function NewClientPage() {
       name: formData.get('name') as string,
       phone: formData.get('phone') as string,
       balance: 0,
-      email: formData.get('email') ? formData.get('email') as string : undefined,
       address: formData.get('address') ? formData.get('address') as string : undefined,
-      notes: formData.get('notes') ? formData.get('notes') as string : undefined,
       created_by: userId
     }
 
@@ -123,32 +121,11 @@ export default function NewClientPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email Address</Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="Enter email address"
-                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
-              />
-            </div>
-
-            <div className="space-y-2">
               <Label htmlFor="address">Address</Label>
               <Textarea
                 id="address"
                 name="address"
                 placeholder="Enter client address"
-                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="notes">Notes</Label>
-              <Textarea
-                id="notes"
-                name="notes"
-                placeholder="Any additional notes about this client"
                 className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-purple-500"
               />
             </div>

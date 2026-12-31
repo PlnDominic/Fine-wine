@@ -9,7 +9,6 @@ import { useRouter } from "next/navigation"
 
 interface DashboardStats {
   totalSales: number
-  totalClients: number
   totalProducts: number
   totalRevenue: number
   totalCredits: number
@@ -24,7 +23,6 @@ export default function DashboardPage() {
   const router = useRouter()
   const [stats, setStats] = useState<DashboardStats>({
     totalSales: 0,
-    totalClients: 0,
     totalProducts: 0,
     totalRevenue: 0,
     totalCredits: 0,
@@ -64,11 +62,6 @@ export default function DashboardPage() {
           .select('*', { count: 'exact' })
 
         const totalRevenue = salesData?.reduce((sum, sale) => sum + (sale.total_amount || 0), 0) || 0
-
-        // Get total clients count
-        const { count: clientsCount } = await supabaseClient
-          .from('clients')
-          .select('*', { count: 'exact' })
 
         // Get total payments to calculate credits
         const { data: paymentsData } = await supabaseClient
@@ -114,7 +107,6 @@ export default function DashboardPage() {
 
         setStats({
           totalSales: salesCount || 0,
-          totalClients: clientsCount || 0,
           totalProducts: 0,
           totalRevenue,
           totalCredits,
@@ -155,7 +147,7 @@ export default function DashboardPage() {
       <div className="flex items-center justify-between space-y-2">
         <h2 className="text-3xl font-bold tracking-tight text-green-700 dark:text-green-400">Dashboard</h2>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-4 md:grid-cols-2">
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
@@ -179,45 +171,7 @@ export default function DashboardPage() {
             </p>
           </CardContent>
         </Card>
-
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Sales</CardTitle>
-              </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+{stats.totalSales}</div>
-                <p className="text-xs text-muted-foreground">
-              Total number of sales
-                </p>
-              </CardContent>
-            </Card>
-
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Clients</CardTitle>
-              </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+{stats.totalClients}</div>
-                <p className="text-xs text-muted-foreground">
-              Total number of clients
-                </p>
-              </CardContent>
-            </Card>
-
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Average Sale</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              GHS {stats.totalSales ? (stats.totalRevenue / stats.totalSales).toFixed(2) : '0.00'}
-                </div>
-                <p className="text-xs text-muted-foreground">
-              Average sale value
-                </p>
-              </CardContent>
-            </Card>
-          </div>
+      </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <Card className="col-span-4 bg-paper/40 backdrop-blur-md border-ink/10">
               <CardHeader>
