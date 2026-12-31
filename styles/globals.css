@@ -40,6 +40,7 @@
     --chart-4: 280 68% 60%;
     --chart-5: 349 100% 59%;
     --radius: 0.75rem;
+    --shadow-elevated: 0 1px 3px rgb(0 0 0 / 0.08), 0 14px 36px rgb(0 0 0 / 0.14);
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 240 4% 11%;
     --sidebar-primary: 209 100% 42%;
@@ -50,6 +51,7 @@
     --sidebar-ring: 209 100% 42%;
   }
   .dark {
+    --shadow-elevated: 0 0 0 1px rgb(255 255 255 / 0.1), 0 18px 44px rgb(0 0 0 / 0.7);
     --ink: 0 0% 100%;
     --paper: 0 0% 0%;
     --background: 0 0% 0%;
@@ -110,6 +112,16 @@ a:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Cards that hold an input form sit raised above the page */
+.card-surface:has(input, textarea, [role="combobox"]),
+form .card-surface {
+  box-shadow: var(--shadow-elevated);
+}
+.dark .card-surface:has(input, textarea, [role="combobox"]),
+.dark form .card-surface {
+  background-color: hsl(240 3% 14%);
 }
 
 /* Tables stack into one card per row on phones */

@@ -114,7 +114,7 @@ export default function LoginPage() {
 
           <form onSubmit={handleLogin} className="mt-8">
             {/* One grouped list of fields, as on iPhone */}
-            <div className="divide-y divide-border rounded-2xl bg-card px-4">
+            <div className="card-surface divide-y divide-border rounded-2xl bg-card px-4">
               <div className="flex items-center gap-3 focus-within:shadow-[inset_0_-2px_0_hsl(var(--ring))]">
                 <Label htmlFor="email" className="w-20 shrink-0 text-[17px] font-normal">
                   Email

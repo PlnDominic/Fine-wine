@@ -29,7 +29,7 @@ export default function SettingsPage() {
 
         <div className="grid gap-8">
           {/* Security Settings */}
-          <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
+          <div className="card-surface rounded-2xl border border-border/60 bg-card p-6">
             <div className="flex items-center gap-4 mb-6">
               <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-primary/10">
                 <Shield className="h-5 w-5 text-tint" />
@@ -71,7 +71,7 @@ export default function SettingsPage() {
           </div>
 
           {/* Appearance Settings */}
-          <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
+          <div className="card-surface rounded-2xl border border-border/60 bg-card p-6">
             <div className="flex items-center gap-4 mb-6">
               <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-primary/10">
                 <Palette className="h-5 w-5 text-tint" />
