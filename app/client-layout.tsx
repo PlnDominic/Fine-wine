@@ -35,7 +35,7 @@ export default function ClientLayout({
         {showSidebar ? (
                 <div className="flex h-dvh overflow-hidden bg-background">
             <Sidebar />
-            <main className="flex-1 overflow-auto pt-14 md:pt-0 md:ml-0">{children}</main>
+            <main className="flex-1 overflow-auto overscroll-contain pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[calc(4rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-0 md:ml-0">{children}</main>
           </div>
         ) : (
                 <main className="min-h-screen">{children}</main>
