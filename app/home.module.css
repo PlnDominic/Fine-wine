@@ -1,8 +1,10 @@
-/* Homepage only: one heading, one button, one photo, on white. */
+/* Homepage only: one heading, one button, one photo. White in light theme, black in dark. */
 .page {
   --blue: #1c2870;
   --paper: #ffffff;
   --ink: #12152e;
+  --muted: #4a5078;
+  --hover: #12152e;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -11,6 +13,15 @@
   color: var(--ink);
   font-family: var(--font-text), system-ui, sans-serif;
   padding: 0 clamp(1.25rem, 5vw, 4.5rem);
+}
+
+/* The theme chosen in Settings puts a "dark" class on <html> */
+:global(.dark) .page {
+  --blue: #ffffff;
+  --paper: #000000;
+  --ink: #ffffff;
+  --muted: #b9bccd;
+  --hover: #d8daea;
 }
 
 .page a:focus-visible {
@@ -70,7 +81,7 @@
   font-weight: 700;
 }
 .signIn:hover {
-  background: var(--ink);
+  background: var(--hover);
 }
 
 .photo {
@@ -88,7 +99,7 @@
 .footer {
   padding: 1.5rem 0;
   font-size: 0.875rem;
-  color: #4a5078;
+  color: var(--muted);
 }
 .footer a {
   color: var(--blue);
