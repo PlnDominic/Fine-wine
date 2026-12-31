@@ -10,19 +10,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
-import { User, Bell, Shield, Palette, Database, Mail } from "lucide-react"
+import { User, Shield, Palette, Database, Mail } from "lucide-react"
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
   // The saved theme is only known in the browser, so wait before showing it
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
-
-  const [notifications, setNotifications] = useState({
-    email: true,
-    push: false,
-    sms: true,
-  })
 
   const [profile, setProfile] = useState({
     name: "John Doe",
@@ -194,81 +188,16 @@ export default function SettingsPage() {
               Save Preferences
             </Button>
           </div>
-
-          {/* Notification Settings */}
-          <div className="rounded-xl bg-ink/5 border border-ink/10 p-6">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-green-500/15">
-                <Bell className="h-5 w-5 text-green-700 dark:text-green-400" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-ink">Notifications</h3>
-                <p className="text-ink/60 text-sm">Configure how you receive notifications.</p>
-              </div>
-            </div>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className="text-ink font-medium">Email Notifications</h4>
-                  <p className="text-ink/60 text-sm">Receive notifications via email</p>
-                </div>
-                <Switch />
-              </div>
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className="text-ink font-medium">Push Notifications</h4>
-                  <p className="text-ink/60 text-sm">Receive push notifications in your browser</p>
-                </div>
-                <Switch />
-              </div>
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className="text-ink font-medium">Sales Alerts</h4>
-                  <p className="text-ink/60 text-sm">Get notified when new sales are made</p>
-                </div>
-                <Switch />
-              </div>
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className="text-ink font-medium">Payment Reminders</h4>
-                  <p className="text-ink/60 text-sm">Receive reminders for pending payments</p>
-                </div>
-                <Switch />
-              </div>
-            </div>
-            <div className="mt-6">
-              <label className="block text-sm font-medium text-ink/80 mb-2">Notification Frequency</label>
-              <Select>
-                <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-green-500">
-                  <SelectValue placeholder="Select frequency" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="instant">Instant</SelectItem>
-                  <SelectItem value="daily">Daily Digest</SelectItem>
-                  <SelectItem value="weekly">Weekly Summary</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <Button className="rounded-xl mt-6 bg-green-700 hover:bg-green-800 text-white">
-              Save Notification Settings
-            </Button>
-          </div>
         </div>
       </div>
 
       <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="bg-paper/40 backdrop-blur-md border border-ink/10 rounded-xl p-1 w-full sm:w-auto grid grid-cols-2 sm:grid-cols-6 gap-1">
+        <TabsList className="bg-paper/40 backdrop-blur-md border border-ink/10 rounded-xl p-1 w-full sm:w-auto grid grid-cols-2 sm:grid-cols-5 gap-1">
           <TabsTrigger
             value="profile"
             className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
           >
             Profile
-          </TabsTrigger>
-          <TabsTrigger
-            value="notifications"
-            className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
-          >
-            Notifications
           </TabsTrigger>
           <TabsTrigger
             value="security"
@@ -361,59 +290,6 @@ export default function SettingsPage() {
               </div>
               <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
                 Save Changes
-              </Button>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="notifications" className="space-y-6">
-          <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-blue-500/15">
-                  <Bell className="h-5 w-5 text-blue-700 dark:text-blue-400" />
-                </div>
-                <div>
-                  <CardTitle className="text-lg font-semibold">Notification Preferences</CardTitle>
-                  <CardDescription>Choose how you want to be notified about important events</CardDescription>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
-                  <div className="space-y-1">
-                    <h4 className="font-medium">Email Notifications</h4>
-                    <p className="text-sm text-muted-foreground">Receive notifications via email</p>
-                  </div>
-                  <Switch
-                    checked={notifications.email}
-                    onCheckedChange={(checked) => setNotifications({ ...notifications, email: checked })}
-                  />
-                </div>
-                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
-                  <div className="space-y-1">
-                    <h4 className="font-medium">Push Notifications</h4>
-                    <p className="text-sm text-muted-foreground">Receive push notifications in your browser</p>
-                  </div>
-                  <Switch
-                    checked={notifications.push}
-                    onCheckedChange={(checked) => setNotifications({ ...notifications, push: checked })}
-                  />
-                </div>
-                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
-                  <div className="space-y-1">
-                    <h4 className="font-medium">SMS Notifications</h4>
-                    <p className="text-sm text-muted-foreground">Receive important alerts via SMS</p>
-                  </div>
-                  <Switch
-                    checked={notifications.sms}
-                    onCheckedChange={(checked) => setNotifications({ ...notifications, sms: checked })}
-                  />
-                </div>
-              </div>
-              <Button className="rounded-xl bg-green-700 hover:bg-green-800 text-white">
-                Save Preferences
               </Button>
             </CardContent>
           </Card>
