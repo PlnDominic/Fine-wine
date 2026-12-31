@@ -1,7 +1,7 @@
 /* Homepage only: one heading, one button, one photo. White in light theme, black in dark. */
 .page {
-  --tint: #0066cc;
-  --fill: #0071e3;
+  --tint: #15803d;
+  --fill: #15803d;
   --paper: #ffffff;
   --ink: #1d1d1f;
   --muted: #636366;
@@ -17,7 +17,7 @@
 
 /* The theme chosen in Settings puts a "dark" class on <html> */
 :global(.dark) .page {
-  --tint: #409cff;
+  --tint: #4ade80;
   --paper: #000000;
   --ink: #ffffff;
   --muted: #aeaeb2;
@@ -78,7 +78,7 @@
   font-weight: 700;
 }
 .signIn:hover {
-  background: #0062c4;
+  background: #166534;
 }
 
 .photo {
