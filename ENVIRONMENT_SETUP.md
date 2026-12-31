@@ -37,6 +37,10 @@ NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
 ```
 
-## Current Error:
+## Database Setup
 
-The application is failing because it cannot resolve the Supabase URL, indicating these environment variables are missing in the Vercel deployment. 
+1. Use a Supabase project that is only for this app.
+2. Open **SQL Editor**, paste all of `supabase/init.sql` and run it. It is safe to run again and deletes no data.
+3. Under **Authentication → URL Configuration**, set **Site URL** to your deployed address.
+
+Sign-up is open to anyone who reaches the app. Each user sees only their own clients, sales, payments and files; the list of wine names is shared. To stop new sign-ups, turn off **Allow new users to sign up** under **Authentication → Sign In / Providers**.

@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js"
+import { createBrowserClient } from "@supabase/ssr"
 
 // Create a single supabase client for interacting with your database
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -8,7 +8,8 @@ if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error('Missing Supabase environment variables. Please check your .env.local file.')
 }
 
-export const supabaseClient = createClient(supabaseUrl, supabaseAnonKey)
+// The session is kept in cookies so that middleware.ts can read it on the server
+export const supabaseClient = createBrowserClient(supabaseUrl, supabaseAnonKey)
 
 // Auth helper functions
 export async function signIn(email: string, password: string) {

@@ -1,14 +1,36 @@
-import { createMiddlewareClient } from "@supabase/auth-helpers-nextjs"
+import { createServerClient } from "@supabase/ssr"
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
 export async function middleware(req: NextRequest) {
-  const res = NextResponse.next()
-  const supabase = createMiddlewareClient({ req, res })
+  let res = NextResponse.next({ request: req })
 
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll: () => req.cookies.getAll(),
+        setAll: (cookiesToSet) => {
+          // Pass refreshed tokens on to both this request and the browser
+          cookiesToSet.forEach(({ name, value }) => req.cookies.set(name, value))
+          res = NextResponse.next({ request: req })
+          cookiesToSet.forEach(({ name, value, options }) => res.cookies.set(name, value, options))
+        },
+      },
+    },
+  )
+
+  // getUser() checks the token with Supabase; getSession() only reads the cookie
   const {
-    data: { session },
-  } = await supabase.auth.getSession()
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  const redirectTo = (path: string) => {
+    const redirect = NextResponse.redirect(new URL(path, req.url))
+    res.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie))
+    return redirect
+  }
 
   // Check auth condition
   const isAuthRoute = req.nextUrl.pathname === "/login" || req.nextUrl.pathname === "/signup"
@@ -22,14 +44,14 @@ export async function middleware(req: NextRequest) {
     req.nextUrl.pathname.startsWith("/settings")
 
   // Redirect logic
-  if (session && isAuthRoute) {
+  if (user && isAuthRoute) {
     // User is logged in but trying to access login/signup, redirect to dashboard
-    return NextResponse.redirect(new URL('/dashboard', req.url))
+    return redirectTo('/dashboard')
   } 
   
-  if (!session && isProtectedRoute) {
+  if (!user && isProtectedRoute) {
     // User is not logged in but trying to access protected route, redirect to login
-    return NextResponse.redirect(new URL('/login', req.url))
+    return redirectTo('/login')
   }
 
   return res
