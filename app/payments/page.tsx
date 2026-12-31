@@ -13,10 +13,6 @@ import { useRouter, useSearchParams } from "next/navigation"
 interface PaymentSummary {
   todayCount: number
   todayAmount: number
-  weekCount: number
-  weekAmount: number
-  monthCount: number
-  monthAmount: number
   pendingCount: number
   pendingAmount: number
   totalCredits: number
@@ -26,10 +22,6 @@ export default function PaymentsPage() {
   const [summary, setSummary] = useState<PaymentSummary>({
     todayCount: 0,
     todayAmount: 0,
-    weekCount: 0,
-    weekAmount: 0,
-    monthCount: 0,
-    monthAmount: 0,
     pendingCount: 0,
     pendingAmount: 0,
     totalCredits: 0
@@ -45,30 +37,12 @@ export default function PaymentsPage() {
     const today = new Date()
     today.setHours(0, 0, 0, 0)
     
-    const weekAgo = new Date(today)
-    weekAgo.setDate(weekAgo.getDate() - 7)
-    
-    const monthAgo = new Date(today)
-    monthAgo.setMonth(monthAgo.getMonth() - 1)
-
     try {
       // Fetch today's payments
       const { data: todayPayments, error: todayError } = await supabaseClient
         .from('payments')
         .select('*')
         .gte('created_at', today.toISOString())
-
-      // Fetch this week's payments
-      const { data: weekPayments, error: weekError } = await supabaseClient
-        .from('payments')
-        .select('*')
-        .gte('created_at', weekAgo.toISOString())
-
-      // Fetch this month's payments
-      const { data: monthPayments, error: monthError } = await supabaseClient
-        .from('payments')
-        .select('*')
-        .gte('created_at', monthAgo.toISOString())
 
       // Fetch all sales to calculate total credits
       const { data: salesData, error: salesError } = await supabaseClient
@@ -98,11 +72,9 @@ export default function PaymentsPage() {
         `)
         .eq('sale.status', 'pending')
 
-      if (todayError || weekError || monthError || pendingError || salesError || allPaymentsError) {
+      if (todayError || pendingError || salesError || allPaymentsError) {
         console.error('Error fetching payment summary:', { 
           todayError,
-          weekError,
-          monthError,
           pendingError,
           salesError,
           allPaymentsError
@@ -113,10 +85,6 @@ export default function PaymentsPage() {
       setSummary({
         todayCount: todayPayments?.length || 0,
         todayAmount: todayPayments?.reduce((sum, p) => sum + (p.amount || 0), 0) || 0,
-        weekCount: weekPayments?.length || 0,
-        weekAmount: weekPayments?.reduce((sum, p) => sum + (p.amount || 0), 0) || 0,
-        monthCount: monthPayments?.length || 0,
-        monthAmount: monthPayments?.reduce((sum, p) => sum + (p.amount || 0), 0) || 0,
         pendingCount: pendingPayments?.length || 0,
         pendingAmount: pendingPayments?.reduce((sum, p) => sum + (p.amount || 0), 0) || 0,
         totalCredits
@@ -237,7 +205,7 @@ export default function PaymentsPage() {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid gap-4 md:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:gap-6 grid-cols-1 sm:grid-cols-2">
         <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
           <div className="absolute inset-0 rounded-xl bg-green-500/5"></div>
           <CardHeader className="pb-2 relative">
@@ -246,28 +214,6 @@ export default function PaymentsPage() {
           <CardContent className="relative">
             <div className="text-xl md:text-2xl font-bold text-green-700 dark:text-green-400">GH₵{summary.todayAmount.toFixed(2)}</div>
             <p className="text-xs text-muted-foreground">{summary.todayCount} transactions</p>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-emerald-500/5"></div>
-          <CardHeader className="pb-2 relative">
-            <CardTitle className="text-sm font-medium">This Week</CardTitle>
-          </CardHeader>
-          <CardContent className="relative">
-            <div className="text-xl md:text-2xl font-bold">GH₵{summary.weekAmount.toFixed(2)}</div>
-            <p className="text-xs text-muted-foreground">{summary.weekCount} transactions</p>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-paper/40 backdrop-blur-md border-ink/10 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-green-500/5"></div>
-          <CardHeader className="pb-2 relative">
-            <CardTitle className="text-sm font-medium">This Month</CardTitle>
-          </CardHeader>
-          <CardContent className="relative">
-            <div className="text-xl md:text-2xl font-bold">GH₵{summary.monthAmount.toFixed(2)}</div>
-            <p className="text-xs text-muted-foreground">{summary.monthCount} transactions</p>
           </CardContent>
         </Card>
 
