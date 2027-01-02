@@ -77,6 +77,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
 
     if (error) {
       console.error('Error fetching payments:', error)
+      setLoading(false)
       return
     }
 
@@ -198,10 +199,6 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
     }
   }
 
-  if (loading) {
-    return <div className="text-center py-4">Loading payments...</div>
-  }
-
   return (
     <div className="rounded-xl overflow-hidden border border-ink/10 bg-paper/40 backdrop-blur-md">
       <div className="overflow-x-auto">
@@ -220,13 +217,13 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {payments.length === 0 ? (
+            {payments.length === 0 ? (loading ? null : (
               <TableRow className="hover:bg-ink/5 border-ink/10">
                 <TableCell colSpan={9} className="text-center text-muted-foreground py-6">
                   No payments recorded yet. Click "Record Payment" to add your first payment.
                 </TableCell>
               </TableRow>
-            ) : (
+            )) : (
               payments.map((payment) => {
                 const clientId = payment.client?.id
                 const creditInfo = clientId ? clientCredits[clientId] : null
@@ -238,7 +235,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                       format(new Date(payment.created_at), "MMM dd, yyyy")
                     }
                   </TableCell>
-                  <TableCell className="whitespace-nowrap">#{payment.id}</TableCell>
+                  <TableCell className="whitespace-nowrap">#{payment.id.slice(0, 8)}</TableCell>
                   <TableCell className="font-medium whitespace-nowrap">{payment.client?.name || 'N/A'}</TableCell>
                   <TableCell className="whitespace-nowrap">GH₵{payment.amount.toFixed(2)}</TableCell>
                   <TableCell className="whitespace-nowrap">
@@ -268,7 +265,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                           GH₵{creditInfo.balance.toFixed(2)}
                         </span>
                       </div>
-                    ) : 'N/A'}
+                    ) : loading ? '' : 'N/A'}
                   </TableCell>
                   <TableCell className="text-right whitespace-nowrap">
                     <DropdownMenu>

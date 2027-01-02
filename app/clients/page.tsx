@@ -7,16 +7,16 @@ import Link from "next/link"
 export default function ClientsPage() {
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-3xl font-bold tracking-tight text-foreground">
           Clients
         </h2>
-        <Link href="/clients/new">
-          <Button className="rounded-xl bg-primary hover:bg-primary/90 text-white">
+        <Button asChild className="rounded-xl bg-primary hover:bg-primary/90 text-white">
+          <Link href="/clients/new">
             <Plus className="mr-2 h-4 w-4" />
             Add New Client
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
 
       <div className="relative max-w-md">

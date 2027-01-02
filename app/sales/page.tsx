@@ -209,13 +209,9 @@ export default function SalesPage() {
     }
   }
 
-  if (loading) {
-    return <div>Loading...</div>
-  }
-
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-3xl font-bold tracking-tight text-foreground">
           Sales
         </h2>
@@ -224,9 +220,8 @@ export default function SalesPage() {
             variant="outline" 
             onClick={fetchSales}
             className="rounded-xl border-ink/10 hover:bg-ink/10"
-            disabled={loading}
           >
-            <RefreshCw className={`mr-2 h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className="mr-2 h-4 w-4" />
             Refresh
           </Button>
           <Link href="/sales/new">
@@ -256,13 +251,13 @@ export default function SalesPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {sales.length === 0 ? (
+                {sales.length === 0 ? (loading ? null : (
                   <TableRow className="hover:bg-ink/5 border-ink/10">
                     <TableCell colSpan={6} className="text-center text-muted-foreground py-6">
                       No sales recorded yet. Click "New Sale" to create your first sale.
                     </TableCell>
                   </TableRow>
-                ) : (
+                )) : (
                   sales.map((sale) => (
                     <TableRow
                       key={sale.id}

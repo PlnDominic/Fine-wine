@@ -27,18 +27,15 @@ export default function ClientLayout({
     <ErrorBoundary FallbackComponent={FallbackComponent}>
     <AuthProvider>
       <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <div className="min-h-screen flex flex-col">
-            <div className="flex-1">
         {showSidebar ? (
-                <div className="flex h-dvh overflow-hidden bg-background">
+          // Phones scroll the page itself; only wider screens scroll inside <main>
+          <div className="min-h-dvh bg-background md:flex md:h-dvh md:overflow-hidden">
             <Sidebar />
-            <main className="flex-1 overflow-auto overscroll-contain pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[calc(4rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-0 md:ml-0">{children}</main>
+            <main className="min-w-0 pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[calc(4rem+env(safe-area-inset-bottom))] md:flex-1 md:overflow-auto md:overscroll-contain md:pt-0 md:pb-0">{children}</main>
           </div>
         ) : (
-                <main className="min-h-screen">{children}</main>
+          <main className="min-h-dvh">{children}</main>
         )}
-            </div>
-          </div>
         <Toaster />
       </ThemeProvider>
     </AuthProvider>

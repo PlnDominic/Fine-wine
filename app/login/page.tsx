@@ -100,7 +100,7 @@ export default function LoginPage() {
       <header className="py-3">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-1 rounded-md text-[17px] text-tint"
+          className="inline-flex min-h-11 items-center gap-1 rounded-md text-[15px] text-tint"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           Home
@@ -109,14 +109,14 @@ export default function LoginPage() {
 
       <main className="flex flex-1 items-center justify-center pb-16">
         <div className="w-full max-w-sm">
-          <h1 className="text-center text-[34px] font-bold leading-[41px] tracking-tight text-foreground">Sign in</h1>
-          <p className="mt-2 text-center text-[17px] text-muted-foreground">Camp&apos;s Inputs</p>
+          <h1 className="text-center text-[28px] font-bold leading-[34px] tracking-tight text-foreground">Sign in</h1>
+          <p className="mt-2 text-center text-[15px] text-muted-foreground">Camp&apos;s Inputs</p>
 
           <form onSubmit={handleLogin} className="mt-8">
             {/* One grouped list of fields, as on iPhone */}
             <div className="card-surface divide-y divide-border rounded-2xl bg-card px-4">
               <div className="flex items-center gap-3 focus-within:shadow-[inset_0_-2px_0_hsl(var(--ring))]">
-                <Label htmlFor="email" className="w-20 shrink-0 text-[17px] font-normal">
+                <Label htmlFor="email" className="w-20 shrink-0 text-[15px] font-normal">
                   Email
                 </Label>
                 <Input
@@ -126,13 +126,13 @@ export default function LoginPage() {
                   placeholder="you@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="border-0 bg-transparent h-12 min-w-0 flex-1 rounded-none px-0 text-[17px] md:text-[17px] focus-visible:ring-0 focus-visible:ring-offset-0"
+                  className="border-0 bg-transparent h-12 min-w-0 flex-1 rounded-none px-0 text-[15px] md:text-[15px] focus-visible:ring-0 focus-visible:ring-offset-0"
                   required
                   disabled={isLoading}
                 />
               </div>
               <div className="flex items-center gap-3 focus-within:shadow-[inset_0_-2px_0_hsl(var(--ring))]">
-                <Label htmlFor="password" className="w-20 shrink-0 text-[17px] font-normal">
+                <Label htmlFor="password" className="w-20 shrink-0 text-[15px] font-normal">
                   Password
                 </Label>
                 <Input
@@ -142,7 +142,7 @@ export default function LoginPage() {
                   placeholder="Required"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="border-0 bg-transparent h-12 min-w-0 flex-1 rounded-none px-0 text-[17px] md:text-[17px] focus-visible:ring-0 focus-visible:ring-offset-0"
+                  className="border-0 bg-transparent h-12 min-w-0 flex-1 rounded-none px-0 text-[15px] md:text-[15px] focus-visible:ring-0 focus-visible:ring-offset-0"
                   required
                   disabled={isLoading}
                 />
@@ -173,10 +173,10 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-4 flex flex-col items-center">
-            <Link href="/reset-password" className="inline-flex min-h-11 items-center text-[17px] text-tint">
+            <Link href="/reset-password" className="inline-flex min-h-11 items-center text-[15px] text-tint">
               Forgot password?
             </Link>
-            <Link href="/signup" className="inline-flex min-h-11 items-center text-[17px] text-tint">
+            <Link href="/signup" className="inline-flex min-h-11 items-center text-[15px] text-tint">
               Create account
             </Link>
           </div>

@@ -34,7 +34,8 @@ export default function NewPaymentPage() {
   const [amount, setAmount] = useState("")
   const [paymentMethod, setPaymentMethod] = useState("cash")
   const [paymentDate, setPaymentDate] = useState(new Date().toISOString().split("T")[0])
-  const [loading, setLoading] = useState(true)
+  const [notes, setNotes] = useState("")
+  const [saving, setSaving] = useState(false)
 
   useEffect(() => {
     const checkSession = async () => {
@@ -57,7 +58,6 @@ export default function NewPaymentPage() {
         return
       }
       setClients(data || [])
-      setLoading(false)
     }
 
     checkSession()
@@ -96,6 +96,9 @@ export default function NewPaymentPage() {
       return
     }
 
+    if (saving) return
+    setSaving(true)
+
     try {
       const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession()
       if (!session?.user?.id) {
@@ -109,6 +112,7 @@ export default function NewPaymentPage() {
         amount: parseFloat(amount),
         payment_method: paymentMethod,
         payment_date: paymentDate,
+        reference: notes.trim() || null,
         created_by: session.user.id
       }
 
@@ -121,6 +125,7 @@ export default function NewPaymentPage() {
       if (error) {
         console.error('Error creating payment:', error)
         alert('Failed to create payment')
+        setSaving(false)
         return
       }
 
@@ -128,15 +133,12 @@ export default function NewPaymentPage() {
     } catch (error) {
       console.error('Error in payment submission:', error)
       alert('An unexpected error occurred')
+      setSaving(false)
     }
   }
 
-  if (loading) {
-    return <div>Loading...</div>
-  }
-
   return (
-    <div className="flex-1 space-y-6 p-8 pt-6">
+    <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex items-center gap-2">
         <Link href="/payments">
           <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
@@ -185,6 +187,9 @@ export default function NewPaymentPage() {
             <Input
               id="amount"
               type="number"
+              inputMode="decimal"
+              step="0.01"
+              min="0.01"
               placeholder="0.00"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
@@ -213,7 +218,7 @@ export default function NewPaymentPage() {
                 <SelectItem value="none">No specific sale</SelectItem>
                   {sales.map((sale) => (
                   <SelectItem key={sale.id} value={sale.id}>
-                      #{sale.id} - GH₵{sale.total_amount.toFixed(2)} ({new Date(sale.created_at).toLocaleDateString()})
+                      GH₵{sale.total_amount.toFixed(2)}, {new Date(sale.created_at).toLocaleDateString()}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -242,18 +247,18 @@ export default function NewPaymentPage() {
             <Label htmlFor="notes">Notes</Label>
             <Input
               id="notes"
-              placeholder="Any additional notes about this payment"
+              placeholder="Optional"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
               className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
             />
           </div>
         </CardContent>
-        <CardFooter className="flex justify-between">
-          <Link href="/payments">
-              <Button type="button" variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
-              Cancel
-            </Button>
-          </Link>
-            <Button type="submit" className="rounded-xl bg-primary hover:bg-primary/90 text-white">
+        <CardFooter className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
+          <Button asChild variant="outline" className="w-full sm:w-auto rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+            <Link href="/payments">Cancel</Link>
+          </Button>
+            <Button type="submit" disabled={saving} className="w-full sm:w-auto rounded-xl bg-primary hover:bg-primary/90 text-white">
             Record Payment
           </Button>
         </CardFooter>

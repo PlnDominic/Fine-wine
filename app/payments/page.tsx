@@ -169,14 +169,10 @@ export default function PaymentsPage() {
     window.location.reload()
   }
 
-  if (loading) {
-    return <div>Loading...</div>
-  }
-
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+        <h2 className="order-first w-full sm:w-auto text-2xl md:text-3xl font-bold tracking-tight text-foreground">
           Payments
         </h2>
         <Button 
@@ -196,12 +192,12 @@ export default function PaymentsPage() {
           <RefreshCw className="mr-2 h-4 w-4" />
           Hard Refresh
         </Button>
-        <Link href="/payments/new">
-          <Button className="rounded-xl w-full sm:w-auto bg-primary hover:bg-primary/90 text-white">
+        <Button asChild className="order-first rounded-xl w-full sm:order-none sm:w-auto bg-primary hover:bg-primary/90 text-white">
+          <Link href="/payments/new">
             <Plus className="mr-2 h-4 w-4" />
             Record Payment
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
 
       {/* Summary Cards */}
@@ -212,8 +208,8 @@ export default function PaymentsPage() {
             <CardTitle className="text-sm font-medium">Total Payments Today</CardTitle>
           </CardHeader>
           <CardContent className="relative">
-            <div className="text-xl md:text-2xl font-bold text-tint">GH₵{summary.todayAmount.toFixed(2)}</div>
-            <p className="text-xs text-muted-foreground">{summary.todayCount} transactions</p>
+            <div className="text-xl md:text-2xl font-bold text-tint">{loading ? "\u00a0" : `GH₵${summary.todayAmount.toFixed(2)}`}</div>
+            <p className="text-xs text-muted-foreground">{loading ? "\u00a0" : `${summary.todayCount} transactions`}</p>
           </CardContent>
         </Card>
 
@@ -223,7 +219,7 @@ export default function PaymentsPage() {
             <CardTitle className="text-sm font-medium">Outstanding Credits</CardTitle>
           </CardHeader>
           <CardContent className="relative">
-            <div className="text-xl md:text-2xl font-bold text-orange-700 dark:text-orange-400">GH₵{summary.totalCredits.toFixed(2)}</div>
+            <div className="text-xl md:text-2xl font-bold text-orange-700 dark:text-orange-400">{loading ? "\u00a0" : `GH₵${summary.totalCredits.toFixed(2)}`}</div>
           </CardContent>
         </Card>
       </div>

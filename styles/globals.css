@@ -96,6 +96,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 0.9375rem;
   }
 }
 
@@ -122,6 +123,23 @@ form .card-surface {
 .dark .card-surface:has(input, textarea, [role="combobox"]),
 .dark form .card-surface {
   background-color: hsl(240 3% 14%);
+}
+
+/* iPhones zoom the page when a field's text is under 16px, so fields stay at 16px */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+  }
+  input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
 }
 
 /* Tables stack into one card per row on phones */

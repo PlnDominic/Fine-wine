@@ -34,7 +34,6 @@ export default function NewSalePage() {
   const [saleDate, setSaleDate] = useState(new Date().toISOString().split("T")[0])
   const [items, setItems] = useState<SaleItem[]>([])
   const [paymentType, setPaymentType] = useState("credit")
-  const [loading, setLoading] = useState(true)
   const [invoiceFile, setInvoiceFile] = useState<File | null>(null)
 
   useEffect(() => {
@@ -55,16 +54,11 @@ export default function NewSalePage() {
         return
       }
       setClients(data || [])
-      setLoading(false)
     }
 
     checkSession()
     fetchClients()
   }, [router])
-
-  if (loading) {
-    return <div>Loading...</div>
-  }
 
   const addItem = () => {
     const newItem: SaleItem = {
@@ -220,7 +214,7 @@ export default function NewSalePage() {
   }
 
   return (
-    <div className="flex-1 space-y-6 p-8 pt-6">
+    <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex items-center gap-2">
         <Link href="/sales">
           <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
@@ -318,6 +312,8 @@ export default function NewSalePage() {
                           <TableCell>
                             <Input
                               type="number"
+                              inputMode="decimal"
+                              step="any"
                               value={item.price}
                               onChange={(e) => updateItem(item.id, "price", Number(e.target.value))}
                               placeholder="0.00"

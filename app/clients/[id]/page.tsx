@@ -150,17 +150,10 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
     fetchClientData()
   }, [resolvedParams.id, router])
 
-  if (loading) return (
-    <div className="flex items-center justify-center min-h-screen">
-      <div className="text-center space-y-2">
-        <div className="text-lg">Loading...</div>
-        <div className="text-sm text-muted-foreground">Please wait while we fetch the client details</div>
-      </div>
-    </div>
-  )
+  if (loading) return null
 
   if (error) return (
-    <div className="flex items-center justify-center min-h-screen">
+    <div className="flex items-center justify-center min-h-[60dvh]">
       <div className="text-center space-y-2">
         <div className="text-lg text-red-700 dark:text-red-400">{error}</div>
         <Link href="/clients">
@@ -174,7 +167,7 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
   )
 
   if (!client) return (
-    <div className="flex items-center justify-center min-h-screen">
+    <div className="flex items-center justify-center min-h-[60dvh]">
       <div className="text-center space-y-2">
         <div className="text-lg">Client not found</div>
         <Link href="/clients">
@@ -188,8 +181,8 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
   )
 
   return (
-    <div className="space-y-4">
-      <div className="flex justify-between items-center">
+    <div className="space-y-4 p-4 md:p-8 pt-6">
+      <div className="flex flex-wrap justify-between items-center gap-2">
         <div className="space-y-2">
           <h1 className="text-2xl font-bold">{client.name}</h1>
           <p className="text-sm text-muted-foreground">Client ID: #{client.id}</p>
@@ -325,7 +318,7 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
 
       <div className="space-y-4">
         <Tabs defaultValue="sales" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid h-auto w-full grid-cols-3 [&>button]:whitespace-normal [&>button]:px-1">
             <TabsTrigger value="sales">Sales History</TabsTrigger>
             <TabsTrigger value="payments">Payment History</TabsTrigger>
             <TabsTrigger value="documents">Documents</TabsTrigger>

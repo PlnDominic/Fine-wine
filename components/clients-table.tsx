@@ -53,13 +53,7 @@ export function ClientsTable() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {loading ? (
-              <TableRow>
-                <TableCell colSpan={4} className="text-center py-4">
-                  Loading clients...
-                </TableCell>
-              </TableRow>
-            ) : (
+            {loading ? null : (
               clients.map((client) => (
                 <TableRow key={client.id} className="hover:bg-ink/5 border-ink/10">
                   <TableCell className="font-medium whitespace-nowrap">{client.name}</TableCell>

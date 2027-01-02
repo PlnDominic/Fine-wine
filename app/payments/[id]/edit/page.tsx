@@ -202,7 +202,11 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
   }
 
   if (loading) {
-    return <div>Loading...</div>
+    return (
+      <div className="flex-1 p-4 md:p-8 pt-6">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">Edit Payment</h2>
+      </div>
+    )
   }
 
   if (!payment) {
@@ -213,7 +217,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
             Edit Payment
           </h2>
         </div>
@@ -246,6 +250,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
               <Input
                 id="amount"
                 type="number"
+                step="any"
                 step="0.01"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}

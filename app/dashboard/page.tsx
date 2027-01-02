@@ -138,12 +138,8 @@ export default function DashboardPage() {
     }
   }, [router])
 
-  if (loading) {
-    return <div>Loading...</div>
-  }
-
   return (
-    <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
         <h2 className="text-3xl font-bold tracking-tight text-foreground">Dashboard</h2>
       </div>
@@ -153,7 +149,7 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
               </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">GHS {stats.totalRevenue.toFixed(2)}</div>
+            <div className="text-2xl font-bold">{loading ? "\u00a0" : `GHS ${stats.totalRevenue.toFixed(2)}`}</div>
               </CardContent>
             </Card>
 
@@ -162,12 +158,12 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-medium">Total Credits</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-orange-700 dark:text-orange-400">GHS {stats.totalCredits.toFixed(2)}</div>
+            <div className="text-2xl font-bold text-orange-700 dark:text-orange-400">{loading ? "\u00a0" : `GHS ${stats.totalCredits.toFixed(2)}`}</div>
           </CardContent>
         </Card>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4 bg-card border-border">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
+        <Card className="min-w-0 lg:col-span-4 bg-card border-border">
               <CardHeader>
             <CardTitle>Overview</CardTitle>
               </CardHeader>
@@ -175,7 +171,7 @@ export default function DashboardPage() {
             <Overview data={stats.monthlySales} />
               </CardContent>
             </Card>
-        <Card className="col-span-3 bg-card border-border">
+        <Card className="min-w-0 lg:col-span-3 bg-card border-border">
               <CardHeader>
             <CardTitle>Recent Sales</CardTitle>
               </CardHeader>

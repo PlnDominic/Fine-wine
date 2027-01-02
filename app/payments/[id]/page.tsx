@@ -119,7 +119,11 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
   }
 
   if (loading) {
-    return <div>Loading...</div>
+    return (
+      <div className="flex-1 p-4 md:p-8 pt-6">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">Payment Details</h2>
+      </div>
+    )
   }
 
   if (!payment) {
@@ -130,7 +134,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
             Payment Details
           </h2>
         </div>
