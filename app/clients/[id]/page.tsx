@@ -95,14 +95,15 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
         } else {
           const formattedSales = salesData?.map(sale => ({
             ...sale,
-            client: sale.client?.[0],
+            client: clientData,
             amount: sale.total_amount,
             date: sale.created_at,
-            description: `Sale to ${sale.client?.[0]?.name}`,
-            items: sale.items?.map(item => ({
+            description: `Sale to ${clientData.name}`,
+            items: sale.items?.map((item: any) => ({
               ...item,
               price: item.unit_price,
-              product_name: item.wine?.[0]?.name || `Wine #${item.wine?.[0]?.id}`
+              // Supabase returns the linked product as one object, not a list
+              product_name: item.wine?.name || "Unknown product"
             }))
           })) || []
           setSales(formattedSales)

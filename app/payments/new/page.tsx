@@ -124,7 +124,7 @@ export default function NewPaymentPage() {
 
       if (error) {
         console.error('Error creating payment:', error)
-        alert('Failed to create payment')
+        alert(`Failed to create payment: ${error.message}`)
         setSaving(false)
         return
       }
