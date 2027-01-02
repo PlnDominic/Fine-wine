@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { supabaseClient } from "@/lib/supabase"
+import { needsCode, verifyCode } from "@/lib/mfa"
 
 export default function ConfirmResetPage() {
   const router = useRouter()
@@ -18,6 +19,8 @@ export default function ConfirmResetPage() {
   const [confirmPassword, setConfirmPassword] = useState("")
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
+  const [askCode, setAskCode] = useState(false)
+  const [code, setCode] = useState("")
 
   useEffect(() => {
     // Supabase puts error details in the address when a link has expired or was already used
@@ -25,8 +28,11 @@ export default function ConfirmResetPage() {
     const linkFailed = address.includes("error_description=")
 
     // getSession() waits until the code in the link has been exchanged for a session
-    supabaseClient.auth.getSession().then(({ data }) => {
-      setStatus(!linkFailed && data.session ? "ready" : "invalid")
+    supabaseClient.auth.getSession().then(async ({ data }) => {
+      const valid = !linkFailed && !!data.session
+      // With two-factor on, a new password also needs an authenticator code
+      if (valid) setAskCode(await needsCode().catch(() => false))
+      setStatus(valid ? "ready" : "invalid")
     })
   }, [])
 
@@ -43,6 +49,15 @@ export default function ConfirmResetPage() {
 
     setSaving(true)
     setError("")
+    if (askCode) {
+      const checked = await verifyCode(code)
+      if (checked.error) {
+        setError(checked.error.message)
+        setSaving(false)
+        return
+      }
+      setAskCode(false)
+    }
     const { error } = await supabaseClient.auth.updateUser({ password })
     if (error) {
       setError(error.message)
@@ -103,6 +118,22 @@ export default function ConfirmResetPage() {
                   className="border-ink/10 rounded-lg"
                 />
               </div>
+              {askCode && (
+                <div className="space-y-2">
+                  <Label htmlFor="code">Code from your authenticator app</Label>
+                  <Input
+                    id="code"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    pattern="[0-9]{6}"
+                    maxLength={6}
+                    value={code}
+                    onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                    required
+                    disabled={saving}
+                  />
+                </div>
+              )}
               {error && (
                 <p role="alert" className="text-sm text-red-700 dark:text-red-400">
                   {error}

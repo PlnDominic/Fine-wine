@@ -269,4 +269,6 @@ drop trigger if exists update_documents_updated_at on public.documents;
 create trigger update_documents_updated_at before update on public.documents
   for each row execute function public.update_updated_at_column();
 
+-- Then run supabase/mfa.sql, which makes the database require the two-factor code
+
 commit;

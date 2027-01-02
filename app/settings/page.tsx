@@ -8,8 +8,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Switch } from "@/components/ui/switch"
+import { SecuritySettings } from "@/components/security-settings"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Shield, Palette, Database, Mail } from "lucide-react"
+import { Palette, Database, Mail } from "lucide-react"
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
@@ -88,56 +89,7 @@ export default function SettingsPage() {
         </TabsList>
 
         <TabsContent value="security" className="space-y-6">
-          <Card className="bg-card border-border rounded-xl">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-red-500/15">
-                  <Shield className="h-5 w-5 text-red-700 dark:text-red-400" />
-                </div>
-                <div>
-                  <CardTitle className="text-lg font-semibold">Security Settings</CardTitle>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-5">
-              <div className="space-y-2">
-                <Label htmlFor="current-password">Current Password</Label>
-                <Input
-                  id="current-password"
-                  type="password"
-                  placeholder="Enter current password"
-                  className="focus-visible:ring-ring"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="new-password">New Password</Label>
-                <Input
-                  id="new-password"
-                  type="password"
-                  placeholder="Enter new password"
-                  className="focus-visible:ring-ring"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="confirm-password">Confirm New Password</Label>
-                <Input
-                  id="confirm-password"
-                  type="password"
-                  placeholder="Confirm new password"
-                  className="focus-visible:ring-ring"
-                />
-              </div>
-              <div className="flex items-center justify-between p-4 rounded-2xl border border-border">
-                <div className="space-y-1">
-                  <h4 className="font-medium">Two-Factor Authentication</h4>
-                </div>
-                <Switch />
-              </div>
-              <Button className="bg-primary hover:bg-primary/90 text-white">
-                Update Security
-              </Button>
-            </CardContent>
-          </Card>
+          <SecuritySettings />
         </TabsContent>
 
         <TabsContent value="appearance" className="space-y-6">

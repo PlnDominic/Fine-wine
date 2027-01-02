@@ -41,6 +41,17 @@ export async function middleware(req: NextRequest) {
     req.nextUrl.pathname.startsWith("/payments") ||
     req.nextUrl.pathname.startsWith("/settings")
 
+  // With two-factor on, a password alone isn't enough: the code must have been entered too
+  let needsCode = false
+  if (user?.factors?.some((factor) => factor.status === "verified")) {
+    const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+    needsCode = data?.currentLevel !== "aal2"
+  }
+
+  if (needsCode && (isAuthRoute || isProtectedRoute)) {
+    return redirectTo("/login/verify")
+  }
+
   // Redirect logic
   if (user && isAuthRoute) {
     // User is logged in but trying to access login/signup, redirect to dashboard
