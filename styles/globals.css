@@ -55,9 +55,9 @@
     --paper: 0 0% 0%;
     --background: 0 0% 0%;
     --foreground: 0 0% 100%;
-    --card: 0 0% 0%;
+    --card: 240 4% 11%;
     --card-foreground: 0 0% 100%;
-    --popover: 0 0% 0%;
+    --popover: 240 3% 18%;
     --popover-foreground: 0 0% 100%;
     --primary: 142 72% 29%;
     --primary-foreground: 0 0% 100%;
@@ -114,9 +114,9 @@ a:focus-visible {
   }
 }
 
-/* Cards that hold an input form sit raised above the page */
-.card-surface:has(input, textarea, [role="combobox"]),
-form .card-surface {
+/* Every card and form sits raised above the page. In dark, where a shadow
+   cannot show on black, the lighter card colour does the lifting. */
+.card-surface {
   box-shadow: var(--shadow-elevated);
 }
 
