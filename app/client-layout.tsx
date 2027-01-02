@@ -31,7 +31,7 @@ export default function ClientLayout({
           // Phones scroll the page itself; only wider screens scroll inside <main>
           <div className="min-h-dvh bg-background md:flex md:h-dvh md:overflow-hidden">
             <Sidebar />
-            <main className="min-w-0 pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[calc(4rem+env(safe-area-inset-bottom))] md:flex-1 md:overflow-auto md:overscroll-contain md:pt-0 md:pb-0">{children}</main>
+            <main className="min-w-0 pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] md:flex-1 md:overflow-auto md:overscroll-contain md:pt-0 md:pb-0">{children}</main>
           </div>
         ) : (
           <main className="min-h-dvh">{children}</main>

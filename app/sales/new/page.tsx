@@ -238,7 +238,7 @@ export default function NewSalePage() {
                 <Select value={selectedClient} onValueChange={setSelectedClient}>
                   <SelectTrigger
                     id="client"
-                    className="border-ink/10 focus-visible:ring-ring"
+                    className="focus-visible:ring-ring"
                   >
                     <SelectValue placeholder="Select client" />
                   </SelectTrigger>
@@ -259,7 +259,7 @@ export default function NewSalePage() {
                   type="date"
                   value={saleDate}
                   onChange={(e) => setSaleDate(e.target.value)}
-                  className="border-ink/10 focus-visible:ring-ring"
+                  className="focus-visible:ring-ring"
                 />
               </div>
             </div>
@@ -306,7 +306,7 @@ export default function NewSalePage() {
                               value={item.productName}
                               onChange={(e) => updateItem(item.id, "productName", e.target.value)}
                               placeholder="Enter product name"
-                              className="border-ink/10 focus-visible:ring-ring"
+                              className="focus-visible:ring-ring"
                             />
                           </TableCell>
                           <TableCell>
@@ -317,7 +317,7 @@ export default function NewSalePage() {
                               value={item.price}
                               onChange={(e) => updateItem(item.id, "price", Number(e.target.value))}
                               placeholder="0.00"
-                              className="w-32 border-ink/10 focus-visible:ring-ring"
+                              className="w-32 focus-visible:ring-ring"
                             />
                           </TableCell>
                           <TableCell>
@@ -326,7 +326,7 @@ export default function NewSalePage() {
                               min="1"
                               value={item.quantity}
                               onChange={(e) => updateItem(item.id, "quantity", Number.parseInt(e.target.value) || 1)}
-                              className="w-20 border-ink/10 focus-visible:ring-ring"
+                              className="w-20 focus-visible:ring-ring"
                             />
                           </TableCell>
                           <TableCell className="font-medium">
@@ -388,7 +388,7 @@ export default function NewSalePage() {
                 <Select value={paymentType} onValueChange={setPaymentType}>
                   <SelectTrigger
                     id="payment-type"
-                    className="border-ink/10 focus-visible:ring-ring"
+                    className="focus-visible:ring-ring"
                   >
                     <SelectValue />
                   </SelectTrigger>

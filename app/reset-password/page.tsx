@@ -125,7 +125,7 @@ export default function ResetPasswordPage() {
                   placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="border-ink/10 focus-visible:ring-ring"
+                  className="focus-visible:ring-ring"
                   required
                   disabled={isLoading}
                 />

@@ -299,7 +299,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
             <div className="space-y-2">
               <Label htmlFor="client">Client *</Label>
               <Select value={clientId} onValueChange={setClientId}>
-                <SelectTrigger className="border-ink/10">
+                <SelectTrigger className="">
                   <SelectValue placeholder="Select client" />
                 </SelectTrigger>
                 <SelectContent>
@@ -314,7 +314,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
             <div className="space-y-2">
               <Label htmlFor="payment_type">Payment Type *</Label>
               <Select value={paymentType} onValueChange={setPaymentType}>
-                <SelectTrigger className="border-ink/10">
+                <SelectTrigger className="">
                   <SelectValue placeholder="Select payment type" />
                 </SelectTrigger>
                 <SelectContent>

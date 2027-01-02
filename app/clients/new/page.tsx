@@ -104,7 +104,7 @@ export default function NewClientPage() {
                 id="name"
                 name="name"
                 placeholder="Enter client name"
-                className="border-ink/10 focus-visible:ring-ring"
+                className="focus-visible:ring-ring"
                 required
               />
             </div>
@@ -115,7 +115,7 @@ export default function NewClientPage() {
                 id="phone"
                 name="phone"
                 placeholder="Enter phone number"
-                className="border-ink/10 focus-visible:ring-ring"
+                className="focus-visible:ring-ring"
                 required
               />
             </div>
@@ -126,7 +126,7 @@ export default function NewClientPage() {
                 id="address"
                 name="address"
                 placeholder="Enter client address"
-                className="border-ink/10 focus-visible:ring-ring"
+                className="focus-visible:ring-ring"
               />
             </div>
           </CardContent>

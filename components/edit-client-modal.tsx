@@ -61,7 +61,7 @@ export function EditClientModal({ client, isOpen, onClose, onSuccess }: EditClie
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="bg-card border-border rounded-xl"
+              className="mt-1.5"
             />
           </div>
 
@@ -72,7 +72,7 @@ export function EditClientModal({ client, isOpen, onClose, onSuccess }: EditClie
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
-              className="bg-card border-border rounded-xl"
+              className="mt-1.5"
             />
           </div>
 
@@ -85,7 +85,7 @@ export function EditClientModal({ client, isOpen, onClose, onSuccess }: EditClie
               value={balance}
               onChange={(e) => setBalance(e.target.value)}
               required
-              className="bg-card border-border rounded-xl"
+              className="mt-1.5"
             />
           </div>
 

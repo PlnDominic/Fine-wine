@@ -43,7 +43,7 @@ export default function SettingsPage() {
                 <Input
                   type="password"
                   placeholder="Enter current password"
-                  className="border-ink/10 focus-visible:ring-ring"
+                  className="focus-visible:ring-ring"
                 />
               </div>
               <div>
@@ -51,7 +51,7 @@ export default function SettingsPage() {
                 <Input
                   type="password"
                   placeholder="Enter new password"
-                  className="border-ink/10 focus-visible:ring-ring"
+                  className="focus-visible:ring-ring"
                 />
               </div>
               <div>
@@ -59,7 +59,7 @@ export default function SettingsPage() {
                 <Input
                   type="password"
                   placeholder="Confirm new password"
-                  className="border-ink/10 focus-visible:ring-ring"
+                  className="focus-visible:ring-ring"
                 />
               </div>
             </div>
@@ -82,7 +82,7 @@ export default function SettingsPage() {
               <div>
                 <label className="block text-sm font-medium text-ink/80 mb-2" htmlFor="theme">Theme</label>
                 <Select value={mounted ? theme : undefined} onValueChange={setTheme}>
-                  <SelectTrigger id="theme" className="border-ink/10 focus-visible:ring-ring">
+                  <SelectTrigger id="theme" className="focus-visible:ring-ring">
                     <SelectValue placeholder="Select theme" />
                   </SelectTrigger>
                   <SelectContent>
@@ -147,7 +147,7 @@ export default function SettingsPage() {
                   id="current-password"
                   type="password"
                   placeholder="Enter current password"
-                  className="border-ink/10 focus-visible:ring-ring"
+                  className="focus-visible:ring-ring"
                 />
               </div>
               <div className="space-y-2">
@@ -156,7 +156,7 @@ export default function SettingsPage() {
                   id="new-password"
                   type="password"
                   placeholder="Enter new password"
-                  className="border-ink/10 focus-visible:ring-ring"
+                  className="focus-visible:ring-ring"
                 />
               </div>
               <div className="space-y-2">
@@ -165,10 +165,10 @@ export default function SettingsPage() {
                   id="confirm-password"
                   type="password"
                   placeholder="Confirm new password"
-                  className="border-ink/10 focus-visible:ring-ring"
+                  className="focus-visible:ring-ring"
                 />
               </div>
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between p-4 rounded-2xl border border-border">
                 <div className="space-y-1">
                   <h4 className="font-medium">Two-Factor Authentication</h4>
                 </div>
@@ -197,7 +197,7 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="appearance-theme">Theme</Label>
                 <Select value={mounted ? theme : undefined} onValueChange={setTheme}>
-                  <SelectTrigger id="appearance-theme" className="border-ink/10 focus-visible:ring-ring">
+                  <SelectTrigger id="appearance-theme" className="focus-visible:ring-ring">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-popover border-border">
@@ -210,7 +210,7 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="currency">Default Currency</Label>
                 <Select defaultValue="ghs">
-                  <SelectTrigger className="border-ink/10 focus-visible:ring-ring">
+                  <SelectTrigger className="focus-visible:ring-ring">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-popover border-border">
@@ -240,7 +240,7 @@ export default function SettingsPage() {
               </div>
             </CardHeader>
             <CardContent className="space-y-5">
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between p-4 rounded-2xl border border-border">
                 <div className="space-y-1">
                   <h4 className="font-medium">Automatic Backups</h4>
                 </div>
@@ -249,7 +249,7 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="backup-frequency">Backup Frequency</Label>
                 <Select defaultValue="daily">
-                  <SelectTrigger className="border-ink/10 focus-visible:ring-ring">
+                  <SelectTrigger className="focus-visible:ring-ring">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-popover border-border">
@@ -297,7 +297,7 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+                <div className="flex items-center justify-between p-4 rounded-2xl border border-border">
                   <div className="space-y-1">
                     <h4 className="font-medium">Mobile Money API</h4>
                   </div>
@@ -305,7 +305,7 @@ export default function SettingsPage() {
                     Configure
                   </Button>
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+                <div className="flex items-center justify-between p-4 rounded-2xl border border-border">
                   <div className="space-y-1">
                     <h4 className="font-medium">Email Service</h4>
                   </div>
@@ -313,7 +313,7 @@ export default function SettingsPage() {
                     Configure
                   </Button>
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+                <div className="flex items-center justify-between p-4 rounded-2xl border border-border">
                   <div className="space-y-1">
                     <h4 className="font-medium">SMS Gateway</h4>
                   </div>
@@ -321,7 +321,7 @@ export default function SettingsPage() {
                     Configure
                   </Button>
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+                <div className="flex items-center justify-between p-4 rounded-2xl border border-border">
                   <div className="space-y-1">
                     <h4 className="font-medium">Cloud Storage</h4>
                   </div>

@@ -168,7 +168,7 @@ export default function NewPaymentPage() {
             >
               <SelectTrigger
                 id="client"
-                className="border-ink/10 focus-visible:ring-ring"
+                className="focus-visible:ring-ring"
               >
                 <SelectValue placeholder="Select client" />
               </SelectTrigger>
@@ -193,7 +193,7 @@ export default function NewPaymentPage() {
               placeholder="0.00"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="border-ink/10 focus-visible:ring-ring"
+              className="focus-visible:ring-ring"
             />
           </div>
 
@@ -204,14 +204,14 @@ export default function NewPaymentPage() {
               type="date"
               value={paymentDate}
               onChange={(e) => setPaymentDate(e.target.value)}
-              className="border-ink/10 focus-visible:ring-ring"
+              className="focus-visible:ring-ring"
             />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="sale">Related Sale (Optional)</Label>
             <Select value={selectedSale} onValueChange={setSelectedSale} disabled={!selectedClient}>
-              <SelectTrigger id="sale" className="border-ink/10 focus-visible:ring-ring">
+              <SelectTrigger id="sale" className="focus-visible:ring-ring">
                 <SelectValue placeholder="Select related sale" />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border">
@@ -230,7 +230,7 @@ export default function NewPaymentPage() {
             <Select value={paymentMethod} onValueChange={setPaymentMethod}>
               <SelectTrigger
                 id="payment-method"
-                className="border-ink/10 focus-visible:ring-ring"
+                className="focus-visible:ring-ring"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -250,7 +250,7 @@ export default function NewPaymentPage() {
               placeholder="Optional"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="border-ink/10 focus-visible:ring-ring"
+              className="focus-visible:ring-ring"
             />
           </div>
         </CardContent>

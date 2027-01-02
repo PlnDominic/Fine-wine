@@ -97,7 +97,7 @@ export default function SignupPage() {
                   placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="border-ink/10 focus-visible:ring-ring"
+                  className="focus-visible:ring-ring"
                   required
                   disabled={isLoading}
                 />
@@ -111,7 +111,7 @@ export default function SignupPage() {
                     placeholder="Create a password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="border-ink/10 focus-visible:ring-ring pr-10"
+                    className="focus-visible:ring-ring pr-10"
                     required
                     disabled={isLoading}
                   />
@@ -140,7 +140,7 @@ export default function SignupPage() {
                     placeholder="Confirm your password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="border-ink/10 focus-visible:ring-ring pr-10"
+                    className="focus-visible:ring-ring pr-10"
                     required
                     disabled={isLoading}
                   />

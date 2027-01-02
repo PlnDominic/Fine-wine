@@ -254,14 +254,14 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                 step="0.01"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="border-ink/10 focus-visible:ring-ring"
+                className="focus-visible:ring-ring"
                 placeholder="0.00"
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="payment_method">Payment Method *</Label>
               <Select value={paymentMethod} onValueChange={setPaymentMethod}>
-                <SelectTrigger className="border-ink/10 focus-visible:ring-ring">
+                <SelectTrigger className="focus-visible:ring-ring">
                   <SelectValue placeholder="Select payment method" />
                 </SelectTrigger>
                 <SelectContent>
@@ -282,7 +282,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                 type="date"
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
-                className="border-ink/10 focus-visible:ring-ring"
+                className="focus-visible:ring-ring"
               />
             </div>
             <div className="space-y-2">
@@ -292,7 +292,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                 type="text"
                 value={reference}
                 onChange={(e) => setReference(e.target.value)}
-                className="border-ink/10 focus-visible:ring-ring"
+                className="focus-visible:ring-ring"
                 placeholder="Payment reference or note"
               />
             </div>
@@ -310,7 +310,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                     setSelectedSale("")
                   }}
                 >
-                  <SelectTrigger className="border-ink/10 focus-visible:ring-ring">
+                  <SelectTrigger className="focus-visible:ring-ring">
                     <SelectValue placeholder="Select client" />
                   </SelectTrigger>
                   <SelectContent>
@@ -330,7 +330,7 @@ export default function EditPaymentPage({ params }: { params: Promise<{ id: stri
                   onValueChange={setSelectedSale} 
                   disabled={!selectedClient}
                 >
-                  <SelectTrigger className="border-ink/10 focus-visible:ring-ring">
+                  <SelectTrigger className="focus-visible:ring-ring">
                     <SelectValue placeholder="Select related sale" />
                   </SelectTrigger>
                   <SelectContent>

@@ -49,7 +49,7 @@ export function Sidebar() {
       {/* Phones: tab bar along the bottom */}
       <nav
         aria-label="Main"
-        className="md:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border/70 bg-background/80 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
+        className="glass md:hidden fixed inset-x-3 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 grid grid-cols-5 rounded-full p-1"
       >
         {routes.map((route) => {
           const active = pathname === route.path || pathname.startsWith(`${route.path}/`)
@@ -59,8 +59,8 @@ export function Sidebar() {
               href={route.path}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex h-16 flex-col items-center justify-center gap-1 text-[11px] leading-none",
-                active ? "font-semibold text-tint" : "text-ink/60",
+                "flex h-14 flex-col items-center justify-center gap-1 rounded-full text-[11px] leading-none",
+                active ? "bg-ink/10 font-semibold text-tint" : "text-ink/70",
               )}
             >
               <route.icon className="h-6 w-6" aria-hidden="true" />

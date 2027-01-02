@@ -36,6 +36,7 @@ const config = {
       colors: {
         // ink is white in dark mode and near-black in light mode; paper is the opposite
         tint: "hsl(var(--tint) / <alpha-value>)",
+        field: "hsl(var(--field) / <alpha-value>)",
         ink: "hsl(var(--ink) / <alpha-value>)",
         paper: "hsl(var(--paper) / <alpha-value>)",
         border: "hsl(var(--border) / <alpha-value>)",
