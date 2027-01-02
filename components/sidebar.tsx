@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Home, Package, Receipt, Settings, Users, Building2 } from "lucide-react"
+import { Home, Package, Receipt, Settings, Users } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -74,9 +74,6 @@ export function Sidebar() {
       <div className="hidden md:flex w-64 bg-card border-r border-border h-full flex-col relative">
         <div className="p-6 border-b border-ink/10 flex-shrink-0">
           <div className="flex items-center gap-3 font-bold text-xl">
-            <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-primary">
-              <Building2 className="h-5 w-5 text-white" />
-            </div>
             <span className="text-tint">
               Camp's Inputs
             </span>
