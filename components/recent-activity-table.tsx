@@ -49,7 +49,7 @@ const recentActivity = [
 
 export function RecentActivityTable() {
   return (
-    <div className="overflow-hidden border border-ink/10">
+    <div className="rounded-xl overflow-hidden border border-ink/10">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader className="">

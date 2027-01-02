@@ -351,7 +351,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
               </Button>
             </div>
 
-            <div className="overflow-hidden border border-ink/10">
+            <div className="rounded-xl overflow-hidden border border-ink/10">
               <Table>
                 <TableHeader className="">
                   <TableRow className="hover:bg-ink/5 border-ink/10">

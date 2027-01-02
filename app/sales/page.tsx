@@ -238,7 +238,7 @@ export default function SalesPage() {
           <CardTitle className="text-xl font-semibold">All Sales</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-hidden border border-ink/10">
+          <div className="rounded-xl overflow-hidden border border-ink/10">
             <Table>
               <TableHeader className="">
                 <TableRow className="hover:bg-ink/5 border-ink/10">

@@ -323,12 +323,12 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
             <ClientSalesTable sales={sales} />
           </TabsContent>
           <TabsContent value="payments">
-            <div className="rounded-md border border-ink/10">
+            <div className="card-surface rounded-2xl border border-border/60 bg-card">
               <ClientPaymentsTable payments={payments} />
             </div>
           </TabsContent>
           <TabsContent value="documents">
-            <div className="rounded-md border border-ink/10">
+            <div className="card-surface rounded-2xl border border-border/60 bg-card">
               <ClientDocumentsTable documents={documents} />
             </div>
           </TabsContent>

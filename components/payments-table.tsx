@@ -200,7 +200,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
   }
 
   return (
-    <div className="overflow-hidden border border-ink/10 bg-background">
+    <div className="card-surface rounded-2xl overflow-hidden border border-border/60 bg-card">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader className="">
