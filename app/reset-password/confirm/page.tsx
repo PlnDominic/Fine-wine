@@ -56,7 +56,7 @@ export default function ConfirmResetPage() {
     <div className="min-h-screen flex items-center justify-center p-4 bg-background">
       <Card className="w-full max-w-md bg-card border-border rounded-xl">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold text-tint">Choose a new password</CardTitle>
+          <CardTitle className="text-2xl font-bold tracking-tight text-foreground">Choose a new password</CardTitle>
           {status === "invalid" && (
             <CardDescription className="text-ink/60">
               This reset link has expired or has already been used. Open a new link in the same browser you request it
@@ -87,7 +87,7 @@ export default function ConfirmResetPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   disabled={saving}
-                  className="bg-ink/5 border-ink/10 rounded-lg"
+                  className="border-ink/10 rounded-lg"
                 />
               </div>
               <div className="space-y-2">
@@ -100,7 +100,7 @@ export default function ConfirmResetPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
                   disabled={saving}
-                  className="bg-ink/5 border-ink/10 rounded-lg"
+                  className="border-ink/10 rounded-lg"
                 />
               </div>
               {error && (

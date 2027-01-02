@@ -274,7 +274,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href={`/sales/${resolvedParams.id}`}>
-            <Button variant="outline" className="rounded-xl border-ink/10 hover:bg-ink/10">
+            <Button variant="outline" className="border-ink/10 hover:bg-ink/10">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back
             </Button>
@@ -282,7 +282,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
           <Button 
             onClick={handleSave}
             disabled={saving}
-            className="rounded-xl bg-primary hover:bg-primary/90 text-white"
+            className="bg-primary hover:bg-primary/90 text-white"
           >
             <Save className="h-4 w-4 mr-2" />
             {saving ? 'Saving...' : 'Save Changes'}
@@ -299,7 +299,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
             <div className="space-y-2">
               <Label htmlFor="client">Client *</Label>
               <Select value={clientId} onValueChange={setClientId}>
-                <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10">
+                <SelectTrigger className="border-ink/10">
                   <SelectValue placeholder="Select client" />
                 </SelectTrigger>
                 <SelectContent>
@@ -314,7 +314,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
             <div className="space-y-2">
               <Label htmlFor="payment_type">Payment Type *</Label>
               <Select value={paymentType} onValueChange={setPaymentType}>
-                <SelectTrigger className="rounded-xl bg-ink/5 border-ink/10">
+                <SelectTrigger className="border-ink/10">
                   <SelectValue placeholder="Select payment type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -332,7 +332,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
                 type="date"
                 value={saleDate}
                 onChange={(e) => setSaleDate(e.target.value)}
-                className="rounded-xl bg-ink/5 border-ink/10"
+                className="border-ink/10"
               />
             </div>
           </div>
@@ -344,16 +344,16 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
                 onClick={addItem}
                 variant="outline"
                 size="sm"
-                className="rounded-xl border-ink/10 hover:bg-ink/10"
+                className="border-ink/10 hover:bg-ink/10"
               >
                 <Plus className="h-4 w-4 mr-2" />
                 Add Item
               </Button>
             </div>
 
-            <div className="rounded-xl overflow-hidden border border-ink/10">
+            <div className="overflow-hidden border border-ink/10">
               <Table>
-                <TableHeader className="bg-ink/5">
+                <TableHeader className="">
                   <TableRow className="hover:bg-ink/5 border-ink/10">
                     <TableHead className="text-ink/70">Product</TableHead>
                     <TableHead className="text-ink/70">Price (GHS)</TableHead>
@@ -370,7 +370,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
                           value={item.wine_id}
                           onValueChange={(value) => updateItem(index, 'wine_id', value)}
                         >
-                          <SelectTrigger className="rounded-lg bg-ink/5 border-ink/10">
+                          <SelectTrigger className="rounded-lg border-ink/10">
                             <SelectValue placeholder="Select product" />
                           </SelectTrigger>
                           <SelectContent>
@@ -389,7 +389,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
                           step="0.01"
                           value={item.unit_price}
                           onChange={(e) => updateItem(index, 'unit_price', e.target.value)}
-                          className="rounded-lg bg-ink/5 border-ink/10"
+                          className="rounded-lg border-ink/10"
                         />
                       </TableCell>
                       <TableCell>
@@ -398,7 +398,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
                           min="1"
                           value={item.quantity}
                           onChange={(e) => updateItem(index, 'quantity', e.target.value)}
-                          className="rounded-lg bg-ink/5 border-ink/10"
+                          className="rounded-lg border-ink/10"
                         />
                       </TableCell>
                       <TableCell>
@@ -409,7 +409,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
                           variant="ghost"
                           size="icon"
                           onClick={() => removeItem(index)}
-                          className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-red-700 dark:hover:text-red-400"
+                          className="h-8 w-8 hover:bg-ink/10 hover:text-red-700 dark:hover:text-red-400"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -420,7 +420,7 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
               </Table>
             </div>
 
-            <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10 bg-primary/10">
+            <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10">
               <span>Total Amount</span>
               <span>GH₵ {calculateTotal().toFixed(2)}</span>
             </div>

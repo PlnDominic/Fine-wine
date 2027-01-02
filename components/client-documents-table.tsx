@@ -36,9 +36,9 @@ export function ClientDocumentsTable({ documents }: ClientDocumentsTableProps) {
   }
 
   return (
-    <div className="rounded-xl overflow-hidden border border-ink/10">
+    <div className="overflow-hidden border border-ink/10">
       <Table>
-        <TableHeader className="bg-ink/5">
+        <TableHeader className="">
           <TableRow className="hover:bg-ink/5 border-ink/10">
             <TableHead className="text-ink/70">Document Name</TableHead>
             <TableHead className="text-ink/70">Type</TableHead>
@@ -58,7 +58,7 @@ export function ClientDocumentsTable({ documents }: ClientDocumentsTableProps) {
                   size="sm"
                   aria-label={`Download ${doc.name}`}
                   onClick={() => handleDownload(doc.name, doc.file_path)}
-                  className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint "
+                  className="rounded-lg border-ink/10 hover:bg-ink/10 hover:text-tint "
                 >
                   <Download className="h-4 w-4 mr-1" /> Download
                 </Button>

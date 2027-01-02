@@ -82,11 +82,11 @@ export default function NewClientPage() {
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex items-center gap-2">
         <Link href="/clients">
-          <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+          <Button variant="outline" size="icon" className="border-ink/10 hover:bg-ink/10">
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight text-foreground">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
           Add New Client
         </h2>
       </div>
@@ -104,7 +104,7 @@ export default function NewClientPage() {
                 id="name"
                 name="name"
                 placeholder="Enter client name"
-                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                className="border-ink/10 focus-visible:ring-ring"
                 required
               />
             </div>
@@ -115,7 +115,7 @@ export default function NewClientPage() {
                 id="phone"
                 name="phone"
                 placeholder="Enter phone number"
-                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                className="border-ink/10 focus-visible:ring-ring"
                 required
               />
             </div>
@@ -126,20 +126,20 @@ export default function NewClientPage() {
                 id="address"
                 name="address"
                 placeholder="Enter client address"
-                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                className="border-ink/10 focus-visible:ring-ring"
               />
             </div>
           </CardContent>
           <CardFooter className="flex justify-between">
             <Link href="/clients">
-              <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+              <Button variant="outline" className="border-ink/10 hover:bg-ink/10">
                 Cancel
               </Button>
             </Link>
             <Button
               type="submit"
               disabled={isLoading}
-              className="rounded-xl bg-primary hover:bg-primary/90 text-white"
+              className="bg-primary hover:bg-primary/90 text-white"
             >
               {isLoading ? 'Saving...' : 'Save Client'}
             </Button>

@@ -140,14 +140,14 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href="/payments">
-            <Button variant="outline" className="rounded-xl border-ink/10 hover:bg-ink/10">
+            <Button variant="outline" className="border-ink/10 hover:bg-ink/10">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Payments
             </Button>
           </Link>
           <Button 
             variant="outline" 
-            className="rounded-xl border-ink/10 hover:bg-ink/10"
+            className="border-ink/10 hover:bg-ink/10"
             onClick={handleEditPayment}
           >
             <Edit className="h-4 w-4 mr-2" />
@@ -155,7 +155,7 @@ export default function PaymentDetailsPage({ params }: { params: Promise<{ id: s
           </Button>
           <Button 
             variant="outline" 
-            className="rounded-xl border-red-500/20 hover:bg-red-500/10 hover:text-red-700 dark:hover:text-red-400 text-red-700 dark:text-red-400"
+            className="border-red-500/20 hover:bg-red-500/10 hover:text-red-700 dark:hover:text-red-400 text-red-700 dark:text-red-400"
             onClick={handleDeletePayment}
             disabled={deleting}
           >

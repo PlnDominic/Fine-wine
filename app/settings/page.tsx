@@ -43,7 +43,7 @@ export default function SettingsPage() {
                 <Input
                   type="password"
                   placeholder="Enter current password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                  className="border-ink/10 focus-visible:ring-ring"
                 />
               </div>
               <div>
@@ -51,7 +51,7 @@ export default function SettingsPage() {
                 <Input
                   type="password"
                   placeholder="Enter new password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                  className="border-ink/10 focus-visible:ring-ring"
                 />
               </div>
               <div>
@@ -59,11 +59,11 @@ export default function SettingsPage() {
                 <Input
                   type="password"
                   placeholder="Confirm new password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                  className="border-ink/10 focus-visible:ring-ring"
                 />
               </div>
             </div>
-            <Button className="rounded-xl mt-6 bg-primary hover:bg-primary/90 text-white">
+            <Button className="mt-6 bg-primary hover:bg-primary/90 text-white">
               Update Password
             </Button>
           </div>
@@ -82,7 +82,7 @@ export default function SettingsPage() {
               <div>
                 <label className="block text-sm font-medium text-ink/80 mb-2" htmlFor="theme">Theme</label>
                 <Select value={mounted ? theme : undefined} onValueChange={setTheme}>
-                  <SelectTrigger id="theme" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring">
+                  <SelectTrigger id="theme" className="border-ink/10 focus-visible:ring-ring">
                     <SelectValue placeholder="Select theme" />
                   </SelectTrigger>
                   <SelectContent>
@@ -93,7 +93,7 @@ export default function SettingsPage() {
                 </Select>
               </div>
             </div>
-            <Button className="rounded-xl mt-6 bg-primary hover:bg-primary/90 text-white">
+            <Button className="mt-6 bg-primary hover:bg-primary/90 text-white">
               Save Preferences
             </Button>
           </div>
@@ -101,7 +101,7 @@ export default function SettingsPage() {
       </div>
 
       <Tabs defaultValue="security" className="space-y-6">
-        <TabsList className="bg-paper/40 backdrop-blur-md border border-ink/10 rounded-xl p-1 w-full sm:w-auto grid grid-cols-2 sm:grid-cols-4 gap-1">
+        <TabsList className="bg-background border border-ink/10 rounded-xl p-1 w-full sm:w-auto grid grid-cols-2 sm:grid-cols-4 gap-1">
           <TabsTrigger
             value="security"
             className="rounded-lg data-[state=active]:bg-ink/10 data-[state=active]:text-ink"
@@ -147,7 +147,7 @@ export default function SettingsPage() {
                   id="current-password"
                   type="password"
                   placeholder="Enter current password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                  className="border-ink/10 focus-visible:ring-ring"
                 />
               </div>
               <div className="space-y-2">
@@ -156,7 +156,7 @@ export default function SettingsPage() {
                   id="new-password"
                   type="password"
                   placeholder="Enter new password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                  className="border-ink/10 focus-visible:ring-ring"
                 />
               </div>
               <div className="space-y-2">
@@ -165,16 +165,16 @@ export default function SettingsPage() {
                   id="confirm-password"
                   type="password"
                   placeholder="Confirm new password"
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                  className="border-ink/10 focus-visible:ring-ring"
                 />
               </div>
-              <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
+              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
                 <div className="space-y-1">
                   <h4 className="font-medium">Two-Factor Authentication</h4>
                 </div>
                 <Switch />
               </div>
-              <Button className="rounded-xl bg-primary hover:bg-primary/90 text-white">
+              <Button className="bg-primary hover:bg-primary/90 text-white">
                 Update Security
               </Button>
             </CardContent>
@@ -197,7 +197,7 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="appearance-theme">Theme</Label>
                 <Select value={mounted ? theme : undefined} onValueChange={setTheme}>
-                  <SelectTrigger id="appearance-theme" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring">
+                  <SelectTrigger id="appearance-theme" className="border-ink/10 focus-visible:ring-ring">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-popover border-border">
@@ -210,7 +210,7 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="currency">Default Currency</Label>
                 <Select defaultValue="ghs">
-                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring">
+                  <SelectTrigger className="border-ink/10 focus-visible:ring-ring">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-popover border-border">
@@ -220,7 +220,7 @@ export default function SettingsPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button className="rounded-xl bg-primary hover:bg-primary/90 text-white">
+              <Button className="bg-primary hover:bg-primary/90 text-white">
                 Save Appearance
               </Button>
             </CardContent>
@@ -240,7 +240,7 @@ export default function SettingsPage() {
               </div>
             </CardHeader>
             <CardContent className="space-y-5">
-              <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
+              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
                 <div className="space-y-1">
                   <h4 className="font-medium">Automatic Backups</h4>
                 </div>
@@ -249,7 +249,7 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <Label htmlFor="backup-frequency">Backup Frequency</Label>
                 <Select defaultValue="daily">
-                  <SelectTrigger className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring">
+                  <SelectTrigger className="border-ink/10 focus-visible:ring-ring">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-popover border-border">
@@ -262,21 +262,21 @@ export default function SettingsPage() {
               <div className="space-y-3">
                 <h4 className="font-medium">Export Data</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+                  <Button variant="outline" className="border-ink/10 hover:bg-ink/10">
                     Export Clients
                   </Button>
-                  <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+                  <Button variant="outline" className="border-ink/10 hover:bg-ink/10">
                     Export Sales
                   </Button>
-                  <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+                  <Button variant="outline" className="border-ink/10 hover:bg-ink/10">
                     Export Payments
                   </Button>
-                  <Button variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+                  <Button variant="outline" className="border-ink/10 hover:bg-ink/10">
                     Export All Data
                   </Button>
                 </div>
               </div>
-              <Button className="rounded-xl bg-primary hover:bg-primary/90 text-white">
+              <Button className="bg-primary hover:bg-primary/90 text-white">
                 Create Backup Now
               </Button>
             </CardContent>
@@ -297,35 +297,35 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
+                <div className="flex items-center justify-between p-4 rounded-lg border border-border">
                   <div className="space-y-1">
                     <h4 className="font-medium">Mobile Money API</h4>
                   </div>
-                  <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
+                  <Button variant="outline" className="rounded-lg border-ink/10 hover:bg-ink/10">
                     Configure
                   </Button>
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
+                <div className="flex items-center justify-between p-4 rounded-lg border border-border">
                   <div className="space-y-1">
                     <h4 className="font-medium">Email Service</h4>
                   </div>
-                  <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
+                  <Button variant="outline" className="rounded-lg border-ink/10 hover:bg-ink/10">
                     Configure
                   </Button>
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
+                <div className="flex items-center justify-between p-4 rounded-lg border border-border">
                   <div className="space-y-1">
                     <h4 className="font-medium">SMS Gateway</h4>
                   </div>
-                  <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
+                  <Button variant="outline" className="rounded-lg border-ink/10 hover:bg-ink/10">
                     Configure
                   </Button>
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg bg-ink/5">
+                <div className="flex items-center justify-between p-4 rounded-lg border border-border">
                   <div className="space-y-1">
                     <h4 className="font-medium">Cloud Storage</h4>
                   </div>
-                  <Button variant="outline" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10">
+                  <Button variant="outline" className="rounded-lg border-ink/10 hover:bg-ink/10">
                     Configure
                   </Button>
                 </div>

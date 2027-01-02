@@ -141,11 +141,11 @@ export default function NewPaymentPage() {
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex items-center gap-2">
         <Link href="/payments">
-          <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+          <Button variant="outline" size="icon" className="border-ink/10 hover:bg-ink/10">
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight text-foreground">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
           Record Payment
         </h2>
       </div>
@@ -168,7 +168,7 @@ export default function NewPaymentPage() {
             >
               <SelectTrigger
                 id="client"
-                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                className="border-ink/10 focus-visible:ring-ring"
               >
                 <SelectValue placeholder="Select client" />
               </SelectTrigger>
@@ -193,7 +193,7 @@ export default function NewPaymentPage() {
               placeholder="0.00"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+              className="border-ink/10 focus-visible:ring-ring"
             />
           </div>
 
@@ -204,14 +204,14 @@ export default function NewPaymentPage() {
               type="date"
               value={paymentDate}
               onChange={(e) => setPaymentDate(e.target.value)}
-              className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+              className="border-ink/10 focus-visible:ring-ring"
             />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="sale">Related Sale (Optional)</Label>
             <Select value={selectedSale} onValueChange={setSelectedSale} disabled={!selectedClient}>
-              <SelectTrigger id="sale" className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring">
+              <SelectTrigger id="sale" className="border-ink/10 focus-visible:ring-ring">
                 <SelectValue placeholder="Select related sale" />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border">
@@ -230,7 +230,7 @@ export default function NewPaymentPage() {
             <Select value={paymentMethod} onValueChange={setPaymentMethod}>
               <SelectTrigger
                 id="payment-method"
-                className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                className="border-ink/10 focus-visible:ring-ring"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -250,15 +250,15 @@ export default function NewPaymentPage() {
               placeholder="Optional"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+              className="border-ink/10 focus-visible:ring-ring"
             />
           </div>
         </CardContent>
         <CardFooter className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-          <Button asChild variant="outline" className="w-full sm:w-auto rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+          <Button asChild variant="outline" className="w-full sm:w-auto border-ink/10 hover:bg-ink/10">
             <Link href="/payments">Cancel</Link>
           </Button>
-            <Button type="submit" disabled={saving} className="w-full sm:w-auto rounded-xl bg-primary hover:bg-primary/90 text-white">
+            <Button type="submit" disabled={saving} className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white">
             Record Payment
           </Button>
         </CardFooter>

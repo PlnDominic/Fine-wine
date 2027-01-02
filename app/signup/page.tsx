@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Building2, Eye, EyeOff, ArrowLeft, Loader2 } from "lucide-react"
+import { Eye, EyeOff, ArrowLeft, Loader2 } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { signUp } from "@/lib/supabase"
@@ -73,13 +73,9 @@ export default function SignupPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-background">
-      {/* Background Effects */}
-      <div className="absolute inset-0">
-      </div>
-
       {/* Back Button */}
       <Link href="/" className="absolute top-6 left-6 z-20">
-        <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+        <Button variant="outline" size="icon" className="border-ink/10 hover:bg-ink/10">
           <ArrowLeft className="h-4 w-4" />
         </Button>
       </Link>
@@ -87,12 +83,7 @@ export default function SignupPage() {
       <div className="relative z-10 w-full max-w-md">
         <Card className="bg-card border-border rounded-xl">
           <CardHeader className="text-center pb-6">
-            <div className="flex justify-center mb-4">
-              <div className="h-16 w-16 rounded-xl flex items-center justify-center bg-primary">
-                <Building2 className="h-8 w-8 text-white" />
-              </div>
-            </div>
-            <CardTitle className="text-2xl font-bold text-tint">
+            <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
               Create Account
             </CardTitle>
           </CardHeader>
@@ -106,7 +97,7 @@ export default function SignupPage() {
                   placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                  className="border-ink/10 focus-visible:ring-ring"
                   required
                   disabled={isLoading}
                 />
@@ -120,7 +111,7 @@ export default function SignupPage() {
                     placeholder="Create a password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring pr-10"
+                    className="border-ink/10 focus-visible:ring-ring pr-10"
                     required
                     disabled={isLoading}
                   />
@@ -149,7 +140,7 @@ export default function SignupPage() {
                     placeholder="Confirm your password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring pr-10"
+                    className="border-ink/10 focus-visible:ring-ring pr-10"
                     required
                     disabled={isLoading}
                   />
@@ -157,7 +148,7 @@ export default function SignupPage() {
               </div>
               <Button
                 type="submit"
-                className="w-full rounded-xl mt-6 bg-primary hover:bg-primary/90 text-white"
+                className="w-full mt-6 bg-primary hover:bg-primary/90 text-white"
                 disabled={isLoading}
               >
                 {isLoading ? (

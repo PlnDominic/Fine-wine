@@ -15,7 +15,7 @@ export function ClientSalesTable({ sales }: ClientSalesTableProps) {
   return (
     <div className="rounded-md border border-ink/10">
       <Table>
-        <TableHeader className="bg-ink/5">
+        <TableHeader className="">
           <TableRow className="hover:bg-ink/5 border-ink/10">
             <TableHead className="text-ink/70">Date</TableHead>
             <TableHead className="text-ink/70">Status</TableHead>

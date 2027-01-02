@@ -181,10 +181,10 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
   )
 
   return (
-    <div className="space-y-4 p-4 md:p-8 pt-6">
+    <div className="space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-wrap justify-between items-center gap-2">
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold">{client.name}</h1>
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">{client.name}</h1>
           <p className="text-sm text-muted-foreground">Client ID: #{client.id}</p>
         </div>
         <div className="flex space-x-2">
@@ -199,7 +199,6 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card className="bg-card border-border rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-primary/10"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Overview</CardTitle>
           </CardHeader>
@@ -244,7 +243,6 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
         </Card>
 
         <Card className="bg-card border-border rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-primary/10"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Financials</CardTitle>
           </CardHeader>
@@ -265,7 +263,6 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
         </Card>
 
         <Card className="bg-card border-border rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-primary/10"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Contact Information</CardTitle>
           </CardHeader>
@@ -292,7 +289,6 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
         </Card>
 
         <Card className="bg-card border-border rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-red-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Balance</CardTitle>
           </CardHeader>
@@ -309,7 +305,7 @@ export default function ClientDetailsPage({ params }: { params: Promise<{ id: st
 
       <div className="flex justify-end space-x-2">
         <Link href={`/sales/new?client=${client.id}`}>
-          <Button variant="outline" size="sm" className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint ">
+          <Button variant="outline" size="sm" className="rounded-lg border-ink/10 hover:bg-ink/10 hover:text-tint ">
             <Plus className="mr-2 h-4 w-4" />
             New Sale
           </Button>

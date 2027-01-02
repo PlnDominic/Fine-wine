@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Building2, ArrowLeft, Loader2 } from "lucide-react"
+import { ArrowLeft, Loader2 } from "lucide-react"
 import Link from "next/link"
 import { supabaseClient } from "@/lib/supabase"
 import { useToast } from "@/components/ui/use-toast"
@@ -66,13 +66,9 @@ export default function ResetPasswordPage() {
   if (isSubmitted) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-background">
-        {/* Background Effects */}
-        <div className="absolute inset-0">
-        </div>
-
         {/* Back Button */}
         <Link href="/login" className="absolute top-6 left-6 z-20">
-          <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+          <Button variant="outline" size="icon" className="border-ink/10 hover:bg-ink/10">
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
@@ -80,12 +76,7 @@ export default function ResetPasswordPage() {
         <div className="relative z-10 w-full max-w-md">
           <Card className="bg-card border-border rounded-xl">
             <CardHeader className="text-center pb-6">
-              <div className="flex justify-center mb-4">
-                <div className="h-16 w-16 rounded-xl flex items-center justify-center bg-primary">
-                  <Building2 className="h-8 w-8 text-white" />
-                </div>
-              </div>
-              <CardTitle className="text-2xl font-bold text-tint">
+              <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
                 Check Your Email
               </CardTitle>
               <CardDescription className="text-ink/60">
@@ -97,7 +88,7 @@ export default function ResetPasswordPage() {
                 Check your spam folder if you don't see it.
               </p>
               <Link href="/login">
-                <Button className="w-full rounded-xl bg-primary hover:bg-primary/90 text-white">
+                <Button className="w-full bg-primary hover:bg-primary/90 text-white">
                   Back to Login
                 </Button>
               </Link>
@@ -110,13 +101,9 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-background">
-      {/* Background Effects */}
-      <div className="absolute inset-0">
-      </div>
-
       {/* Back Button */}
       <Link href="/login" className="absolute top-6 left-6 z-20">
-        <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+        <Button variant="outline" size="icon" className="border-ink/10 hover:bg-ink/10">
           <ArrowLeft className="h-4 w-4" />
         </Button>
       </Link>
@@ -124,12 +111,7 @@ export default function ResetPasswordPage() {
       <div className="relative z-10 w-full max-w-md">
         <Card className="bg-card border-border rounded-xl">
           <CardHeader className="text-center pb-6">
-            <div className="flex justify-center mb-4">
-              <div className="h-16 w-16 rounded-xl flex items-center justify-center bg-primary">
-                <Building2 className="h-8 w-8 text-white" />
-              </div>
-            </div>
-            <CardTitle className="text-2xl font-bold text-tint">
+            <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
               Reset Password
             </CardTitle>
           </CardHeader>
@@ -143,14 +125,14 @@ export default function ResetPasswordPage() {
                   placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                  className="border-ink/10 focus-visible:ring-ring"
                   required
                   disabled={isLoading}
                 />
               </div>
               <Button
                 type="submit"
-                className="w-full rounded-xl mt-6 bg-primary hover:bg-primary/90 text-white"
+                className="w-full mt-6 bg-primary hover:bg-primary/90 text-white"
                 disabled={isLoading}
               >
                 {isLoading ? (

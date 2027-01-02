@@ -10,7 +10,7 @@ interface ClientPaymentsTableProps {
 export function ClientPaymentsTable({ payments }: ClientPaymentsTableProps) {
   return (
     <Table>
-      <TableHeader className="bg-ink/5">
+      <TableHeader className="">
         <TableRow className="hover:bg-ink/5 border-ink/10">
           <TableHead className="text-ink/70">Date</TableHead>
           <TableHead className="text-ink/70">Method</TableHead>

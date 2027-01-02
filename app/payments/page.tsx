@@ -3,10 +3,10 @@
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { PaymentsTable } from "@/components/payments-table"
-import { Plus, Search, Filter, RefreshCw } from "lucide-react"
+import { Plus, Search, Filter } from "lucide-react"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useState } from "react"
 import { supabaseClient } from "@/lib/supabase"
 import { useRouter, useSearchParams } from "next/navigation"
 
@@ -27,11 +27,9 @@ export default function PaymentsPage() {
     totalCredits: 0
   })
   const [loading, setLoading] = useState(true)
-  const [refreshing, setRefreshing] = useState(false)
   const [refreshKey, setRefreshKey] = useState(0)
   const router = useRouter()
   const searchParams = useSearchParams()
-  const paymentsTableRef = useRef<{ refreshPayments: () => void }>(null)
 
   const fetchSummary = async () => {
     const today = new Date()
@@ -147,52 +145,13 @@ export default function PaymentsPage() {
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange)
   }, [])
 
-  const handleRefresh = async () => {
-    setRefreshing(true)
-    console.log('Manual refresh triggered')
-    
-    // Clear any cached data
-    localStorage.removeItem('payments-cache')
-    
-    await fetchSummary()
-    if (paymentsTableRef.current) {
-      paymentsTableRef.current.refreshPayments()
-    }
-    setRefreshKey(prev => prev + 1) // Force component re-render
-    setRefreshing(false)
-  }
-
-  // Hard refresh function as fallback
-  const handleHardRefresh = () => {
-    localStorage.removeItem('force-refresh')
-    localStorage.removeItem('payment-updated')
-    window.location.reload()
-  }
-
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
-        <h2 className="order-first w-full sm:w-auto text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
           Payments
         </h2>
-        <Button 
-          variant="outline" 
-          onClick={handleRefresh}
-          disabled={refreshing}
-          className="rounded-xl border-ink/10 hover:bg-ink/10 w-full sm:w-auto"
-        >
-          <RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
-          {refreshing ? 'Refreshing...' : 'Refresh'}
-        </Button>
-        <Button 
-          variant="outline" 
-          onClick={handleHardRefresh}
-          className="rounded-xl border-orange-500/20 hover:bg-orange-500/10 hover:text-orange-700 dark:hover:text-orange-400 text-orange-700 dark:text-orange-400 w-full sm:w-auto"
-        >
-          <RefreshCw className="mr-2 h-4 w-4" />
-          Hard Refresh
-        </Button>
-        <Button asChild className="order-first rounded-xl w-full sm:order-none sm:w-auto bg-primary hover:bg-primary/90 text-white">
+        <Button asChild className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white">
           <Link href="/payments/new">
             <Plus className="mr-2 h-4 w-4" />
             Record Payment
@@ -203,7 +162,6 @@ export default function PaymentsPage() {
       {/* Summary Cards */}
       <div className="grid gap-4 md:gap-6 grid-cols-1 sm:grid-cols-2">
         <Card className="bg-card border-border rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-primary/10"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Total Payments Today</CardTitle>
           </CardHeader>
@@ -214,7 +172,6 @@ export default function PaymentsPage() {
         </Card>
 
         <Card className="bg-card border-border rounded-xl overflow-hidden">
-          <div className="absolute inset-0 rounded-xl bg-orange-500/5"></div>
           <CardHeader className="pb-2 relative">
             <CardTitle className="text-sm font-medium">Outstanding Credits</CardTitle>
           </CardHeader>
@@ -230,19 +187,19 @@ export default function PaymentsPage() {
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Search payments..."
-            className="pl-10 bg-card border-border rounded-xl focus-visible:ring-ring"
+            className="pl-10 bg-card border-border focus-visible:ring-ring"
           />
         </div>
         <Button
           variant="outline"
-          className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint  w-full sm:w-auto"
+          className="border-ink/10 hover:bg-ink/10 hover:text-tint  w-full sm:w-auto"
         >
           <Filter className="mr-2 h-4 w-4" />
           Filter
         </Button>
       </div>
 
-      <PaymentsTable key={refreshKey} ref={paymentsTableRef} />
+      <PaymentsTable key={refreshKey} />
     </div>
   )
 }

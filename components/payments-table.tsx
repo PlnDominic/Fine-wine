@@ -200,10 +200,10 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
   }
 
   return (
-    <div className="rounded-xl overflow-hidden border border-ink/10 bg-paper/40 backdrop-blur-md">
+    <div className="overflow-hidden border border-ink/10 bg-background">
       <div className="overflow-x-auto">
         <Table>
-          <TableHeader className="bg-ink/5">
+          <TableHeader className="">
             <TableRow className="hover:bg-ink/5 border-ink/10">
               <TableHead className="text-ink/70 whitespace-nowrap">Date</TableHead>
               <TableHead className="text-ink/70 whitespace-nowrap">Payment ID</TableHead>
@@ -270,7 +270,7 @@ export const PaymentsTable = forwardRef<PaymentsTableRef>((props, ref) => {
                   <TableCell className="text-right whitespace-nowrap">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-ink/10">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-ink/10">
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>

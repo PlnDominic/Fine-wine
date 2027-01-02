@@ -212,20 +212,20 @@ export default function SalesPage() {
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-3xl font-bold tracking-tight text-foreground">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
           Sales
         </h2>
         <div className="flex flex-wrap gap-3">
           <Button 
             variant="outline" 
             onClick={fetchSales}
-            className="rounded-xl border-ink/10 hover:bg-ink/10"
+            className="border-ink/10 hover:bg-ink/10"
           >
             <RefreshCw className="mr-2 h-4 w-4" />
             Refresh
           </Button>
           <Link href="/sales/new">
-            <Button className="rounded-xl bg-primary hover:bg-primary/90 text-white">
+            <Button className="bg-primary hover:bg-primary/90 text-white">
               <Plus className="mr-2 h-4 w-4" />
               New Sale
             </Button>
@@ -238,9 +238,9 @@ export default function SalesPage() {
           <CardTitle className="text-xl font-semibold">All Sales</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="rounded-xl overflow-hidden border border-ink/10">
+          <div className="overflow-hidden border border-ink/10">
             <Table>
-              <TableHeader className="bg-ink/5">
+              <TableHeader className="">
                 <TableRow className="hover:bg-ink/5 border-ink/10">
                   <TableHead className="text-ink/70">Date</TableHead>
                   <TableHead className="text-ink/70">Client</TableHead>
@@ -302,7 +302,7 @@ export default function SalesPage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-tint "
+                            className="h-8 w-8 hover:bg-ink/10 hover:text-tint "
                             onClick={() => router.push(`/sales/${sale.id}`)}
                             title="View Details"
                           >
@@ -311,7 +311,7 @@ export default function SalesPage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-tint "
+                            className="h-8 w-8 hover:bg-ink/10 hover:text-tint "
                             onClick={() => router.push(`/sales/${sale.id}/edit`)}
                             title="Edit Sale"
                           >
@@ -321,7 +321,7 @@ export default function SalesPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-tint "
+                              className="h-8 w-8 hover:bg-ink/10 hover:text-tint "
                               onClick={() => handleDownloadInvoice(sale)}
                               title="Download Invoice"
                             >
@@ -331,7 +331,7 @@ export default function SalesPage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 rounded-lg hover:bg-ink/10 hover:text-red-700 dark:hover:text-red-400"
+                            className="h-8 w-8 hover:bg-ink/10 hover:text-red-700 dark:hover:text-red-400"
                             onClick={() => handleDeleteSale(sale.id)}
                             disabled={deleting === sale.id}
                             title="Delete Sale"

@@ -142,7 +142,7 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href="/sales">
-            <Button variant="outline" className="rounded-xl border-ink/10 hover:bg-ink/10">
+            <Button variant="outline" className="border-ink/10 hover:bg-ink/10">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Sales
             </Button>
@@ -150,7 +150,7 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
           {sale.invoice_url && (
             <Button 
               variant="outline" 
-              className="rounded-xl border-ink/10 hover:bg-ink/10"
+              className="border-ink/10 hover:bg-ink/10"
               onClick={handleDownloadInvoice}
             >
               <Download className="h-4 w-4 mr-2" />
@@ -158,7 +158,7 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
             </Button>
           )}
           <Button 
-            className="rounded-xl bg-primary hover:bg-primary/90 text-white"
+            className="bg-primary hover:bg-primary/90 text-white"
             onClick={handleEditSale}
           >
             <Edit className="h-4 w-4 mr-2" />
@@ -224,9 +224,9 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
             </div>
           </div>
 
-          <div className="rounded-xl overflow-hidden border border-ink/10">
+          <div className="overflow-hidden border border-ink/10">
             <Table>
-              <TableHeader className="bg-ink/5">
+              <TableHeader className="">
                 <TableRow className="hover:bg-ink/5 border-ink/10">
                   <TableHead className="text-ink/70">Product</TableHead>
                   <TableHead className="text-ink/70">Price (GHS)</TableHead>
@@ -249,7 +249,7 @@ export default function SaleDetailsPage({ params }: { params: Promise<{ id: stri
             </Table>
           </div>
 
-          <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10 bg-primary/10">
+          <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10">
             <span>Total Amount</span>
             <span>GH₵ {sale.total_amount.toFixed(2)}</span>
           </div>

@@ -217,11 +217,11 @@ export default function NewSalePage() {
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex items-center gap-2">
         <Link href="/sales">
-          <Button variant="outline" size="icon" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+          <Button variant="outline" size="icon" className="border-ink/10 hover:bg-ink/10">
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h2 className="text-3xl font-bold tracking-tight text-foreground">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
           Record New Sale
         </h2>
       </div>
@@ -238,7 +238,7 @@ export default function NewSalePage() {
                 <Select value={selectedClient} onValueChange={setSelectedClient}>
                   <SelectTrigger
                     id="client"
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                    className="border-ink/10 focus-visible:ring-ring"
                   >
                     <SelectValue placeholder="Select client" />
                   </SelectTrigger>
@@ -259,7 +259,7 @@ export default function NewSalePage() {
                   type="date"
                   value={saleDate}
                   onChange={(e) => setSaleDate(e.target.value)}
-                  className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                  className="border-ink/10 focus-visible:ring-ring"
                 />
               </div>
             </div>
@@ -272,16 +272,16 @@ export default function NewSalePage() {
                   variant="outline"
                   size="sm"
                   onClick={addItem}
-                  className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint "
+                  className="rounded-lg border-ink/10 hover:bg-ink/10 hover:text-tint "
                 >
                   <Plus className="mr-2 h-4 w-4" />
                   Add Product
                 </Button>
               </div>
 
-              <div className="rounded-xl overflow-hidden border border-ink/10">
+              <div className="overflow-hidden border border-ink/10">
                 <Table>
-                  <TableHeader className="bg-ink/5">
+                  <TableHeader className="">
                     <TableRow className="hover:bg-ink/5 border-ink/10">
                       <TableHead className="text-ink/70">Product</TableHead>
                       <TableHead className="text-ink/70">Price (GH₵)</TableHead>
@@ -306,7 +306,7 @@ export default function NewSalePage() {
                               value={item.productName}
                               onChange={(e) => updateItem(item.id, "productName", e.target.value)}
                               placeholder="Enter product name"
-                              className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                              className="border-ink/10 focus-visible:ring-ring"
                             />
                           </TableCell>
                           <TableCell>
@@ -317,7 +317,7 @@ export default function NewSalePage() {
                               value={item.price}
                               onChange={(e) => updateItem(item.id, "price", Number(e.target.value))}
                               placeholder="0.00"
-                              className="w-32 bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                              className="w-32 border-ink/10 focus-visible:ring-ring"
                             />
                           </TableCell>
                           <TableCell>
@@ -326,7 +326,7 @@ export default function NewSalePage() {
                               min="1"
                               value={item.quantity}
                               onChange={(e) => updateItem(item.id, "quantity", Number.parseInt(e.target.value) || 1)}
-                              className="w-20 bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                              className="w-20 border-ink/10 focus-visible:ring-ring"
                             />
                           </TableCell>
                           <TableCell className="font-medium">
@@ -353,7 +353,7 @@ export default function NewSalePage() {
 
             <div className="space-y-2">
               <Label htmlFor="invoice">Invoice (Optional)</Label>
-              <div className="border-2 border-dashed border-ink/20 rounded-lg p-8 text-center hover:border-ink/30 transition-colors cursor-pointer bg-primary/10">
+              <div className="border-2 border-dashed border-ink/20 rounded-lg p-8 text-center hover:border-ink/30 transition-colors cursor-pointer">
                 <div className="h-16 w-16 rounded-full flex items-center justify-center mb-4 mx-auto bg-primary/10">
                   <Upload className="h-8 w-8 text-tint" />
                 </div>
@@ -370,7 +370,7 @@ export default function NewSalePage() {
                   type="button"
                   variant="outline"
                   onClick={() => document.getElementById("invoice")?.click()}
-                  className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint "
+                  className="border-ink/10 hover:bg-ink/10 hover:text-tint "
                 >
                   Select File
                 </Button>
@@ -378,7 +378,7 @@ export default function NewSalePage() {
             </div>
 
             <div className="space-y-4">
-              <div className="flex justify-between text-sm p-3 rounded-lg bg-ink/5">
+              <div className="flex justify-between text-sm p-3 rounded-lg ">
                 <span>Subtotal:</span>
                 <span>GH₵ {calculateSubtotal().toFixed(2)}</span>
               </div>
@@ -388,7 +388,7 @@ export default function NewSalePage() {
                 <Select value={paymentType} onValueChange={setPaymentType}>
                   <SelectTrigger
                     id="payment-type"
-                    className="bg-ink/5 border-ink/10 rounded-lg focus-visible:ring-ring"
+                    className="border-ink/10 focus-visible:ring-ring"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -399,7 +399,7 @@ export default function NewSalePage() {
                 </Select>
               </div>
 
-              <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10 bg-primary/10">
+              <div className="flex justify-between font-medium text-lg p-4 rounded-lg border border-ink/10">
                 <span>Total Amount:</span>
                 <span>GH₵ {calculateSubtotal().toFixed(2)}</span>
               </div>
@@ -407,11 +407,11 @@ export default function NewSalePage() {
           </CardContent>
           <CardFooter className="flex justify-between">
             <Link href="/sales">
-              <Button type="button" variant="outline" className="rounded-xl bg-ink/5 border-ink/10 hover:bg-ink/10">
+              <Button type="button" variant="outline" className="border-ink/10 hover:bg-ink/10">
                 Cancel
               </Button>
             </Link>
-            <Button type="submit" className="rounded-xl bg-primary hover:bg-primary/90 text-white">
+            <Button type="submit" className="bg-primary hover:bg-primary/90 text-white">
               Submit Sale
             </Button>
           </CardFooter>

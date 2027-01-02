@@ -49,10 +49,10 @@ const recentActivity = [
 
 export function RecentActivityTable() {
   return (
-    <div className="rounded-xl overflow-hidden border border-ink/10">
+    <div className="overflow-hidden border border-ink/10">
       <div className="overflow-x-auto">
         <Table>
-          <TableHeader className="bg-ink/5">
+          <TableHeader className="">
             <TableRow className="hover:bg-ink/5 border-ink/10">
               <TableHead className="text-ink/70 whitespace-nowrap">Type</TableHead>
               <TableHead className="text-ink/70 whitespace-nowrap">Client</TableHead>

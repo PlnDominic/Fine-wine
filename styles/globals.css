@@ -8,13 +8,12 @@
   }
 }
 
-/* Colours follow Apple's system palette: grouped grey background, white or
-   dark grey surfaces, and one green tint for things you can press. */
+/* Plain white in light and black in dark, everywhere, with one green tint for things you can press. */
 @layer base {
   :root {
     --ink: 240 4% 11%;
     --paper: 0 0% 100%;
-    --background: 240 24% 96%;
+    --background: 0 0% 100%;
     --foreground: 240 4% 11%;
     --card: 0 0% 100%;
     --card-foreground: 240 4% 11%;
@@ -56,9 +55,9 @@
     --paper: 0 0% 0%;
     --background: 0 0% 0%;
     --foreground: 0 0% 100%;
-    --card: 240 4% 11%;
+    --card: 0 0% 0%;
     --card-foreground: 0 0% 100%;
-    --popover: 240 3% 18%;
+    --popover: 0 0% 0%;
     --popover-foreground: 0 0% 100%;
     --primary: 142 72% 29%;
     --primary-foreground: 0 0% 100%;
@@ -79,7 +78,7 @@
     --chart-3: 36 100% 52%;
     --chart-4: 280 85% 65%;
     --chart-5: 348 100% 61%;
-    --sidebar-background: 240 4% 11%;
+    --sidebar-background: 0 0% 0%;
     --sidebar-foreground: 0 0% 100%;
     --sidebar-primary: 142 72% 29%;
     --sidebar-primary-foreground: 0 0% 100%;
@@ -119,10 +118,6 @@ a:focus-visible {
 .card-surface:has(input, textarea, [role="combobox"]),
 form .card-surface {
   box-shadow: var(--shadow-elevated);
-}
-.dark .card-surface:has(input, textarea, [role="combobox"]),
-.dark form .card-surface {
-  background-color: hsl(240 3% 14%);
 }
 
 /* iPhones zoom the page when a field's text is under 16px, so fields stay at 16px */

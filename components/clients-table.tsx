@@ -41,7 +41,7 @@ export function ClientsTable() {
   }
 
   return (
-    <div className="rounded-xl overflow-hidden border border-ink/10 bg-paper/40 backdrop-blur-md">
+    <div className="overflow-hidden border border-ink/10 bg-background">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
@@ -72,7 +72,7 @@ export function ClientsTable() {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="rounded-lg bg-ink/5 border-ink/10 hover:bg-ink/10 hover:text-tint "
+                          className="rounded-lg border-ink/10 hover:bg-ink/10 hover:text-tint "
                         >
                           <Eye className="h-4 w-4 mr-1" /> View Details
                         </Button>
