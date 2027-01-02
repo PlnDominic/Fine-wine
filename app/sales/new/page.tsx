@@ -20,8 +20,9 @@ interface Client {
 interface SaleItem {
   id: string
   productName: string
-  quantity: number
-  price: number
+  // Text as typed; empty until the user enters a number
+  quantity: string
+  price: string
   wineId?: string  // Optional since it will be populated after wine creation
 }
 
@@ -64,8 +65,8 @@ export default function NewSalePage() {
     const newItem: SaleItem = {
       id: Date.now().toString(),
       productName: "",
-      quantity: 1,
-      price: 0,
+      quantity: "",
+      price: "",
     }
     setItems([...items, newItem])
   }
@@ -86,7 +87,7 @@ export default function NewSalePage() {
   }
 
   const calculateSubtotal = () => {
-    return items.reduce((total, item) => total + item.price * item.quantity, 0)
+    return items.reduce((total, item) => total + Number(item.price) * Number(item.quantity), 0)
   }
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -104,7 +105,7 @@ export default function NewSalePage() {
     }
 
     // Validate items have all required fields
-    const invalidItems = items.filter(item => !item.productName || !item.quantity || !item.price)
+    const invalidItems = items.filter(item => !item.productName || !Number(item.quantity) || !Number(item.price))
     if (invalidItems.length > 0) {
       alert("Please fill in all product details (name, quantity, and price)")
       return
@@ -194,9 +195,9 @@ export default function NewSalePage() {
       const saleItems = itemsWithWineIds.map((item) => ({
         sale_id: saleData.id,
         wine_id: item.wineId,
-        quantity: item.quantity,
-        unit_price: item.price,
-        total_price: item.price * item.quantity
+        quantity: Number(item.quantity),
+        unit_price: Number(item.price),
+        total_price: Number(item.price) * Number(item.quantity)
       }))
 
       const { data: itemsData, error: itemsError } = await supabaseClient
@@ -315,8 +316,7 @@ export default function NewSalePage() {
                               inputMode="decimal"
                               step="any"
                               value={item.price}
-                              onChange={(e) => updateItem(item.id, "price", Number(e.target.value))}
-                              placeholder="0.00"
+                              onChange={(e) => updateItem(item.id, "price", e.target.value)}
                               className="w-32 focus-visible:ring-ring"
                             />
                           </TableCell>
@@ -325,12 +325,12 @@ export default function NewSalePage() {
                               type="number"
                               min="1"
                               value={item.quantity}
-                              onChange={(e) => updateItem(item.id, "quantity", Number.parseInt(e.target.value) || 1)}
+                              onChange={(e) => updateItem(item.id, "quantity", e.target.value)}
                               className="w-20 focus-visible:ring-ring"
                             />
                           </TableCell>
                           <TableCell className="font-medium">
-                            GH₵ {(item.price * item.quantity).toFixed(2)}
+                            GH₵ {(Number(item.price) * Number(item.quantity)).toFixed(2)}
                           </TableCell>
                           <TableCell>
                             <Button

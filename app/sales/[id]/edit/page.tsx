@@ -14,8 +14,9 @@ import { supabaseClient } from "@/lib/supabase"
 
 interface SaleItem {
   id: string
-  quantity: number
-  unit_price: number
+  // A string while it's being typed, and empty on a new row
+  quantity: number | string
+  unit_price: number | string
   total_price: number
   wine_id: string
   wine: {
@@ -145,8 +146,8 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
     const newItem: SaleItem = {
       id: `temp-${Date.now()}`,
       wine_id: '',
-      quantity: 1,
-      unit_price: 0,
+      quantity: '',
+      unit_price: '',
       total_price: 0,
       wine: { id: '', name: '' }
     }
@@ -167,14 +168,14 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
         item.wine_id = value
         item.wine = { id: selectedWine.id, name: selectedWine.name }
         // Keep existing unit_price, don't override it
-        item.total_price = item.quantity * item.unit_price
+        item.total_price = Number(item.quantity) * Number(item.unit_price)
       }
     } else if (field === 'quantity') {
-      item.quantity = parseInt(value) || 0
-      item.total_price = item.quantity * item.unit_price
+      item.quantity = value
+      item.total_price = Number(item.quantity) * Number(item.unit_price)
     } else if (field === 'unit_price') {
-      item.unit_price = parseFloat(value) || 0
-      item.total_price = item.quantity * item.unit_price
+      item.unit_price = value
+      item.total_price = Number(item.quantity) * Number(item.unit_price)
     }
     
     setItems(updatedItems)
@@ -187,6 +188,11 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
   const handleSave = async () => {
     if (!clientId || !paymentType || items.length === 0) {
       alert('Please fill in all required fields and add at least one item')
+      return
+    }
+
+    if (items.some((item) => !Number.isInteger(Number(item.quantity)) || Number(item.quantity) < 1 || item.unit_price === '')) {
+      alert('Please enter a price and quantity for each product')
       return
     }
 
@@ -227,8 +233,8 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
       const saleItems = items.map(item => ({
         sale_id: resolvedParams.id,
         wine_id: item.wine_id,
-        quantity: item.quantity,
-        unit_price: item.unit_price,
+        quantity: Number(item.quantity),
+        unit_price: Number(item.unit_price),
         total_price: item.total_price
       }))
 
@@ -386,7 +392,6 @@ export default function EditSalePage({ params }: { params: Promise<{ id: string 
                         <Input
                           type="number"
                           step="any"
-                          step="0.01"
                           value={item.unit_price}
                           onChange={(e) => updateItem(index, 'unit_price', e.target.value)}
                           className="rounded-lg border-ink/10"
