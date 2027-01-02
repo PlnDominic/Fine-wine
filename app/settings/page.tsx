@@ -27,47 +27,6 @@ export default function SettingsPage() {
         </div>
 
         <div className="grid gap-8">
-          {/* Security Settings */}
-          <div className="card-surface rounded-2xl border border-border/60 bg-card p-6">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-primary/10">
-                <Shield className="h-5 w-5 text-tint" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-ink">Security</h3>
-              </div>
-            </div>
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-ink/80 mb-2">Current Password</label>
-                <Input
-                  type="password"
-                  placeholder="Enter current password"
-                  className="focus-visible:ring-ring"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-ink/80 mb-2">New Password</label>
-                <Input
-                  type="password"
-                  placeholder="Enter new password"
-                  className="focus-visible:ring-ring"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-ink/80 mb-2">Confirm New Password</label>
-                <Input
-                  type="password"
-                  placeholder="Confirm new password"
-                  className="focus-visible:ring-ring"
-                />
-              </div>
-            </div>
-            <Button className="mt-6 bg-primary hover:bg-primary/90 text-white">
-              Update Password
-            </Button>
-          </div>
-
           {/* Appearance Settings */}
           <div className="card-surface rounded-2xl border border-border/60 bg-card p-6">
             <div className="flex items-center gap-4 mb-6">
